@@ -1,0 +1,116 @@
+
+Test Case 1  		<error>
+   Amount invested :  zero or lower
+
+
+Test Case 2  		<error>
+   Number of values :  none
+
+
+Test Case 3  		<error>
+   Number of values :  above 60
+
+
+Test Case 4  		<error>
+   Last value :  negative
+
+
+Test Case 5  		<single>
+   Last value :  zero
+
+
+Test Case 6  		<error>
+   Inflation :  minus 100 or lower
+
+
+Test Case 7  		<error>
+   Inflation :  above 100
+
+
+Test Case 8  		<single>
+   Inflation :  negative
+
+
+Test Case 9  		(Key = 2.3.3.4.)
+   Amount invested  :  positive
+   Number of values :  one
+   Last value       :  below amount
+   Inflation        :  zero
+
+
+Test Case 10 		(Key = 2.3.3.5.)
+   Amount invested  :  positive
+   Number of values :  one
+   Last value       :  below amount
+   Inflation        :  positive
+
+
+Test Case 11 		(Key = 2.3.4.4.)
+   Amount invested  :  positive
+   Number of values :  one
+   Last value       :  same as amount
+   Inflation        :  zero
+
+
+Test Case 12 		(Key = 2.3.4.5.)
+   Amount invested  :  positive
+   Number of values :  one
+   Last value       :  same as amount
+   Inflation        :  positive
+
+
+Test Case 13 		(Key = 2.3.5.4.)
+   Amount invested  :  positive
+   Number of values :  one
+   Last value       :  above amount
+   Inflation        :  zero
+
+
+Test Case 14 		(Key = 2.3.5.5.)
+   Amount invested  :  positive
+   Number of values :  one
+   Last value       :  above amount
+   Inflation        :  positive
+
+
+Test Case 15 		(Key = 2.4.3.4.)
+   Amount invested  :  positive
+   Number of values :  many
+   Last value       :  below amount
+   Inflation        :  zero
+
+
+Test Case 16 		(Key = 2.4.3.5.)
+   Amount invested  :  positive
+   Number of values :  many
+   Last value       :  below amount
+   Inflation        :  positive
+
+
+Test Case 17 		(Key = 2.4.4.4.)
+   Amount invested  :  positive
+   Number of values :  many
+   Last value       :  same as amount
+   Inflation        :  zero
+
+
+Test Case 18 		(Key = 2.4.4.5.)
+   Amount invested  :  positive
+   Number of values :  many
+   Last value       :  same as amount
+   Inflation        :  positive
+
+
+Test Case 19 		(Key = 2.4.5.4.)
+   Amount invested  :  positive
+   Number of values :  many
+   Last value       :  above amount
+   Inflation        :  zero
+
+
+Test Case 20 		(Key = 2.4.5.5.)
+   Amount invested  :  positive
+   Number of values :  many
+   Last value       :  above amount
+   Inflation        :  positive
+
