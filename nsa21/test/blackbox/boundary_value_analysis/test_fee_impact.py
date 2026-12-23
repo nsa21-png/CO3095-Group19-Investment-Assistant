@@ -31,24 +31,24 @@ class TestBoundaryValueAnalysis(unittest.TestCase):
             fee_impact(*inputs)
 
     def test_annual_fee_limits(self):
-        """Expected: 1050.00 less the fee, ValueError outside 0 to 10."""
+        """Expected: 10500.00 less the fee, ValueError outside 0 to 10."""
         self.assert_rejected(1000, 0, 5, 1, -0.01, 1)
         self.assert_rejected(1000, 0, 5, 1, 10.01, 1)
-        cases = [(0, 1050.00), (0.01, 1049.89), (9.99, 945.11), (10, 945.00)]
+        cases = [(0, 10500), (0.01, 10498.95), (9.99, 9451.05), (10, 9450)]
         for fee, expected in cases:
             with self.subTest(fee=fee):
-                result = fee_impact(1000, 0, 5, 1, fee, 1)
+                result = fee_impact(10000, 0, 5, 1, fee, 1)
                 self.assertAlmostEqual(
                     expected, result["value_with_fee"], places=2)
 
     def test_other_fee_limits(self):
-        """Expected: 1050.00 less the fee, ValueError outside 0 to 10."""
+        """Expected: 10500.00 less the fee, ValueError outside 0 to 10."""
         self.assert_rejected(1000, 0, 5, 1, 1, -0.01)
         self.assert_rejected(1000, 0, 5, 1, 1, 10.01)
-        cases = [(0, 1050.00), (0.01, 1049.89), (9.99, 945.11), (10, 945.00)]
+        cases = [(0, 10500), (0.01, 10498.95), (9.99, 9451.05), (10, 9450)]
         for fee, expected in cases:
             with self.subTest(fee=fee):
-                result = fee_impact(1000, 0, 5, 1, 1, fee)
+                result = fee_impact(10000, 0, 5, 1, 1, fee)
                 self.assertAlmostEqual(
                     expected, result["value_with_other_fee"], places=2)
 
