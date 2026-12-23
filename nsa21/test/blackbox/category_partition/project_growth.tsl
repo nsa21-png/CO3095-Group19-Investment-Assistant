@@ -1,0 +1,192 @@
+
+Test Case 1  		<error>
+   Lump sum :  negative
+
+
+Test Case 2  		<error>
+   Monthly contribution :  negative
+
+
+Test Case 3  		<error>  (follows [if])
+   Monthly contribution :  zero with no lump sum
+
+
+Test Case 4  		<error>
+   Annual rate :  minus 100 or lower
+
+
+Test Case 5  		<error>
+   Annual rate :  above 100
+
+
+Test Case 6  		<single>
+   Annual rate :  zero
+
+
+Test Case 7  		<error>
+   Years :  below 1
+
+
+Test Case 8  		<error>
+   Years :  above 60
+
+
+Test Case 9  		(Key = 2.4.3.3.1.)
+   Lump sum             :  zero
+   Monthly contribution :  positive
+   Annual rate          :  negative
+   Years                :  one
+   Payment timing       :  end of month
+
+
+Test Case 10 		(Key = 2.4.3.3.2.)
+   Lump sum             :  zero
+   Monthly contribution :  positive
+   Annual rate          :  negative
+   Years                :  one
+   Payment timing       :  start of month
+
+
+Test Case 11 		(Key = 2.4.3.4.1.)
+   Lump sum             :  zero
+   Monthly contribution :  positive
+   Annual rate          :  negative
+   Years                :  many
+   Payment timing       :  end of month
+
+
+Test Case 12 		(Key = 2.4.3.4.2.)
+   Lump sum             :  zero
+   Monthly contribution :  positive
+   Annual rate          :  negative
+   Years                :  many
+   Payment timing       :  start of month
+
+
+Test Case 13 		(Key = 2.4.5.3.1.)
+   Lump sum             :  zero
+   Monthly contribution :  positive
+   Annual rate          :  positive
+   Years                :  one
+   Payment timing       :  end of month
+
+
+Test Case 14 		(Key = 2.4.5.3.2.)
+   Lump sum             :  zero
+   Monthly contribution :  positive
+   Annual rate          :  positive
+   Years                :  one
+   Payment timing       :  start of month
+
+
+Test Case 15 		(Key = 2.4.5.4.1.)
+   Lump sum             :  zero
+   Monthly contribution :  positive
+   Annual rate          :  positive
+   Years                :  many
+   Payment timing       :  end of month
+
+
+Test Case 16 		(Key = 2.4.5.4.2.)
+   Lump sum             :  zero
+   Monthly contribution :  positive
+   Annual rate          :  positive
+   Years                :  many
+   Payment timing       :  start of month
+
+
+Test Case 17 		(Key = 3.2.3.3.1.)
+   Lump sum             :  positive
+   Monthly contribution :  zero
+   Annual rate          :  negative
+   Years                :  one
+   Payment timing       :  end of month
+
+
+Test Case 18 		(Key = 3.2.3.4.1.)
+   Lump sum             :  positive
+   Monthly contribution :  zero
+   Annual rate          :  negative
+   Years                :  many
+   Payment timing       :  end of month
+
+
+Test Case 19 		(Key = 3.2.5.3.1.)
+   Lump sum             :  positive
+   Monthly contribution :  zero
+   Annual rate          :  positive
+   Years                :  one
+   Payment timing       :  end of month
+
+
+Test Case 20 		(Key = 3.2.5.4.1.)
+   Lump sum             :  positive
+   Monthly contribution :  zero
+   Annual rate          :  positive
+   Years                :  many
+   Payment timing       :  end of month
+
+
+Test Case 21 		(Key = 3.4.3.3.1.)
+   Lump sum             :  positive
+   Monthly contribution :  positive
+   Annual rate          :  negative
+   Years                :  one
+   Payment timing       :  end of month
+
+
+Test Case 22 		(Key = 3.4.3.3.2.)
+   Lump sum             :  positive
+   Monthly contribution :  positive
+   Annual rate          :  negative
+   Years                :  one
+   Payment timing       :  start of month
+
+
+Test Case 23 		(Key = 3.4.3.4.1.)
+   Lump sum             :  positive
+   Monthly contribution :  positive
+   Annual rate          :  negative
+   Years                :  many
+   Payment timing       :  end of month
+
+
+Test Case 24 		(Key = 3.4.3.4.2.)
+   Lump sum             :  positive
+   Monthly contribution :  positive
+   Annual rate          :  negative
+   Years                :  many
+   Payment timing       :  start of month
+
+
+Test Case 25 		(Key = 3.4.5.3.1.)
+   Lump sum             :  positive
+   Monthly contribution :  positive
+   Annual rate          :  positive
+   Years                :  one
+   Payment timing       :  end of month
+
+
+Test Case 26 		(Key = 3.4.5.3.2.)
+   Lump sum             :  positive
+   Monthly contribution :  positive
+   Annual rate          :  positive
+   Years                :  one
+   Payment timing       :  start of month
+
+
+Test Case 27 		(Key = 3.4.5.4.1.)
+   Lump sum             :  positive
+   Monthly contribution :  positive
+   Annual rate          :  positive
+   Years                :  many
+   Payment timing       :  end of month
+
+
+Test Case 28 		(Key = 3.4.5.4.2.)
+   Lump sum             :  positive
+   Monthly contribution :  positive
+   Annual rate          :  positive
+   Years                :  many
+   Payment timing       :  start of month
+
