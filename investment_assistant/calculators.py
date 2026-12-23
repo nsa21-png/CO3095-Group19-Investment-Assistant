@@ -1,8 +1,73 @@
 """Investment calculators for the Financial Investment Assistant."""
 
+MIN_RATE = -100.0
+MAX_RATE = 100.0
+MAX_YEARS = 60
+MONTHS_PER_YEAR = 12
 
-def project_growth():
-    """NED-01: Project how a lump sum and contributions could grow."""
+
+def project_growth(lump_sum, monthly_contribution, annual_rate, years,
+                   pay_at_start=False):
+    """NED-01: Project how a lump sum and contributions could grow.
+
+    Growth is compounded monthly at the rate that gives annual_rate over
+    a full year.
+
+    Args:
+        lump_sum: Amount invested today, in pounds.
+        monthly_contribution: Amount added each month, in pounds.
+        annual_rate: Expected yearly growth, as a percentage.
+        years: Whole number of years, from 1 to 60.
+        pay_at_start: True if contributions are paid at the start of each
+            month, False if they are paid at the end.
+
+    Returns:
+        A dictionary with the final value, total paid in, growth, outcome
+        ("gain", "loss" or "no change") and the balance after each year.
+
+    Raises:
+        ValueError: If an input is outside its allowed range.
+    """
+    if lump_sum < 0:
+        raise ValueError("Lump sum cannot be negative.")
+    if monthly_contribution < 0:
+        raise ValueError("Monthly contribution cannot be negative.")
+    if lump_sum == 0 and monthly_contribution == 0:
+        raise ValueError("Enter a lump sum or a monthly contribution.")
+    if annual_rate <= MIN_RATE or annual_rate > MAX_RATE:
+        raise ValueError("Annual rate must be above -100 and up to 100.")
+    if years < 1 or years > MAX_YEARS:
+        raise ValueError("Years must be from 1 to 60.")
+
+    monthly_growth = (1 + annual_rate / 100) ** (1 / MONTHS_PER_YEAR)
+    balance = lump_sum
+    yearly_balances = []
+    for _ in range(years):
+        for _ in range(MONTHS_PER_YEAR):
+            if pay_at_start:
+                balance = (balance + monthly_contribution) * monthly_growth
+            else:
+                balance = balance * monthly_growth + monthly_contribution
+        yearly_balances.append(round(balance, 2))
+
+    total_paid_in = round(
+        lump_sum + monthly_contribution * MONTHS_PER_YEAR * years, 2)
+    final_value = yearly_balances[-1]
+    growth = round(final_value - total_paid_in, 2)
+    if growth > 0:
+        outcome = "gain"
+    elif growth < 0:
+        outcome = "loss"
+    else:
+        outcome = "no change"
+
+    return {
+        "final_value": final_value,
+        "total_paid_in": total_paid_in,
+        "growth": growth,
+        "outcome": outcome,
+        "yearly_balances": yearly_balances,
+    }
 
 
 def fee_impact():
