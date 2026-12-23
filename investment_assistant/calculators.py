@@ -156,8 +156,65 @@ def rate_after_fee(annual_rate, annual_fee):
     return ((1 + annual_rate / 100) * (1 - annual_fee / 100) - 1) * 100
 
 
-def calculate_returns():
-    """NED-03: Calculate total, annualised and real returns."""
+def calculate_returns(amount_invested, yearly_values, inflation_rate):
+    """NED-03: Calculate total, annualised and real returns.
+
+    The amount is invested once, with nothing added or taken out later.
+
+    Args:
+        amount_invested: Amount paid in at the start, in pounds.
+        yearly_values: Value of the investment at the end of each year,
+            in pounds, for 1 to 60 years.
+        inflation_rate: Average yearly inflation, as a percentage.
+
+    Returns:
+        A dictionary with the total, annualised, real annualised and real
+        total returns and each year's return, all as percentages, and the
+        outcome ("ahead of inflation", "behind inflation" or "level with
+        inflation").
+
+    Raises:
+        ValueError: If an input is outside its allowed range.
+    """
+    years = len(yearly_values)
+    if amount_invested <= 0:
+        raise ValueError("Amount invested must be above 0.")
+    if years < 1 or years > MAX_YEARS:
+        raise ValueError("Enter values for 1 to 60 years.")
+    if inflation_rate <= MIN_RATE or inflation_rate > MAX_RATE:
+        raise ValueError("Inflation must be above -100 and up to 100.")
+
+    yearly_returns = []
+    previous = amount_invested
+    for value in yearly_values:
+        if value < 0:
+            raise ValueError("Yearly values cannot be negative.")
+        if previous > 0:
+            yearly_returns.append(round((value / previous - 1) * 100, 2))
+        else:
+            yearly_returns.append(0.0)
+        previous = value
+
+    total_growth = yearly_values[-1] / amount_invested
+    annual_growth = total_growth ** (1 / years)
+    price_growth = 1 + inflation_rate / 100
+    real_annualised = round((annual_growth / price_growth - 1) * 100, 2)
+    if real_annualised > 0:
+        outcome = "ahead of inflation"
+    elif real_annualised < 0:
+        outcome = "behind inflation"
+    else:
+        outcome = "level with inflation"
+
+    return {
+        "total_return": round((total_growth - 1) * 100, 2),
+        "annualised_return": round((annual_growth - 1) * 100, 2),
+        "real_annualised_return": real_annualised,
+        "real_total_return": round(
+            (total_growth / price_growth ** years - 1) * 100, 2),
+        "yearly_returns": yearly_returns,
+        "outcome": outcome,
+    }
 
 
 def compare_platform_costs():
