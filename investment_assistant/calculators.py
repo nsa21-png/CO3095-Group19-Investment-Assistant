@@ -4,6 +4,9 @@ MIN_RATE = -100.0
 MAX_RATE = 100.0
 MAX_YEARS = 60
 MONTHS_PER_YEAR = 12
+MAX_FEE = 10.0
+LOW_IMPACT = 5.0
+HIGH_IMPACT = 15.0
 
 
 def project_growth(lump_sum, monthly_contribution, annual_rate, years,
@@ -70,8 +73,87 @@ def project_growth(lump_sum, monthly_contribution, annual_rate, years,
     }
 
 
-def fee_impact():
-    """NED-02: Show how fees reduce returns."""
+def fee_impact(lump_sum, monthly_contribution, annual_rate, years,
+               annual_fee, other_fee):
+    """NED-02: Show how fees reduce returns and which fee costs less.
+
+    A fee is taken from the balance as a percentage each year, spread
+    evenly over the months. Contributions are paid at the end of the month.
+
+    Args:
+        lump_sum: Amount invested today, in pounds.
+        monthly_contribution: Amount added each month, in pounds.
+        annual_rate: Expected yearly growth before fees, as a percentage.
+        years: Whole number of years, from 1 to 60.
+        annual_fee: Yearly fee of the current option, as a percentage.
+        other_fee: Yearly fee of the option to compare, as a percentage.
+
+    Returns:
+        A dictionary with the final value without fees and with each fee,
+        the fee cost in pounds and as a percentage, the impact ("none",
+        "low", "medium" or "high"), the cheaper option, the saving from
+        choosing it and the fee cost built up by the end of each year.
+
+    Raises:
+        ValueError: If an input is outside its allowed range.
+    """
+    if annual_fee < 0 or annual_fee > MAX_FEE:
+        raise ValueError("Annual fee must be from 0 to 10.")
+    if other_fee < 0 or other_fee > MAX_FEE:
+        raise ValueError("Other fee must be from 0 to 10.")
+
+    no_fee = project_growth(
+        lump_sum, monthly_contribution, annual_rate, years)
+    current = project_growth(
+        lump_sum, monthly_contribution,
+        rate_after_fee(annual_rate, annual_fee), years)
+    other = project_growth(
+        lump_sum, monthly_contribution,
+        rate_after_fee(annual_rate, other_fee), years)
+
+    yearly_costs = []
+    for year in range(years):
+        cost = (no_fee["yearly_balances"][year]
+                - current["yearly_balances"][year])
+        yearly_costs.append(round(cost, 2))
+
+    fee_cost = yearly_costs[-1]
+    cost_percent = 0.0
+    if no_fee["final_value"] > 0:
+        cost_percent = round(fee_cost / no_fee["final_value"] * 100, 2)
+    if cost_percent == 0:
+        impact = "none"
+    elif cost_percent < LOW_IMPACT:
+        impact = "low"
+    elif cost_percent < HIGH_IMPACT:
+        impact = "medium"
+    else:
+        impact = "high"
+
+    if annual_fee < other_fee:
+        cheaper_option = "current"
+    elif annual_fee > other_fee:
+        cheaper_option = "other"
+    else:
+        cheaper_option = "same"
+
+    return {
+        "value_without_fees": no_fee["final_value"],
+        "value_with_fee": current["final_value"],
+        "value_with_other_fee": other["final_value"],
+        "fee_cost": fee_cost,
+        "cost_percent": cost_percent,
+        "impact": impact,
+        "cheaper_option": cheaper_option,
+        "saving": round(
+            abs(current["final_value"] - other["final_value"]), 2),
+        "yearly_costs": yearly_costs,
+    }
+
+
+def rate_after_fee(annual_rate, annual_fee):
+    """Return the yearly growth rate left after a yearly fee."""
+    return ((1 + annual_rate / 100) * (1 - annual_fee / 100) - 1) * 100
 
 
 def calculate_returns():
