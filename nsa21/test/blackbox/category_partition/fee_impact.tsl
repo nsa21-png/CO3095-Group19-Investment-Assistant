@@ -1,0 +1,136 @@
+
+Test Case 1  		<error>
+   Annual fee :  below 0
+
+
+Test Case 2  		<error>
+   Annual fee :  above 10
+
+
+Test Case 3  		<error>
+   Other fee :  below 0
+
+
+Test Case 4  		<error>
+   Other fee :  above 10
+
+
+Test Case 5  		<error>
+   Annual rate :  out of range
+
+
+Test Case 6  		<error>
+   Years :  out of range
+
+
+Test Case 7  		(Key = 3.3.2.2.)
+   Annual fee  :  zero
+   Other fee   :  zero
+   Annual rate :  negative
+   Years       :  one
+
+
+Test Case 8  		(Key = 3.3.2.3.)
+   Annual fee  :  zero
+   Other fee   :  zero
+   Annual rate :  negative
+   Years       :  many
+
+
+Test Case 9  		(Key = 3.3.3.2.)
+   Annual fee  :  zero
+   Other fee   :  zero
+   Annual rate :  positive
+   Years       :  one
+
+
+Test Case 10 		(Key = 3.3.3.3.)
+   Annual fee  :  zero
+   Other fee   :  zero
+   Annual rate :  positive
+   Years       :  many
+
+
+Test Case 11 		(Key = 3.4.2.2.)
+   Annual fee  :  zero
+   Other fee   :  positive
+   Annual rate :  negative
+   Years       :  one
+
+
+Test Case 12 		(Key = 3.4.2.3.)
+   Annual fee  :  zero
+   Other fee   :  positive
+   Annual rate :  negative
+   Years       :  many
+
+
+Test Case 13 		(Key = 3.4.3.2.)
+   Annual fee  :  zero
+   Other fee   :  positive
+   Annual rate :  positive
+   Years       :  one
+
+
+Test Case 14 		(Key = 3.4.3.3.)
+   Annual fee  :  zero
+   Other fee   :  positive
+   Annual rate :  positive
+   Years       :  many
+
+
+Test Case 15 		(Key = 4.3.2.2.)
+   Annual fee  :  positive
+   Other fee   :  zero
+   Annual rate :  negative
+   Years       :  one
+
+
+Test Case 16 		(Key = 4.3.2.3.)
+   Annual fee  :  positive
+   Other fee   :  zero
+   Annual rate :  negative
+   Years       :  many
+
+
+Test Case 17 		(Key = 4.3.3.2.)
+   Annual fee  :  positive
+   Other fee   :  zero
+   Annual rate :  positive
+   Years       :  one
+
+
+Test Case 18 		(Key = 4.3.3.3.)
+   Annual fee  :  positive
+   Other fee   :  zero
+   Annual rate :  positive
+   Years       :  many
+
+
+Test Case 19 		(Key = 4.4.2.2.)
+   Annual fee  :  positive
+   Other fee   :  positive
+   Annual rate :  negative
+   Years       :  one
+
+
+Test Case 20 		(Key = 4.4.2.3.)
+   Annual fee  :  positive
+   Other fee   :  positive
+   Annual rate :  negative
+   Years       :  many
+
+
+Test Case 21 		(Key = 4.4.3.2.)
+   Annual fee  :  positive
+   Other fee   :  positive
+   Annual rate :  positive
+   Years       :  one
+
+
+Test Case 22 		(Key = 4.4.3.3.)
+   Annual fee  :  positive
+   Other fee   :  positive
+   Annual rate :  positive
+   Years       :  many
+

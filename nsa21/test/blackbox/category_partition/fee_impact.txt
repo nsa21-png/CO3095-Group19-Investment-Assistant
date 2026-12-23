@@ -1,0 +1,25 @@
+# TSL specification for fee_impact (NED-02)
+
+Parameters:
+
+  Annual fee:
+    below 0.             [error]
+    above 10.            [error]
+    zero.
+    positive.
+
+  Other fee:
+    below 0.             [error]
+    above 10.            [error]
+    zero.
+    positive.
+
+  Annual rate:
+    out of range.        [error]
+    negative.
+    positive.
+
+  Years:
+    out of range.        [error]
+    one.
+    many.
