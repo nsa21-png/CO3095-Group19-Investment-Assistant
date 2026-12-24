@@ -1,0 +1,212 @@
+
+Test Case 1  		<error>
+   Name :  not text
+
+
+Test Case 2  		<error>
+   Name :  blank
+
+
+Test Case 3  		<error>
+   Name :  over 30 characters
+
+
+Test Case 4  		<error>
+   Account type :  not a known type
+
+
+Test Case 5  		<error>
+   Currency :  unsupported
+
+
+Test Case 6  		<error>
+   Holder age :  not a whole number
+
+
+Test Case 7  		<error>
+   Holder age :  out of range
+
+
+Test Case 8  		<error>
+   Holder age :  under 18, adult account
+
+
+Test Case 9  		<error>
+   Holder age :  18 or over, JISA
+
+
+Test Case 10  		<error>
+   Existing portfolios :  already 10
+
+
+Test Case 11  		<error>
+   Existing portfolios :  name already used
+
+
+Test Case 12 		(Key = 4.2.2.6.3.)
+
+   Name                :  valid text
+
+   Account type        :  GIA
+
+   Currency            :  GBP
+
+   Holder age          :  18 to 120
+
+   Existing portfolios :  room and name unused
+
+
+
+Test Case 13 		(Key = 4.2.3.6.3.)
+
+   Name                :  valid text
+
+   Account type        :  GIA
+
+   Currency            :  USD
+
+   Holder age          :  18 to 120
+
+   Existing portfolios :  room and name unused
+
+
+
+Test Case 14 		(Key = 4.2.4.6.3.)
+
+   Name                :  valid text
+
+   Account type        :  GIA
+
+   Currency            :  EUR
+
+   Holder age          :  18 to 120
+
+   Existing portfolios :  room and name unused
+
+
+
+Test Case 15 		(Key = 4.3.2.6.3.)
+
+   Name                :  valid text
+
+   Account type        :  ISA
+
+   Currency            :  GBP
+
+   Holder age          :  18 to 120
+
+   Existing portfolios :  room and name unused
+
+
+
+Test Case 16 		(Key = 4.3.3.6.3.)
+
+   Name                :  valid text
+
+   Account type        :  ISA
+
+   Currency            :  USD
+
+   Holder age          :  18 to 120
+
+   Existing portfolios :  room and name unused
+
+
+
+Test Case 17 		(Key = 4.3.4.6.3.)
+
+   Name                :  valid text
+
+   Account type        :  ISA
+
+   Currency            :  EUR
+
+   Holder age          :  18 to 120
+
+   Existing portfolios :  room and name unused
+
+
+
+Test Case 18 		(Key = 4.4.2.6.3.)
+
+   Name                :  valid text
+
+   Account type        :  SIPP
+
+   Currency            :  GBP
+
+   Holder age          :  18 to 120
+
+   Existing portfolios :  room and name unused
+
+
+
+Test Case 19 		(Key = 4.4.3.6.3.)
+
+   Name                :  valid text
+
+   Account type        :  SIPP
+
+   Currency            :  USD
+
+   Holder age          :  18 to 120
+
+   Existing portfolios :  room and name unused
+
+
+
+Test Case 20 		(Key = 4.4.4.6.3.)
+
+   Name                :  valid text
+
+   Account type        :  SIPP
+
+   Currency            :  EUR
+
+   Holder age          :  18 to 120
+
+   Existing portfolios :  room and name unused
+
+
+
+Test Case 21 		(Key = 4.5.2.5.3.)
+
+   Name                :  valid text
+
+   Account type        :  JISA
+
+   Currency            :  GBP
+
+   Holder age          :  under 18
+
+   Existing portfolios :  room and name unused
+
+
+
+Test Case 22 		(Key = 4.5.3.5.3.)
+
+   Name                :  valid text
+
+   Account type        :  JISA
+
+   Currency            :  USD
+
+   Holder age          :  under 18
+
+   Existing portfolios :  room and name unused
+
+
+
+Test Case 23 		(Key = 4.5.4.5.3.)
+
+   Name                :  valid text
+
+   Account type        :  JISA
+
+   Currency            :  EUR
+
+   Holder age          :  under 18
+
+   Existing portfolios :  room and name unused
+
+
