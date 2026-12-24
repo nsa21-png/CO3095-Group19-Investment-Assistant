@@ -1,0 +1,35 @@
+# TSL specification for create_portfolio (PIERCY-01)
+
+Parameters:
+
+  Name:
+    not text.                    [error]
+    blank.                       [error]
+    over 30 characters.          [error]
+    valid text.
+
+  Account type:
+    not a known type.            [error]
+    GIA.                         [property adult]
+    ISA.                         [property adult]
+    SIPP.                        [property adult]
+    JISA.                        [property jisa]
+
+  Currency:
+    unsupported.                 [error]
+    GBP.
+    USD.
+    EUR.
+
+  Holder age:
+    not a whole number.          [error]
+    out of range.                [error]
+    under 18, adult account.     [error]  [if adult]
+    18 or over, JISA.            [error]  [if jisa]
+    under 18.                    [if jisa]
+    18 to 120.                   [if adult]
+
+  Existing portfolios:
+    already 10.                  [error]
+    name already used.           [error]
+    room and name unused.
