@@ -69,8 +69,11 @@ class ProfileMenu:
             menu.read_number("Debt, not counting a mortgage (£): "),
             menu.read_number("Years until you need the money: ", int))
         print(f"\nCapacity for loss: {capacity['level']}")
-        print(f"Your savings cover {capacity['months_covered']} months "
-              "of expenses.")
+        if profile.monthly_expenses == 0:
+            print("You have no expenses to cover.")
+        else:
+            print(f"Your savings cover {capacity['months_covered']} months "
+                  "of expenses.")
 
 
 PROFILE_MENU = ProfileMenu()

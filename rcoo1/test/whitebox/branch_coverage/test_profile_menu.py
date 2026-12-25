@@ -57,6 +57,13 @@ class ProfileMenuBranches(unittest.TestCase):
         self.assertIn("Capacity for loss: low", text)
         self.assertIn("cover 10.0 months", text)
 
+    def test_capacity_without_expenses(self):
+        self.run_with(self.menu.create, "Alex", "30", "36000", "0",
+                      "20000", "beginner")
+        text = self.run_with(self.menu.show_capacity, "0", "10")
+        self.assertIn("You have no expenses to cover.", text)
+        self.assertNotIn("inf", text)
+
 
 if __name__ == "__main__":
     unittest.main()
