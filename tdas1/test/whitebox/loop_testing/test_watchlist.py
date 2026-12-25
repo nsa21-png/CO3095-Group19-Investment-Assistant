@@ -1,39 +1,34 @@
-"""Tests for issue #20."""
+"""Loop counts and removal at the beginning, middle and end."""
 
 import unittest
 
-from investment_assistant.products import watchlist as run
-
-DATA = {
-    "F": {"name": "Growth", "kind": "fund", "price": 99},
-    "S": {"name": "Acme", "kind": "share", "price": 100},
-    "B": {"name": "Gilts", "kind": "bond", "price": 0},
-}
+from investment_assistant.products import watchlist
 
 
-class TestProducts(unittest.TestCase):
+class TestSavedLoop(unittest.TestCase):
+    def test_copy_zero_one_two_three_and_ten(self):
+        for size in (0, 1, 2, 3, 10):
+            with self.subTest(items=size):
+                saved = [f"S{i}" for i in range(size)]
+                result = watchlist({}, saved)
+                self.assertEqual(result, saved)
+                self.assertIsNot(result, saved)
 
-    def test_loop(self):
-        for saved in ([], ["F"], ["F", "S", "B"]):
-            self.assertEqual(run(DATA, saved), saved)
-            self.assertIsNot(run(DATA, saved), saved)
+    def test_multiple_skips_preserve_survivor_order(self):
+        saved = list("AXBXAYZBAX")
+        self.assertEqual(watchlist({}, saved, "remove", "X"), list("ABYZ"))
+        for index in (0, 4, 9):
+            with self.subTest(position=index):
+                row = list("ABCDEFGHIJ")
+                selected = row[index]
+                expected = row[:index] + row[index + 1:]
+                self.assertEqual(watchlist({}, row, "remove", selected),
+                                 expected)
 
-    def test_ownership(self):
-        saved = ["F"]
-        result = run(DATA, saved, "add", "S")
-        self.assertEqual(result, ["F", "S"])
-        self.assertEqual(saved, ["F"])
-        self.assertEqual(run(DATA, ["X"], "remove", "X"), [])
-
-    def test_first_last_and_missing(self):
-        for saved in [["S", "F"], ["F", "S"], ["F", "S", "F"]]:
-            self.assertEqual(run(DATA, saved, "remove", "F"), ["S"])
-            self.assertEqual(run(DATA, saved, "add", "S"), ["S", "F"]
-                             if saved[0] == "S" else ["F", "S"])
-            self.assertEqual(run(DATA, saved, "clear"), [])
-        for args in [([], "view", "F"), ([], "add", " "), ([], "x"),
-                     ([], "add", "X"), ([1],), (["F", " "],)]:
-            with self.assertRaises(ValueError):
-                run(DATA, *args)
-        with self.assertRaises(TypeError):
-            run(DATA, None)
+    def test_abort_before_append_on_invalid_entry(self):
+        for index in (0, 5, 9):
+            with self.subTest(index=index):
+                row = list("ABCDEFGHIJ")
+                row[index] = None
+                with self.assertRaisesRegex(ValueError, "Invalid saved code"):
+                    watchlist({"K": {}}, row, "add", "K")

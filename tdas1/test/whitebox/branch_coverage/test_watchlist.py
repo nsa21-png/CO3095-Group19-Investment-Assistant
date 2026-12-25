@@ -1,47 +1,32 @@
-"""Tests for issue #20."""
+"""Follow both exits at each decision about saved codes and actions."""
 
 import unittest
 
 from investment_assistant.products import watchlist as run
 
-DATA = {
-    "F": {"name": "Growth", "kind": "fund", "price": 99},
-    "S": {"name": "Acme", "kind": "share", "price": 100},
-    "B": {"name": "Gilts", "kind": "bond", "price": 0},
-}
+KNOWN = {"K": {}, "Y": {}}
 
 
-class TestProducts(unittest.TestCase):
-
-    def test_branch(self):
-        args = ([], "view", "F")
+class TestWatchlistBranches(unittest.TestCase):
+    def test_bypass_or_scan(self):
+        saved = ("Y", "K", "Y")
+        self.assertEqual(run(KNOWN, saved, "clear"), [])
+        self.assertEqual(run(KNOWN, saved), ["Y", "K"])
+        self.assertEqual(run(KNOWN, saved, "remove", "Y"), ["K"])
         with self.assertRaises(ValueError):
-            run(DATA, *args)
-        args = ([], "add")
-        with self.assertRaises(ValueError):
-            run(DATA, *args)
-        args = (("F", "F"),)
-        self.assertEqual(run(DATA, *args), ["F"])
+            run(KNOWN, saved, "clear", "Y")
 
-    def test_invalid_requests(self):
+    def test_append_against_membership(self):
+        for saved in ([], ["K"], ["K", "K"]):
+            with self.subTest(saved=saved):
+                self.assertEqual(run(KNOWN, saved, "add", "K"), ["K"])
+        with self.assertRaises(ValueError):
+            run(KNOWN, [], "add", "Z")
+
+    def test_action_collection_and_code_guards(self):
         with self.assertRaises(TypeError):
-            run(DATA, None)
-        for args in [([], "bad"), ([], "clear", "F"), ([], "add", "X"),
-                     ([], "remove", None), ([], "add", " "), ([1],),
-                     ([" "],)]:
+            run(KNOWN, "Y")
+        for args in (([], "update"), ([], "add", 1), ([], "remove", " "),
+                     ([None],), (["\t"],)):
             with self.subTest(args=args), self.assertRaises(ValueError):
-                run(DATA, *args)
-
-    def test_actions(self):
-        self.assertEqual(run(DATA, ["S"], "clear"), [])
-        self.assertEqual(run(DATA, [], "add", "F"), ["F"])
-        self.assertEqual(run(DATA, ["F"], "add", "F"), ["F"])
-        self.assertEqual(run(DATA, ["F", "S"], "remove", "F"), ["S"])
-        self.assertEqual(run(DATA, ["S", "S"]), ["S"])
-
-    def test_ownership(self):
-        saved = ["F"]
-        result = run(DATA, saved, "add", "S")
-        self.assertEqual(result, ["F", "S"])
-        self.assertEqual(saved, ["F"])
-        self.assertEqual(run(DATA, ["X"], "remove", "X"), [])
+                run(KNOWN, *args)

@@ -1,41 +1,27 @@
-"""Tests for issue #20."""
+"""Test the operands of both validation ORs and the removal AND."""
 
 import unittest
 
-from investment_assistant.products import watchlist as run
-
-DATA = {
-    "F": {"name": "Growth", "kind": "fund", "price": 99},
-    "S": {"name": "Acme", "kind": "share", "price": 100},
-    "B": {"name": "Gilts", "kind": "bond", "price": 0},
-}
+from investment_assistant.products import watchlist
 
 
-class TestProducts(unittest.TestCase):
+class TestWatchlistConditions(unittest.TestCase):
+    def test_non_text_or_blank_short_circuit(self):
+        # True/skip, False/True, False/False. None has no strip method.
+        for value in (None, "   "):
+            with self.subTest(value=value):
+                with self.assertRaisesRegex(ValueError, "Product code"):
+                    watchlist({}, [], "remove", value)
+                with self.assertRaisesRegex(ValueError, "Invalid saved"):
+                    watchlist({}, [value])
+        self.assertEqual(watchlist({}, ["X"], "remove", "X"), [])
 
-    def test_condition(self):
-        args = ([], "remove", " ")
-        with self.assertRaises(ValueError):
-            run(DATA, *args)
-        args = ([None],)
-        with self.assertRaises(ValueError):
-            run(DATA, *args)
-        args = ([" "],)
-        with self.assertRaises(ValueError):
-            run(DATA, *args)
-
-    def test_invalid_requests(self):
-        with self.assertRaises(TypeError):
-            run(DATA, None)
-        for args in [([], "bad"), ([], "clear", "F"), ([], "add", "X"),
-                     ([], "remove", None), ([], "add", " "), ([1],),
-                     ([" "],)]:
-            with self.subTest(args=args), self.assertRaises(ValueError):
-                run(DATA, *args)
-
-    def test_actions(self):
-        self.assertEqual(run(DATA, ["S"], "clear"), [])
-        self.assertEqual(run(DATA, [], "add", "F"), ["F"])
-        self.assertEqual(run(DATA, ["F"], "add", "F"), ["F"])
-        self.assertEqual(run(DATA, ["F", "S"], "remove", "F"), ["S"])
-        self.assertEqual(run(DATA, ["S", "S"]), ["S"])
+    def test_remove_and_equal(self):
+        catalogue = {"A": {}, "B": {}}
+        for action, code, output in [
+                ("add", "A", ["A"]),       # False / skipped
+                ("remove", "B", ["A"]),    # True / False
+                ("remove", "A", [])]:      # True / True
+            with self.subTest(action=action, code=code):
+                self.assertEqual(watchlist(catalogue, ["A"], action, code),
+                                 output)

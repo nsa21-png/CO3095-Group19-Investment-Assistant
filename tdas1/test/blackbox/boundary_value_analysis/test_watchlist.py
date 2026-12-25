@@ -1,42 +1,25 @@
-"""Tests for issue #20."""
+"""Boundaries are zero/one saved item and zero/one non-space character."""
 
 import unittest
 
-from investment_assistant.products import watchlist as run
-
-DATA = {
-    "F": {"name": "Growth", "kind": "fund", "price": 99},
-    "S": {"name": "Acme", "kind": "share", "price": 100},
-    "B": {"name": "Gilts", "kind": "bond", "price": 0},
-}
+from investment_assistant.products import watchlist
 
 
-class TestProducts(unittest.TestCase):
+class TestWatchlistBoundaries(unittest.TestCase):
+    def test_transition_to_and_from_empty(self):
+        catalogue = {"A": {}}
+        single = watchlist(catalogue, [], "add", "A")
+        self.assertEqual(single, ["A"])
+        self.assertEqual(watchlist(catalogue, single, "add", "A"), single)
+        self.assertEqual(watchlist(catalogue, single, "remove", "A"), [])
+        self.assertEqual(watchlist(catalogue, [], "remove", "A"), [])
+        self.assertEqual(watchlist(catalogue, [], "clear"), [])
 
-    def test_boundary(self):
-        args = ([], "remove", "S")
-        self.assertEqual(run(DATA, *args), [])
-        args = (["S"], "remove", "S")
-        self.assertEqual(run(DATA, *args), [])
-        args = (["S"], "add", "S")
-        self.assertEqual(run(DATA, *args), ["S"])
-
-    def test_ownership(self):
-        saved = ["F"]
-        result = run(DATA, saved, "add", "S")
-        self.assertEqual(result, ["F", "S"])
-        self.assertEqual(saved, ["F"])
-        self.assertEqual(run(DATA, ["X"], "remove", "X"), [])
-
-    def test_first_last_and_missing(self):
-        for saved in [["S", "F"], ["F", "S"], ["F", "S", "F"]]:
-            self.assertEqual(run(DATA, saved, "remove", "F"), ["S"])
-            self.assertEqual(run(DATA, saved, "add", "S"), ["S", "F"]
-                             if saved[0] == "S" else ["F", "S"])
-            self.assertEqual(run(DATA, saved, "clear"), [])
-        for args in [([], "view", "F"), ([], "add", " "), ([], "x"),
-                     ([], "add", "X"), ([1],), (["F", " "],)]:
-            with self.assertRaises(ValueError):
-                run(DATA, *args)
-        with self.assertRaises(TypeError):
-            run(DATA, None)
+    def test_minimum_code_length(self):
+        for blank in ("", " ", "\t"):
+            with self.subTest(code=blank):
+                with self.assertRaises(ValueError):
+                    watchlist({}, [], "remove", blank)
+                with self.assertRaises(ValueError):
+                    watchlist({}, [blank])
+        self.assertEqual(watchlist({}, ("Z",)), ["Z"])
