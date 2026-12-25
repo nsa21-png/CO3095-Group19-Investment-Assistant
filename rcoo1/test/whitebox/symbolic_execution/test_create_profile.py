@@ -93,11 +93,11 @@ class TestSymbolicExecution(unittest.TestCase):
                 "Alex", 25, 30000, "invalid", 5000, "beginner",
             )
 
-def test_p11_infinite_expenses(self):
-    with self.assertRaisesRegex(ValueError, "Monthly expenses"):
-        create_profile(
-            "Alex", 25, 30000, float("inf"), 5000, "beginner",
-        )
+    def test_p11_infinite_expenses(self):
+        with self.assertRaisesRegex(ValueError, "Monthly expenses"):
+            create_profile(
+                "Alex", 25, 30000, float("inf"), 5000, "beginner",
+            )
 
     def test_p12_negative_expenses(self):
         with self.assertRaisesRegex(ValueError, "Monthly expenses"):
@@ -109,11 +109,11 @@ def test_p11_infinite_expenses(self):
                 "Alex", 25, 30000, 1000, "invalid", "beginner",
             )
 
-def test_p14_infinite_savings(self):
-    with self.assertRaisesRegex(ValueError, "Savings"):
-        create_profile(
-            "Alex", 25, 30000, 1000, float("inf"), "beginner",
-        )
+    def test_p14_infinite_savings(self):
+        with self.assertRaisesRegex(ValueError, "Savings"):
+            create_profile(
+                "Alex", 25, 30000, 1000, float("inf"), "beginner",
+            )
 
     def test_p15_negative_savings(self):
         with self.assertRaisesRegex(ValueError, "Savings"):

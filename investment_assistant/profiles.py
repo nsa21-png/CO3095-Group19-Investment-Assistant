@@ -11,6 +11,7 @@ class InvestorProfile:
     savings: float
     experience: str
 
+
 def create_profile(
     name, age, annual_income,
     monthly_expenses, savings, experience
@@ -60,6 +61,3 @@ def create_profile(
         savings,
         experience
     )
-
-
-

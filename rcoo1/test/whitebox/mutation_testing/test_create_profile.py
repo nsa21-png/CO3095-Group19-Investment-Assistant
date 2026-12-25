@@ -78,29 +78,29 @@ class TestMutationTesting(unittest.TestCase):
                 "Alex", 25, -1, 1000, 5000, "beginner",
             )
 
-def test_empty_name(self):
-    with self.assertRaises(ValueError):
-        profiles.create_profile(
-            "", 25, 30000, 1000, 5000, "beginner",
-        )
+    def test_empty_name(self):
+        with self.assertRaises(ValueError):
+            profiles.create_profile(
+                "", 25, 30000, 1000, 5000, "beginner",
+            )
 
-def test_long_name(self):
-    with self.assertRaises(ValueError):
-        profiles.create_profile(
-            "A" * 51, 25, 30000, 1000, 5000, "beginner",
-        )
+    def test_long_name(self):
+        with self.assertRaises(ValueError):
+            profiles.create_profile(
+                "A" * 51, 25, 30000, 1000, 5000, "beginner",
+            )
 
-def test_invalid_age_type(self):
-    with self.assertRaises(ValueError):
-        profiles.create_profile(
-            "Alex", "25", 30000, 1000, 5000, "beginner",
-        )
+    def test_invalid_age_type(self):
+        with self.assertRaises(ValueError):
+            profiles.create_profile(
+                "Alex", "25", 30000, 1000, 5000, "beginner",
+            )
 
-def test_underage(self):
-    with self.assertRaises(ValueError):
-        profiles.create_profile(
-            "Alex", 17, 30000, 1000, 5000, "beginner",
-        )
+    def test_underage(self):
+        with self.assertRaises(ValueError):
+            profiles.create_profile(
+                "Alex", 17, 30000, 1000, 5000, "beginner",
+            )
 
     def test_invalid_income_type(self):
         with self.assertRaises(ValueError):
@@ -108,11 +108,11 @@ def test_underage(self):
                 "Alex", 25, "money", 1000, 5000, "beginner",
             )
 
-def test_infinite_income(self):
-    with self.assertRaises(ValueError):
-        profiles.create_profile(
-            "Alex", 25, float("inf"), 1000, 5000, "beginner",
-        )
+    def test_infinite_income(self):
+        with self.assertRaises(ValueError):
+            profiles.create_profile(
+                "Alex", 25, float("inf"), 1000, 5000, "beginner",
+            )
 
     def test_invalid_experience_type(self):
         with self.assertRaises(ValueError):
