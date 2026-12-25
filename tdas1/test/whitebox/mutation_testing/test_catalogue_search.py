@@ -1,39 +1,45 @@
-"""Tests for issue #19."""
+"""Run each mutant against the branch suite in an isolated namespace."""
 
 import inspect
 import unittest
+from unittest.mock import patch
 
 from investment_assistant.products import catalogue_search as run
+from tdas1.test.whitebox.branch_coverage import (
+    test_catalogue_search as suite,
+)
 
-DATA = {
-    "F": {"name": "Growth", "kind": "fund", "price": 99},
-    "S": {"name": "Acme", "kind": "share", "price": 100},
-    "B": {"name": "Gilts", "kind": "bond", "price": 0},
-}
+CHANGES = [
+    ('price < low', 'price <= low'),
+    ('price > high', 'price >= high'),
+    ('high < low', 'high <= low'),
+    ('text not in code.casefold()', 'text in code.casefold()'),
+    ('text not in name', 'text in name'),
+    ('product["kind"] != kind', 'product["kind"] == kind'),
+    ('kind not in', 'kind in'),
+    ('low is None', 'low is not None'),
+    ('price is None', 'price is not None'),
+    ('return matches', 'return {}'),
+    ('query.strip().casefold()', 'query.strip()'),
+    ('high is None or', 'high is None and'),
+]
 
 
-class TestProducts(unittest.TestCase):
-
-    def test_mutant_1(self):
+class TestMutations(unittest.TestCase):
+    def test_baseline_and_mutants(self):
         source = inspect.getsource(run)
-        old = "price < minimum"
-        new = "price <= minimum"
-        self.assertEqual(source.count(old), 1)
-        namespace = {}
-        exec(source.replace(old, new), namespace)
-        mutant = namespace[run.__name__]
-        expected = ["F"]
-        self.assertEqual(list(run(DATA, "", None, 99, 99)), expected)
-        self.assertNotEqual(list(mutant(DATA, "", None, 99, 99)), expected)
-
-    def test_mutant_2(self):
-        source = inspect.getsource(run)
-        old = "price > maximum"
-        new = "price >= maximum"
-        self.assertEqual(source.count(old), 1)
-        namespace = {}
-        exec(source.replace(old, new), namespace)
-        mutant = namespace[run.__name__]
-        expected = ["S"]
-        self.assertEqual(list(run(DATA, "", None, 100, 100)), expected)
-        self.assertNotEqual(list(mutant(DATA, "", None, 100, 100)), expected)
+        baseline = unittest.defaultTestLoader.loadTestsFromModule(suite)
+        result = unittest.TestResult()
+        baseline.run(result)
+        self.assertTrue(result.wasSuccessful())
+        self.assertGreater(result.testsRun, 0)
+        for old, new in CHANGES:
+            with self.subTest(change=(old, new)):
+                self.assertEqual(source.count(old), 1)
+                env = run.__globals__.copy()
+                exec(source.replace(old, new), env)
+                tests = unittest.defaultTestLoader.loadTestsFromModule(suite)
+                with patch.object(suite, "run", env[run.__name__]):
+                    outcome = unittest.TestResult()
+                    tests.run(outcome)
+                self.assertTrue(outcome.failures or outcome.errors, old)

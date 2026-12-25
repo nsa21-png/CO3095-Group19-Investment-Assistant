@@ -21,3 +21,19 @@ class TestProducts(unittest.TestCase):
             expected = [k for k, v in DATA.items()
                         if v["price"] in range(low, high + 1)]
             self.assertEqual(list(run(DATA, "", None, low, high)), expected)
+
+    def test_random_bad_filters(self):
+        rng = Random(190)
+        for _ in range(40):
+            bad = rng.choice([False, -rng.randint(1, 100), 0.005])
+            with self.assertRaises(ValueError):
+                run(DATA, minimum=bad)
+            with self.assertRaises(ValueError):
+                run(DATA, maximum=bad)
+            with self.assertRaises(ValueError):
+                run(DATA, kind="invalid" + str(rng.random()))
+            with self.assertRaises(TypeError):
+                run(DATA, query=rng.randint(1, 20))
+            with self.assertRaises(ValueError):
+                run({"X": {"name": "A", "price": bad}})
+            self.assertEqual(run(DATA, "absent", "bond"), {})

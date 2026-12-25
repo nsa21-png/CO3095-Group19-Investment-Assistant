@@ -14,6 +14,7 @@ DATA = {
 class TestProducts(unittest.TestCase):
 
     def test_category_frames(self):
+        # Ordinary frames in TSLgenerator key order.
         frames = [
             (('', None, 0, None), ['F', 'S', 'B']),
             (('', None, 0, 99), ['F', 'B']),
@@ -44,3 +45,32 @@ class TestProducts(unittest.TestCase):
             with self.subTest(inputs=args):
                 result = run(DATA, *args)
                 self.assertEqual(list(result), expected)
+
+    def test_special_frames(self):
+        # Nontext query
+        args = (None,)
+        with self.assertRaises(TypeError):
+            run(DATA, *args)
+        # Unknown type
+        args = ("", "cash")
+        with self.assertRaises(ValueError):
+            run(DATA, *args)
+        # Bad lower
+        args = ("", None, -1)
+        with self.assertRaises(ValueError):
+            run(DATA, *args)
+        # Invalid upper
+        args = ("", None, 0, False)
+        with self.assertRaises(ValueError):
+            run(DATA, *args)
+        # Inverted range
+        args = ("", None, 1, 0)
+        with self.assertRaises(ValueError):
+            run(DATA, *args)
+        # Narrow range
+        args = ("", None, 1, 99)
+        self.assertEqual(list(run(DATA, *args)), ["F"])
+        # Penny fraction
+        args = ("", None, 0.001)
+        with self.assertRaises(ValueError):
+            run(DATA, *args)
