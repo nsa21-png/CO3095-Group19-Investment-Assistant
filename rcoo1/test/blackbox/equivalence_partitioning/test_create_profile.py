@@ -1,3 +1,11 @@
+"""RHEMA-01 create_profile: equivalence partitioning.
+
+Each test takes one value from a valid or invalid partition. The other
+inputs stay valid.
+
+Tool: unittest.
+"""
+
 import unittest
 
 from investment_assistant.profiles import create_profile

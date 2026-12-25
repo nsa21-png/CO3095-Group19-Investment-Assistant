@@ -1,3 +1,11 @@
+"""RHEMA-01 create_profile: branch coverage.
+
+Together the tests take every decision in the function both ways, true and
+false.
+
+Tool: unittest.
+"""
+
 import unittest
 from investment_assistant.profiles import create_profile
 

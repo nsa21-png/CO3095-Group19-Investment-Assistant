@@ -1,3 +1,11 @@
+"""RHEMA-01 create_profile: condition testing.
+
+Each part of a compound condition, such as age < 18 or age > 120, is
+tested on its own.
+
+Tool: unittest.
+"""
+
 import unittest
 from investment_assistant.profiles import create_profile
 
