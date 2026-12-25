@@ -1,7 +1,8 @@
 """RHEMA-03 assess_capacity: symbolic execution.
 
-The path conditions and tree are in assess_capacity_tree.md.
-Each test uses one concrete input that satisfies its path condition.
+The tree and the conditions C1 to C15 and D1 to D10 are in
+assess_capacity_tree.md. Each test uses one concrete input that satisfies its
+path condition.
 
 Tool: unittest.
 """
@@ -91,31 +92,60 @@ class AssessCapacitySymbolicPaths(FunctionTestCase):
     def test_15_years_too_high(self):
         self.check_error("Years must be from 0 to 60", years=61)
 
-    # P16: valid input and annual_income / 12 < monthly_expenses
-    def test_16_overspending(self):
+    # P16: valid, D1 true, D4 true, D5 true, D6 true, D8 true
+    def test_16_no_expenses(self):
+        self.check(
+            {"level": "high", "points": 8, "months_covered": float("inf")},
+            monthly_expenses=0,
+        )
+
+    # P17: valid, D1 false, D2 true, D4 true, D5 true, D6 true, D8 true
+    def test_17_every_factor_strong(self):
+        self.check({"level": "high", "points": 8, "months_covered": 6.0})
+
+    # P18: valid, D1 false, D2 true, D4 true, D5 true, D6 true, D8 false, D9
+    # false
+    def test_18_money_needed_soon(self):
+        self.check(
+            {"level": "low", "points": 6, "months_covered": 6.0}, years=4
+        )
+
+    # P19: valid, D1 false, D2 true, D4 true, D5 true, D6 false, D7 false, D8
+    # true
+    def test_19_large_debt(self):
+        self.check(
+            {"level": "medium", "points": 6, "months_covered": 6.0}, debt=12001
+        )
+
+    # P20: valid, D1 false, D2 true, D4 true, D5 false, D6 true, D8 true
+    def test_20_small_spare_income(self):
+        self.check(
+            {"level": "high", "points": 7, "months_covered": 6.0},
+            monthly_expenses=2500,
+            savings=15000,
+        )
+
+    # P21: valid, D1 false, D2 true, D4 false, D6 true, D8 true, D10 true
+    def test_21_overspending(self):
         self.check(
             {"level": "low", "points": 6, "months_covered": 6.7},
             monthly_expenses=3001,
             savings=20000,
         )
 
-    # P17: valid input and monthly_expenses > 0 and savings / monthly_expenses
-    # < 3 and annual_income / 12 >= monthly_expenses
-    def test_17_little_saved(self):
+    # P22: valid, D1 false, D2 false, D3 true, D4 true, D5 true, D6 false, D7
+    # true, D8 false, D9 true
+    def test_22_several_medium_factors(self):
         self.check(
-            {"level": "low", "points": 6, "months_covered": 2.5}, savings=5000
+            {"level": "medium", "points": 5, "months_covered": 3.0},
+            savings=6000,
+            debt=6000,
+            years=5,
         )
 
-    # P18: valid input and years < 5 and savings / monthly_expenses >= 6 and
-    # debt == 0
-    def test_18_money_needed_soon(self):
-        self.check(
-            {"level": "low", "points": 6, "months_covered": 6.0}, years=4
-        )
-
-    # P19: valid input and years < 10 and debt > savings and savings /
-    # monthly_expenses < 6 and annual_income / 12 == monthly_expenses
-    def test_19_too_few_points(self):
+    # P23: valid, D1 false, D2 false, D3 true, D4 false, D6 false, D7 false,
+    # D8 false, D9 true, D10 false
+    def test_23_too_few_points(self):
         self.check(
             {"level": "low", "points": 2, "months_covered": 3.0},
             monthly_expenses=3000,
@@ -124,44 +154,12 @@ class AssessCapacitySymbolicPaths(FunctionTestCase):
             years=5,
         )
 
-    # P20: valid input and 3 <= savings / monthly_expenses < 6 and 0 < debt <=
-    # savings and 5 <= years < 10
-    def test_20_several_medium_factors(self):
+    # P24: valid, D1 false, D2 false, D3 false, D4 true, D5 true, D6 true, D8
+    # true
+    def test_24_little_saved(self):
         self.check(
-            {"level": "medium", "points": 5, "months_covered": 3.0},
-            savings=6000,
-            debt=6000,
-            years=5,
+            {"level": "low", "points": 6, "months_covered": 2.5}, savings=5000
         )
-
-    # P21: valid input and debt > savings and savings / monthly_expenses >= 6
-    # and years >= 10
-    def test_21_large_debt(self):
-        self.check(
-            {"level": "medium", "points": 6, "months_covered": 6.0}, debt=12001
-        )
-
-    # P22: valid input and 0 < annual_income / 12 - monthly_expenses < 0.2 *
-    # annual_income / 12 and debt == 0
-    def test_22_small_spare_income(self):
-        self.check(
-            {"level": "high", "points": 7, "months_covered": 6.0},
-            monthly_expenses=2500,
-            savings=15000,
-        )
-
-    # P23: valid input and monthly_expenses == 0
-    def test_23_no_expenses(self):
-        self.check(
-            {"level": "high", "points": 8, "months_covered": float("inf")},
-            monthly_expenses=0,
-        )
-
-    # P24: valid input and savings / monthly_expenses >= 6 and annual_income /
-    # 12 - monthly_expenses >= 0.2 * annual_income / 12 and debt == 0 and
-    # years >= 10
-    def test_24_every_factor_strong(self):
-        self.check({"level": "high", "points": 8, "months_covered": 6.0})
 
 
 if __name__ == "__main__":

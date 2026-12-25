@@ -1,8 +1,7 @@
 """RHEMA-03 assess_capacity: concolic testing.
 
 The first test runs the seed input. Each later input was found by negating
-one constraint on an earlier path.
-See assess_capacity_trace.md.
+one constraint from an earlier run. See assess_capacity_trace.md.
 
 Tool: unittest.
 """
@@ -24,36 +23,40 @@ class AssessCapacityConcolic(FunctionTestCase):
         "years": 10,
     }
 
-    # Seed run
+    # Seed run, path P17
     def test_01_every_factor_strong(self):
         self.check({"level": "high", "points": 8, "months_covered": 6.0})
 
-    # Aim for P23: monthly_expenses == 0
-    def test_02_no_expenses(self):
+    # Run 1 with D8 made false: path P18
+    def test_02_money_needed_soon(self):
         self.check(
-            {"level": "high", "points": 8, "months_covered": float("inf")},
-            monthly_expenses=0,
+            {"level": "low", "points": 6, "months_covered": 6.0}, years=4
         )
 
-    # Aim for P22: 0 < annual_income / 12 - monthly_expenses < 0.2 *
-    # annual_income / 12 and debt == 0
-    def test_03_small_spare_income(self):
+    # Run 1 with D6 made false: path P19
+    def test_03_large_debt(self):
+        self.check(
+            {"level": "medium", "points": 6, "months_covered": 6.0}, debt=12001
+        )
+
+    # Run 1 with D5 made false: path P20
+    def test_04_small_spare_income(self):
         self.check(
             {"level": "high", "points": 7, "months_covered": 6.0},
             monthly_expenses=2500,
             savings=15000,
         )
 
-    # Aim for P21: debt > savings and savings / monthly_expenses >= 6 and
-    # years >= 10
-    def test_04_large_debt(self):
+    # Run 1 with D4 made false: path P21
+    def test_05_overspending(self):
         self.check(
-            {"level": "medium", "points": 6, "months_covered": 6.0}, debt=12001
+            {"level": "low", "points": 6, "months_covered": 6.7},
+            monthly_expenses=3001,
+            savings=20000,
         )
 
-    # Aim for P20: 3 <= savings / monthly_expenses < 6 and 0 < debt <= savings
-    # and 5 <= years < 10
-    def test_05_several_medium_factors(self):
+    # Run 1 with D2 made false: path P22
+    def test_06_several_medium_factors(self):
         self.check(
             {"level": "medium", "points": 5, "months_covered": 3.0},
             savings=6000,
@@ -61,9 +64,8 @@ class AssessCapacityConcolic(FunctionTestCase):
             years=5,
         )
 
-    # Aim for P19: years < 10 and debt > savings and savings /
-    # monthly_expenses < 6 and annual_income / 12 == monthly_expenses
-    def test_06_too_few_points(self):
+    # Run 6 with D4 made false: path P23
+    def test_07_too_few_points(self):
         self.check(
             {"level": "low", "points": 2, "months_covered": 3.0},
             monthly_expenses=3000,
@@ -72,92 +74,84 @@ class AssessCapacityConcolic(FunctionTestCase):
             years=5,
         )
 
-    # Aim for P18: years < 5 and savings / monthly_expenses >= 6 and debt == 0
-    def test_07_money_needed_soon(self):
-        self.check(
-            {"level": "low", "points": 6, "months_covered": 6.0}, years=4
-        )
-
-    # Aim for P17: monthly_expenses > 0 and savings / monthly_expenses < 3 and
-    # annual_income / 12 >= monthly_expenses
+    # Run 6 with D3 made false: path P24
     def test_08_little_saved(self):
         self.check(
             {"level": "low", "points": 6, "months_covered": 2.5}, savings=5000
         )
 
-    # Aim for P16: annual_income / 12 < monthly_expenses
-    def test_09_overspending(self):
+    # Run 1 with D1 made true: path P16
+    def test_09_no_expenses(self):
         self.check(
-            {"level": "low", "points": 6, "months_covered": 6.7},
-            monthly_expenses=3001,
-            savings=20000,
+            {"level": "high", "points": 8, "months_covered": float("inf")},
+            monthly_expenses=0,
         )
 
-    # Aim for P15: years > 60
+    # Run 1 with C15 made true: path P15
     def test_10_years_too_high(self):
         self.check_error("Years must be from 0 to 60", years=61)
 
-    # Aim for P14: years < 0
+    # Run 1 with C14 made true: path P14
     def test_11_years_too_low(self):
         self.check_error("Years must be from 0 to 60", years=-1)
 
-    # Aim for P13: type(years) is not int
+    # Run 1 with C13 made true: path P13
     def test_12_years_is_not_whole(self):
         self.check_error("Years must be a whole", years=5.5)
 
-    # Aim for P12: debt < 0
+    # Run 1 with C12 made true: path P12
     def test_13_debt_is_negative(self):
         self.check_error("Debt cannot be negative", debt=-1)
 
-    # Aim for P11: not math.isfinite(debt)
+    # Run 1 with C11 made true: path P11
     def test_14_debt_is_infinite(self):
         self.check_error("Debt must be a finite", debt=float("inf"))
 
-    # Aim for P10: type(debt) not in (int, float)
+    # Run 1 with C10 made true: path P10
     def test_15_debt_is_text(self):
         self.check_error("Debt must be a number", debt="100")
 
-    # Aim for P9: savings < 0
+    # Run 1 with C9 made true: path P9
     def test_16_savings_is_negative(self):
         self.check_error("Savings cannot be negative", savings=-1)
 
-    # Aim for P8: not math.isfinite(savings)
+    # Run 1 with C8 made true: path P8
     def test_17_savings_is_infinite(self):
         self.check_error("Savings must be a finite", savings=float("inf"))
 
-    # Aim for P7: type(savings) not in (int, float)
+    # Run 1 with C7 made true: path P7
     def test_18_savings_is_text(self):
         self.check_error("Savings must be a number", savings="100")
 
-    # Aim for P6: monthly_expenses < 0
+    # Run 1 with C6 made true: path P6
     def test_19_monthly_expenses_is_negative(self):
         self.check_error(
             "Monthly expenses cannot be negative", monthly_expenses=-1
         )
 
-    # Aim for P5: not math.isfinite(monthly_expenses)
+    # Run 1 with C5 made true: path P5
     def test_20_monthly_expenses_is_infinite(self):
         self.check_error(
             "Monthly expenses must be a finite", monthly_expenses=float("inf")
         )
 
-    # Aim for P4: type(monthly_expenses) not in (int, float)
+    # Run 1 with C4 made true: path P4
     def test_21_monthly_expenses_is_text(self):
         self.check_error(
             "Monthly expenses must be a number", monthly_expenses="100"
         )
 
-    # Aim for P3: annual_income < 0
+    # Run 1 with C3 made true: path P3
     def test_22_annual_income_is_negative(self):
         self.check_error("Annual income cannot be negative", annual_income=-1)
 
-    # Aim for P2: not math.isfinite(annual_income)
+    # Run 1 with C2 made true: path P2
     def test_23_annual_income_is_infinite(self):
         self.check_error(
             "Annual income must be a finite", annual_income=float("inf")
         )
 
-    # Aim for P1: type(annual_income) not in (int, float)
+    # Run 1 with C1 made true: path P1
     def test_24_annual_income_is_text(self):
         self.check_error("Annual income must be a number", annual_income="100")
 
