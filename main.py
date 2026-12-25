@@ -1,6 +1,6 @@
 """Start the Financial Investment Assistant."""
 
-from investment_assistant import calculator_menu, menu
+from investment_assistant import calculator_menu, menu, profile_menu
 from investment_assistant.product_menu import ProductMenu
 
 # Each section is a title and the function that opens it.
@@ -16,6 +16,7 @@ def main():
         ("Catalogue search", products.search),
         ("Watchlist", products.open_watchlist),
         ("Price alerts", products.open_alerts),
+        ("Investor profile", profile_menu.open_menu),
     ])
 
 

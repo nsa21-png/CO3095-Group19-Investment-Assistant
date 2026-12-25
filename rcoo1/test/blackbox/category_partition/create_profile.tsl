@@ -1,0 +1,45 @@
+# RHEMA-01 - Investor Profile Creation
+# Category Partition Specification
+
+# Investor name
+Name:
+    Valid name.
+    Empty name. [error]
+    Name exceeding 50 characters. [error]
+    Non-text name. [error]
+
+# Investor age
+Age:
+    Between 18 and 120.
+    Below 18. [error]
+    Above 120. [error]
+    Non-integer age. [error]
+
+# Annual income
+Annual Income:
+    Valid non-negative income.
+    Negative income. [error]
+    Non-numeric income. [error]
+    Non-finite income. [error]
+
+# Monthly expenses
+Monthly Expenses:
+    Valid non-negative expenses.
+    Negative expenses. [error]
+    Non-numeric expenses. [error]
+    Non-finite expenses. [error]
+
+# Current savings
+Savings:
+    Valid non-negative savings.
+    Negative savings. [error]
+    Non-numeric savings. [error]
+    Non-finite savings. [error]
+
+# Investment experience
+Experience:
+    Beginner.
+    Intermediate.
+    Advanced.
+    Unsupported experience. [error]
+    Non-text experience. [error]

@@ -1,0 +1,95 @@
+
+Test Case 1  		<error>
+   Name :  Empty name
+
+
+Test Case 2  		<error>
+   Name :  Name exceeding 50 characters
+
+
+Test Case 3  		<error>
+   Name :  Non-text name
+
+
+Test Case 4  		<error>
+   Age :  Below 18
+
+
+Test Case 5  		<error>
+   Age :  Above 120
+
+
+Test Case 6  		<error>
+   Age :  Non-integer age
+
+
+Test Case 7  		<error>
+   Annual Income :  Negative income
+
+
+Test Case 8  		<error>
+   Annual Income :  Non-numeric income
+
+
+Test Case 9  		<error>
+   Annual Income :  Non-finite income
+
+
+Test Case 10 		<error>
+   Monthly Expenses :  Negative expenses
+
+
+Test Case 11 		<error>
+   Monthly Expenses :  Non-numeric expenses
+
+
+Test Case 12 		<error>
+   Monthly Expenses :  Non-finite expenses
+
+
+Test Case 13 		<error>
+   Savings :  Negative savings
+
+
+Test Case 14 		<error>
+   Savings :  Non-numeric savings
+
+
+Test Case 15 		<error>
+   Savings :  Non-finite savings
+
+
+Test Case 16 		<error>
+   Experience :  Unsupported experience
+
+
+Test Case 17 		<error>
+   Experience :  Non-text experience
+
+
+Test Case 18 		(Key = 1.1.1.1.1.1.)
+   Name             :  Valid name
+   Age              :  Between 18 and 120
+   Annual Income    :  Valid non-negative income
+   Monthly Expenses :  Valid non-negative expenses
+   Savings          :  Valid non-negative savings
+   Experience       :  Beginner
+
+
+Test Case 19 		(Key = 1.1.1.1.1.2.)
+   Name             :  Valid name
+   Age              :  Between 18 and 120
+   Annual Income    :  Valid non-negative income
+   Monthly Expenses :  Valid non-negative expenses
+   Savings          :  Valid non-negative savings
+   Experience       :  Intermediate
+
+
+Test Case 20 		(Key = 1.1.1.1.1.3.)
+   Name             :  Valid name
+   Age              :  Between 18 and 120
+   Annual Income    :  Valid non-negative income
+   Monthly Expenses :  Valid non-negative expenses
+   Savings          :  Valid non-negative savings
+   Experience       :  Advanced
+
