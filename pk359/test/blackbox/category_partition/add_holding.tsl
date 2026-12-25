@@ -1,0 +1,528 @@
+
+Test Case 1  		<error>
+   Portfolio :  missing
+
+
+Test Case 2  		<error>
+   Symbol :  not text
+
+
+Test Case 3  		<error>
+   Symbol :  invalid
+
+
+Test Case 4  		<error>
+   Asset type :  unknown
+
+
+Test Case 5  		<error>
+   Account :  wrapper, crypto
+
+
+Test Case 6  		<error>
+   Quantity :  not positive
+
+
+Test Case 7  		<error>
+   Quantity :  fraction, bond
+
+
+Test Case 8  		<error>
+   Unit price :  not positive
+
+
+Test Case 9  		<error>
+   Currency :  unsupported
+
+
+Test Case 10  		<error>
+   Currency :  foreign, no rate
+
+
+Test Case 11  		<error>
+   Holdings :  50 already held
+
+
+Test Case 12  		<error>
+   Holdings :  same symbol, other type
+
+
+Test Case 13 		(Key = 2.3.2.1.2.2.2.3.)
+
+   Portfolio   :  present
+
+   Symbol      :  valid
+
+   Asset type  :  stock
+
+   Account     :  general
+
+   Quantity    :  whole
+
+   Unit price  :  positive
+
+   Currency    :  same as portfolio
+
+   Holdings    :  new symbol
+
+
+
+Test Case 14 		(Key = 2.3.2.1.2.2.2.4.)
+
+   Portfolio   :  present
+
+   Symbol      :  valid
+
+   Asset type  :  stock
+
+   Account     :  general
+
+   Quantity    :  whole
+
+   Unit price  :  positive
+
+   Currency    :  same as portfolio
+
+   Holdings    :  same symbol, same type
+
+
+
+Test Case 15 		(Key = 2.3.2.1.2.2.3.3.)
+
+   Portfolio   :  present
+
+   Symbol      :  valid
+
+   Asset type  :  stock
+
+   Account     :  general
+
+   Quantity    :  whole
+
+   Unit price  :  positive
+
+   Currency    :  foreign, rate
+
+   Holdings    :  new symbol
+
+
+
+Test Case 16 		(Key = 2.3.2.1.2.2.3.4.)
+
+   Portfolio   :  present
+
+   Symbol      :  valid
+
+   Asset type  :  stock
+
+   Account     :  general
+
+   Quantity    :  whole
+
+   Unit price  :  positive
+
+   Currency    :  foreign, rate
+
+   Holdings    :  same symbol, same type
+
+
+
+Test Case 17 		(Key = 2.3.2.1.3.2.2.3.)
+
+   Portfolio   :  present
+
+   Symbol      :  valid
+
+   Asset type  :  stock
+
+   Account     :  general
+
+   Quantity    :  fraction
+
+   Unit price  :  positive
+
+   Currency    :  same as portfolio
+
+   Holdings    :  new symbol
+
+
+
+Test Case 18 		(Key = 2.3.2.1.3.2.2.4.)
+
+   Portfolio   :  present
+
+   Symbol      :  valid
+
+   Asset type  :  stock
+
+   Account     :  general
+
+   Quantity    :  fraction
+
+   Unit price  :  positive
+
+   Currency    :  same as portfolio
+
+   Holdings    :  same symbol, same type
+
+
+
+Test Case 19 		(Key = 2.3.2.1.3.2.3.3.)
+
+   Portfolio   :  present
+
+   Symbol      :  valid
+
+   Asset type  :  stock
+
+   Account     :  general
+
+   Quantity    :  fraction
+
+   Unit price  :  positive
+
+   Currency    :  foreign, rate
+
+   Holdings    :  new symbol
+
+
+
+Test Case 20 		(Key = 2.3.2.1.3.2.3.4.)
+
+   Portfolio   :  present
+
+   Symbol      :  valid
+
+   Asset type  :  stock
+
+   Account     :  general
+
+   Quantity    :  fraction
+
+   Unit price  :  positive
+
+   Currency    :  foreign, rate
+
+   Holdings    :  same symbol, same type
+
+
+
+Test Case 21 		(Key = 2.3.2.2.2.2.2.3.)
+
+   Portfolio   :  present
+
+   Symbol      :  valid
+
+   Asset type  :  stock
+
+   Account     :  wrapper
+
+   Quantity    :  whole
+
+   Unit price  :  positive
+
+   Currency    :  same as portfolio
+
+   Holdings    :  new symbol
+
+
+
+Test Case 22 		(Key = 2.3.2.2.2.2.2.4.)
+
+   Portfolio   :  present
+
+   Symbol      :  valid
+
+   Asset type  :  stock
+
+   Account     :  wrapper
+
+   Quantity    :  whole
+
+   Unit price  :  positive
+
+   Currency    :  same as portfolio
+
+   Holdings    :  same symbol, same type
+
+
+
+Test Case 23 		(Key = 2.3.2.2.2.2.3.3.)
+
+   Portfolio   :  present
+
+   Symbol      :  valid
+
+   Asset type  :  stock
+
+   Account     :  wrapper
+
+   Quantity    :  whole
+
+   Unit price  :  positive
+
+   Currency    :  foreign, rate
+
+   Holdings    :  new symbol
+
+
+
+Test Case 24 		(Key = 2.3.2.2.2.2.3.4.)
+
+   Portfolio   :  present
+
+   Symbol      :  valid
+
+   Asset type  :  stock
+
+   Account     :  wrapper
+
+   Quantity    :  whole
+
+   Unit price  :  positive
+
+   Currency    :  foreign, rate
+
+   Holdings    :  same symbol, same type
+
+
+
+Test Case 25 		(Key = 2.3.2.2.3.2.2.3.)
+
+   Portfolio   :  present
+
+   Symbol      :  valid
+
+   Asset type  :  stock
+
+   Account     :  wrapper
+
+   Quantity    :  fraction
+
+   Unit price  :  positive
+
+   Currency    :  same as portfolio
+
+   Holdings    :  new symbol
+
+
+
+Test Case 26 		(Key = 2.3.2.2.3.2.2.4.)
+
+   Portfolio   :  present
+
+   Symbol      :  valid
+
+   Asset type  :  stock
+
+   Account     :  wrapper
+
+   Quantity    :  fraction
+
+   Unit price  :  positive
+
+   Currency    :  same as portfolio
+
+   Holdings    :  same symbol, same type
+
+
+
+Test Case 27 		(Key = 2.3.2.2.3.2.3.3.)
+
+   Portfolio   :  present
+
+   Symbol      :  valid
+
+   Asset type  :  stock
+
+   Account     :  wrapper
+
+   Quantity    :  fraction
+
+   Unit price  :  positive
+
+   Currency    :  foreign, rate
+
+   Holdings    :  new symbol
+
+
+
+Test Case 28 		(Key = 2.3.2.2.3.2.3.4.)
+
+   Portfolio   :  present
+
+   Symbol      :  valid
+
+   Asset type  :  stock
+
+   Account     :  wrapper
+
+   Quantity    :  fraction
+
+   Unit price  :  positive
+
+   Currency    :  foreign, rate
+
+   Holdings    :  same symbol, same type
+
+
+
+Test Case 29 		(Key = 2.3.3.1.2.2.2.3.)
+
+   Portfolio   :  present
+
+   Symbol      :  valid
+
+   Asset type  :  bond
+
+   Account     :  general
+
+   Quantity    :  whole
+
+   Unit price  :  positive
+
+   Currency    :  same as portfolio
+
+   Holdings    :  new symbol
+
+
+
+Test Case 30 		(Key = 2.3.3.1.2.2.2.4.)
+
+   Portfolio   :  present
+
+   Symbol      :  valid
+
+   Asset type  :  bond
+
+   Account     :  general
+
+   Quantity    :  whole
+
+   Unit price  :  positive
+
+   Currency    :  same as portfolio
+
+   Holdings    :  same symbol, same type
+
+
+
+Test Case 31 		(Key = 2.3.3.1.2.2.3.3.)
+
+   Portfolio   :  present
+
+   Symbol      :  valid
+
+   Asset type  :  bond
+
+   Account     :  general
+
+   Quantity    :  whole
+
+   Unit price  :  positive
+
+   Currency    :  foreign, rate
+
+   Holdings    :  new symbol
+
+
+
+Test Case 32 		(Key = 2.3.3.1.2.2.3.4.)
+
+   Portfolio   :  present
+
+   Symbol      :  valid
+
+   Asset type  :  bond
+
+   Account     :  general
+
+   Quantity    :  whole
+
+   Unit price  :  positive
+
+   Currency    :  foreign, rate
+
+   Holdings    :  same symbol, same type
+
+
+
+Test Case 33 		(Key = 2.3.4.1.2.2.2.3.)
+
+   Portfolio   :  present
+
+   Symbol      :  valid
+
+   Asset type  :  crypto
+
+   Account     :  general
+
+   Quantity    :  whole
+
+   Unit price  :  positive
+
+   Currency    :  same as portfolio
+
+   Holdings    :  new symbol
+
+
+
+Test Case 34 		(Key = 2.3.4.1.2.2.2.4.)
+
+   Portfolio   :  present
+
+   Symbol      :  valid
+
+   Asset type  :  crypto
+
+   Account     :  general
+
+   Quantity    :  whole
+
+   Unit price  :  positive
+
+   Currency    :  same as portfolio
+
+   Holdings    :  same symbol, same type
+
+
+
+Test Case 35 		(Key = 2.3.4.1.2.2.3.3.)
+
+   Portfolio   :  present
+
+   Symbol      :  valid
+
+   Asset type  :  crypto
+
+   Account     :  general
+
+   Quantity    :  whole
+
+   Unit price  :  positive
+
+   Currency    :  foreign, rate
+
+   Holdings    :  new symbol
+
+
+
+Test Case 36 		(Key = 2.3.4.1.2.2.3.4.)
+
+   Portfolio   :  present
+
+   Symbol      :  valid
+
+   Asset type  :  crypto
+
+   Account     :  general
+
+   Quantity    :  whole
+
+   Unit price  :  positive
+
+   Currency    :  foreign, rate
+
+   Holdings    :  same symbol, same type
+
+
