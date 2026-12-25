@@ -1,3 +1,11 @@
+"""RHEMA-01 create_profile: loop testing.
+
+The loop checks three amounts, so the tests stop it in the first, second
+and third iteration and also let it finish.
+
+Tool: unittest.
+"""
+
 import unittest
 from investment_assistant.profiles import create_profile
 

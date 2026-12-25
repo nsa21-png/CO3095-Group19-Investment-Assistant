@@ -1,3 +1,12 @@
+"""RHEMA-01 create_profile: mutation testing.
+
+Four copies of the function each have one relational operator changed
+(ROR). A mutant is killed when a boundary input gives a different result
+from the original.
+
+Tool: unittest.
+"""
+
 import inspect
 import unittest
 

@@ -1,3 +1,11 @@
+"""RHEMA-01 create_profile: concolic testing.
+
+The first test runs a valid seed input. Each later test negates one
+condition. See concolic_trace.md.
+
+Tool: unittest.
+"""
+
 import unittest
 
 from investment_assistant.profiles import create_profile

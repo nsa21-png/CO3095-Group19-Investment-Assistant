@@ -1,7 +1,8 @@
 """RHEMA-02 score_tolerance: symbolic execution.
 
-The path conditions and tree are in score_tolerance_tree.md.
-Each test uses one concrete input that satisfies its path condition.
+The tree and the conditions C1 to C5 and D1 to D4 are in
+score_tolerance_tree.md. Each test uses one concrete input that satisfies its
+path condition.
 
 Tool: unittest.
 """
@@ -41,46 +42,64 @@ class ScoreToleranceSymbolicPaths(FunctionTestCase):
             "Answer 5 must be from 1 to 4", answers=[2, 2, 2, 2, 5]
         )
 
-    # P6: valid input and sum(answers) <= 9 and answers[:2] not in ([1, 4],
-    # [4, 1])
-    def test_06_low_score(self):
+    # P6: valid, D1 true, D3 true
+    def test_06_low_sells_but_wants_growth(self):
+        self.check(
+            {"score": 8, "level": "low", "consistent": False},
+            answers=[1, 4, 1, 1, 1],
+        )
+
+    # P7: valid, D1 true, D3 false, D4 true
+    def test_07_low_buys_but_wants_steady(self):
+        self.check(
+            {"score": 8, "level": "low", "consistent": False},
+            answers=[4, 1, 1, 1, 1],
+        )
+
+    # P8: valid, D1 true, D3 false, D4 false
+    def test_08_low_score(self):
         self.check(
             {"score": 9, "level": "low", "consistent": True},
             answers=[1, 2, 2, 2, 2],
         )
 
-    # P7: valid input and 9 < sum(answers) <= 15 and answers[:2] not in ([1,
-    # 4], [4, 1])
-    def test_07_medium_score(self):
-        self.check({"score": 10, "level": "medium", "consistent": True})
-
-    # P8: valid input and sum(answers) > 15
-    def test_08_high_score(self):
-        self.check(
-            {"score": 18, "level": "high", "consistent": True},
-            answers=[4, 4, 4, 3, 3],
-        )
-
-    # P9: valid input and 9 < sum(answers) <= 15 and answers[:2] == [1, 4]
-    def test_09_sells_but_wants_growth(self):
+    # P9: valid, D1 false, D2 true, D3 true
+    def test_09_medium_sells_but_wants_growth(self):
         self.check(
             {"score": 11, "level": "medium", "consistent": False},
             answers=[1, 4, 2, 2, 2],
         )
 
-    # P10: valid input and 9 < sum(answers) <= 15 and answers[:2] == [4, 1]
-    def test_10_buys_but_wants_steady(self):
+    # P10: valid, D1 false, D2 true, D3 false, D4 true
+    def test_10_medium_buys_but_wants_steady(self):
         self.check(
             {"score": 11, "level": "medium", "consistent": False},
             answers=[4, 1, 2, 2, 2],
         )
 
-    # P11: valid input and sum(answers) <= 9 and answers[:2] in ([1, 4], [4,
-    # 1])
-    def test_11_low_and_inconsistent(self):
+    # P11: valid, D1 false, D2 true, D3 false, D4 false
+    def test_11_medium_score(self):
+        self.check({"score": 10, "level": "medium", "consistent": True})
+
+    # P12: valid, D1 false, D2 false, D3 true
+    def test_12_high_sells_but_wants_growth(self):
         self.check(
-            {"score": 8, "level": "low", "consistent": False},
-            answers=[1, 4, 1, 1, 1],
+            {"score": 17, "level": "high", "consistent": False},
+            answers=[1, 4, 4, 4, 4],
+        )
+
+    # P13: valid, D1 false, D2 false, D3 false, D4 true
+    def test_13_high_buys_but_wants_steady(self):
+        self.check(
+            {"score": 16, "level": "high", "consistent": False},
+            answers=[4, 1, 4, 4, 3],
+        )
+
+    # P14: valid, D1 false, D2 false, D3 false, D4 false
+    def test_14_high_score(self):
+        self.check(
+            {"score": 18, "level": "high", "consistent": True},
+            answers=[4, 4, 4, 3, 3],
         )
 
 
