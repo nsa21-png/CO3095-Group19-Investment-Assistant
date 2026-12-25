@@ -1,63 +1,37 @@
-"""Tests for issue #19."""
+"""Pair accepted and rejected inputs at the search decisions."""
 
 import unittest
 
 from investment_assistant.products import catalogue_search as run
 
-DATA = {
-    "F": {"name": "Growth", "kind": "fund", "price": 99},
-    "S": {"name": "Acme", "kind": "share", "price": 100},
-    "B": {"name": "Gilts", "kind": "bond", "price": 0},
+ROWS = {
+    "A1": dict(kind="fund", name="North", price=4),
+    "P2": dict(kind="share", name="South", price=5),
+    "Q3": dict(kind="fund", name="West", price=6),
 }
 
 
-class TestProducts(unittest.TestCase):
+class TestSearchBranches(unittest.TestCase):
+    def test_name_code_neither_and_kind(self):
+        self.assertEqual(list(run(ROWS, " WEST ")), ["Q3"])
+        self.assertEqual(list(run(ROWS, "a1", "fund")), ["A1"])
+        self.assertEqual(run(ROWS, "p2", "fund"), {})
+        self.assertEqual(run(ROWS, "east"), {})
 
-    def test_branch(self):
-        args = ("", None, 1, 99)
-        self.assertEqual("".join(run(DATA, *args)), "F")
-        args = ("f",)
-        self.assertEqual("".join(run(DATA, *args)), "F")
-
-    def test_invalid_inputs(self):
-        with self.assertRaises(TypeError):
-            run(DATA, None)
-        for args in [("", "cash"), ("", None, -1), ("", None, 1, 0),
-                     ("", None, 0, False)]:
-            with self.subTest(args=args), self.assertRaises(ValueError):
-                run(DATA, *args)
-        bad = {"X": {"name": "Fault", "kind": "bond", "price": -1}}
+    def test_maximum_omitted_valid_or_reversed(self):
+        self.assertEqual(list(run(ROWS, minimum=5)), ["P2", "Q3"])
+        self.assertEqual(list(run(ROWS, minimum=5, maximum=5)), ["P2"])
         with self.assertRaises(ValueError):
-            run(bad)
+            run(ROWS, minimum=6, maximum=4)
 
-    def test_filter_outcomes(self):
-        self.assertEqual(run({}), {})
-        self.assertEqual(run(DATA), DATA)
-        self.assertEqual(run(DATA, "xx"), {})
-        self.assertEqual(list(run(DATA, "S", "share")), ["S"])
-        self.assertEqual(list(run(DATA, "growth")), ["F"])
-        self.assertEqual(list(run(DATA, "", None, 1, 99)), ["F"])
-
-    def test_penny_edges(self):
-        data = {"X": {"name": "Exact", "kind": "fund", "price": 9.99}}
-        self.assertEqual(run(data, minimum=9.99, maximum=9.99), data)
-        self.assertEqual(run(data, maximum=9.98), {})
-        self.assertEqual(run(data, minimum=10), {})
-        for invalid in (-0.01, 9.999, float("nan"), True, "9.99"):
-            with self.subTest(limit=invalid), self.assertRaises(ValueError):
-                run(data, maximum=invalid)
-
-    def test_pound_partitions(self):
-        # Independent paths through _pounds, including non-finite amounts.
-        from decimal import Decimal
-
-        from investment_assistant.products import _pounds
-
-        cases = [
-            (False, None), (float("inf"), None), (-1, None),
-            (0, Decimal(0)), (Decimal("9.990"), Decimal("9.99")),
-            (9.991, None), (9.99, Decimal("9.99")),
-        ]
-        for value, expected in cases:
-            with self.subTest(amount=value):
-                self.assertEqual(_pounds(value), expected)
+    def test_rejected_side_of_guards(self):
+        with self.assertRaises(TypeError):
+            run(ROWS, 10)
+        for filters in (dict(kind=""), dict(minimum=True),
+                        dict(maximum=float("inf")), dict(minimum=0.009)):
+            with self.subTest(filters=filters), self.assertRaises(ValueError):
+                run(ROWS, **filters)
+        damaged = {"A1": dict(ROWS["A1"], price=-5)}
+        self.assertEqual(run(damaged, "missing"), {})
+        with self.assertRaises(ValueError):
+            run(damaged, "A1")

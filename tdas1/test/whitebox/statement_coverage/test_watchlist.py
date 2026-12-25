@@ -1,41 +1,35 @@
-"""Tests for issue #20."""
+"""Execute every update and distinguish all watchlist error statements."""
 
 import unittest
 
-from investment_assistant.products import watchlist as run
-
-DATA = {
-    "F": {"name": "Growth", "kind": "fund", "price": 99},
-    "S": {"name": "Acme", "kind": "share", "price": 100},
-    "B": {"name": "Gilts", "kind": "bond", "price": 0},
-}
+from investment_assistant.products import watchlist
 
 
-class TestProducts(unittest.TestCase):
+class TestWatchlistStatements(unittest.TestCase):
+    def test_saved_product_lifecycle(self):
+        data = {"A": {}, "B": {}}
+        previous = ["A"]
+        followed = watchlist(data, previous, "add", "B")
+        self.assertEqual(followed, ["A", "B"])
+        # Importing a duplicate and saving it again leaves one copy.
+        imported = followed + ["B"]
+        self.assertEqual(watchlist(data, imported, "add", "B"), followed)
+        remaining = watchlist(data, followed, "remove", "A")
+        self.assertEqual(remaining, ["B"])
+        self.assertEqual(watchlist(data, remaining, "clear"), [])
+        self.assertEqual(previous, ["A"])
 
-    def test_statement(self):
-        args = (["S", "F"], "remove", "F")
-        self.assertEqual(run(DATA, *args), ["S"])
-
-    def test_invalid_requests(self):
-        with self.assertRaises(TypeError):
-            run(DATA, None)
-        for args in [([], "bad"), ([], "clear", "F"), ([], "add", "X"),
-                     ([], "remove", None), ([], "add", " "), ([1],),
-                     ([" "],)]:
-            with self.subTest(args=args), self.assertRaises(ValueError):
-                run(DATA, *args)
-
-    def test_actions(self):
-        self.assertEqual(run(DATA, ["S"], "clear"), [])
-        self.assertEqual(run(DATA, [], "add", "F"), ["F"])
-        self.assertEqual(run(DATA, ["F"], "add", "F"), ["F"])
-        self.assertEqual(run(DATA, ["F", "S"], "remove", "F"), ["S"])
-        self.assertEqual(run(DATA, ["S", "S"]), ["S"])
-
-    def test_ownership(self):
-        saved = ["F"]
-        result = run(DATA, saved, "add", "S")
-        self.assertEqual(result, ["F", "S"])
-        self.assertEqual(saved, ["F"])
-        self.assertEqual(run(DATA, ["X"], "remove", "X"), [])
+    def test_validation_messages(self):
+        with self.assertRaisesRegex(TypeError, "Expected a list or tuple"):
+            watchlist({}, set())
+        cases = [
+            (([], "rename"), "Invalid action"),
+            (([], "view", "unused"), "Unexpected code"),
+            (([], "remove", ""), "Product code required"),
+            ((["A", 9],), "Invalid saved code"),
+            ((["A"], "add", "B"), "Unknown product"),
+        ]
+        for args, message in cases:
+            with self.subTest(args=args):
+                with self.assertRaisesRegex(ValueError, message):
+                    watchlist({}, *args)

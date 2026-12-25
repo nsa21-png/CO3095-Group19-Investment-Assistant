@@ -45,11 +45,20 @@ def _traced(function, events):
     return namespace[function.__name__]
 
 
+def _paths(name):
+    root = Path(__file__).parent / "test" / "whitebox" / "symbolic_execution"
+    return json.loads((root / (name + ".json")).read_text(encoding="utf8"))
+
+
+def report_rows():
+    """Select the Watchlist leaves reachable with at most one iteration."""
+    return [(i, row) for i, row in enumerate(_paths("watchlist"), 1)
+            if row[0].count("*+") <= 1]
+
+
 def check_tree(test, function, count, concolic):
-    """Run originals against the oracle and compare observed decisions."""
-    root = Path(__file__).parent / 'test' / 'whitebox' / 'symbolic_execution'
-    path = root / (function.__name__ + '.json')
-    rows = json.loads(path.read_text(encoding='utf8'))
+    """Check bounded symbolic witnesses or replay parent-based flips."""
+    rows = _paths(function.__name__)
     test.assertEqual(len(rows), count)
     test.assertEqual(len({tuple(row[0]) for row in rows}), count)
     events = []
@@ -68,10 +77,18 @@ def check_tree(test, function, count, concolic):
                         call(*args)
                 else:
                     test.assertEqual(call(*args), expected)
-            test.assertEqual(events, route)
-            if concolic and number > 1:
+            if not concolic:
+                test.assertLessEqual(route.count("*+"), 2)
+                test.assertEqual(events, route)
+            elif number == 1:
+                test.assertIsNone(parent)
+                test.assertEqual(events, route)
+            else:
                 test.assertTrue(0 < parent < number)
                 base = observed[parent - 1]
+                test.assertGreaterEqual(pos, 0)
+                test.assertNotEqual(args, rows[parent - 1][1])
+                test.assertEqual(events, route)
                 test.assertEqual(base[:pos], events[:pos])
                 test.assertEqual(base[pos][0], events[pos][0])
                 test.assertNotEqual(base[pos][1], events[pos][1])

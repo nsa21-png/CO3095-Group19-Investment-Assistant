@@ -1,60 +1,39 @@
-"""Tests for issue #19."""
+"""Group by match source, product class and rejected input class."""
 
 import unittest
+from decimal import Decimal
 
-from investment_assistant.products import catalogue_search as run
+from investment_assistant.products import catalogue_search
 
-DATA = {
-    "F": {"name": "Growth", "kind": "fund", "price": 99},
-    "S": {"name": "Acme", "kind": "share", "price": 100},
-    "B": {"name": "Gilts", "kind": "bond", "price": 0},
+PRODUCTS = {
+    "UK1": dict(name="Severn", kind="share", price=8.55),
+    "UK2": dict(name="Hills", kind="fund", price=Decimal("15.50")),
+    "EU1": dict(name="Euro", kind="bond", price=25),
 }
 
 
-class TestProducts(unittest.TestCase):
-
-    def test_equivalence(self):
-        args = ("  gRoWth ",)
-        self.assertEqual("".join(run(DATA, *args)), "F")
-        args = ("absent",)
-        self.assertEqual("".join(run(DATA, *args)), "")
-        args = (None,)
-        with self.assertRaises(TypeError):
-            run(DATA, *args)
-        args = ("", "cash")
-        with self.assertRaises(ValueError):
-            run(DATA, *args)
-
-    def test_invalid_inputs(self):
-        with self.assertRaises(TypeError):
-            run(DATA, None)
-        for args in [("", "cash"), ("", None, -1), ("", None, 1, 0),
-                     ("", None, 0, False)]:
-            with self.subTest(args=args), self.assertRaises(ValueError):
-                run(DATA, *args)
-        bad = {"X": {"name": "Fault", "kind": "bond", "price": -1}}
-        with self.assertRaises(ValueError):
-            run(bad)
-
-    def test_filter_outcomes(self):
-        self.assertEqual(run({}), {})
-        self.assertEqual(run(DATA), DATA)
-        self.assertEqual(run(DATA, "xx"), {})
-        self.assertEqual(list(run(DATA, "S", "share")), ["S"])
-        self.assertEqual(list(run(DATA, "growth")), ["F"])
-        self.assertEqual(list(run(DATA, "", None, 1, 99)), ["F"])
-
-    def test_pound_partitions(self):
-        # Independent paths through _pounds, including non-finite amounts.
-        from decimal import Decimal
-
-        from investment_assistant.products import _pounds
-
+class TestSearchPartitions(unittest.TestCase):
+    def test_text_and_type_partitions(self):
         cases = [
-            (False, None), (float("inf"), None), (-1, None),
-            (0, Decimal(0)), (Decimal("9.990"), Decimal("9.99")),
-            (9.991, None), (9.99, Decimal("9.99")),
+            ("  ", None, ["UK1", "UK2", "EU1"]),  # blank
+            ("  uK ", None, ["UK1", "UK2"]),  # code
+            ("hIL", "fund", ["UK2"]),  # name
+            ("euro", "share", []),  # excluded by type
+            ("sky", None, []),  # absent
         ]
-        for value, expected in cases:
-            with self.subTest(amount=value):
-                self.assertEqual(_pounds(value), expected)
+        for text, kind, codes in cases:
+            with self.subTest(text=text, kind=kind):
+                self.assertEqual(list(catalogue_search(PRODUCTS, text, kind)),
+                                 codes)
+
+    def test_unbounded_bounded_and_invalid_filters(self):
+        selected = catalogue_search(PRODUCTS, minimum=10, maximum=20)
+        self.assertEqual(list(selected), ["UK2"])
+        with self.assertRaises(TypeError):
+            catalogue_search(PRODUCTS, query=None)
+        for arguments in [dict(kind="cash"), dict(minimum=-2),
+                          dict(maximum=False), dict(minimum=12, maximum=7)]:
+            with self.subTest(args=arguments), self.assertRaises(ValueError):
+                catalogue_search(PRODUCTS, **arguments)
+        with self.assertRaises(ValueError):
+            catalogue_search({"X": dict(name="Bad quote", price=3.456)})

@@ -1,40 +1,28 @@
-"""Tests for issue #19."""
+"""Loop counts, final match and early exit for catalogue traversal."""
 
 import unittest
 
-from investment_assistant.products import catalogue_search as run
-
-DATA = {
-    "F": {"name": "Growth", "kind": "fund", "price": 99},
-    "S": {"name": "Acme", "kind": "share", "price": 100},
-    "B": {"name": "Gilts", "kind": "bond", "price": 0},
-}
+from investment_assistant.products import catalogue_search
 
 
-class TestProducts(unittest.TestCase):
+class TestCatalogueLoop(unittest.TestCase):
+    def test_scan_through_last_record(self):
+        for size in (0, 1, 2, 3, 10):
+            with self.subTest(items=size):
+                rows = {f"C{i}": dict(name="Oak", kind="fund", price=i)
+                        for i in range(size)}
+                self.assertEqual(list(catalogue_search(rows)), list(rows))
+                last = f"C{size - 1}"
+                found = catalogue_search(rows, last, "fund")
+                self.assertEqual(list(found), [last] if size else [])
 
-    def test_loop(self):
-        for size in (0, 1, 3):
-            data = dict(list(DATA.items())[:size])
-            self.assertEqual(run(data), data)
-
-    def test_penny_edges(self):
-        data = {"X": {"name": "Exact", "kind": "fund", "price": 9.99}}
-        self.assertEqual(run(data, minimum=9.99, maximum=9.99), data)
-        self.assertEqual(run(data, maximum=9.98), {})
-        self.assertEqual(run(data, minimum=10), {})
-        for invalid in (-0.01, 9.999, float("nan"), True, "9.99"):
-            with self.subTest(limit=invalid), self.assertRaises(ValueError):
-                run(data, maximum=invalid)
-
-    def test_loop_exits(self):
-        bad = {"X": {"name": "Bad", "kind": "bond", "price": -0.01}}
-        with self.assertRaises(ValueError):
-            run(dict(DATA, **bad))
-        for args in [("", "cash"), ("", None, 0, 0.001),
-                     ("", None, -0.01), ("", None, 1, 0)]:
-            with self.assertRaises(ValueError):
-                run({}, *args)
-        with self.assertRaises(TypeError):
-            run({}, None)
-        self.assertEqual(run(DATA, "miss", "share"), {})
+    def test_continue_and_abort_positions(self):
+        rows = {str(i): dict(name="Test", kind="bond", price=i)
+                for i in range(10)}
+        kept = catalogue_search(rows, minimum=2, maximum=7)
+        self.assertEqual(list(kept), list("234567"))
+        for position in ("0", "5", "9"):
+            with self.subTest(exit_at=position):
+                broken = {**rows, position: dict(name="Bad", price=-1)}
+                with self.assertRaisesRegex(ValueError, "Invalid price"):
+                    catalogue_search(broken)

@@ -1,21 +1,17 @@
-"""Replay the bounded tree with independently derived expected results."""
+"""Check each bounded path constraint and its expected outcome."""
 
 import unittest
 
-from investment_assistant.products import watchlist as run
-from tdas1.path_checks import check_tree
-
-DATA = {
-    "F": {"name": "Growth", "kind": "fund", "price": 99},
-    "S": {"name": "Acme", "kind": "share", "price": 100},
-    "B": {"name": "Gilts", "kind": "bond", "price": 0},
-}
+from investment_assistant.products import watchlist
+from tdas1.path_checks import check_tree, report_rows
 
 
-class TestProducts(unittest.TestCase):
-    def test_all_paths(self):
-        check_tree(self, run, 41, concolic=False)
+class TestWatchlistSymbolic(unittest.TestCase):
+    def test_watchlist_bounded_paths(self):
+        check_tree(self, watchlist, 41, concolic=False)
 
-    def test_symbolic(self):
-        args = (["B", "S", "B"], "remove", "B")
-        self.assertEqual(run(DATA, *args), ["S"])
+    def test_report_one_iteration_bound(self):
+        # The report is an extract. Keep the longer traces in the suite.
+        rows = report_rows()
+        self.assertEqual(len(rows), 20)
+        self.assertEqual(sum("*+" in row[0] for _, row in rows), 10)

@@ -1,49 +1,41 @@
-"""Tests for issue #20."""
+"""Compare a repeatable stream of requests with an ordered dictionary."""
 
 import unittest
 from random import Random
 
-from investment_assistant.products import watchlist as run
-
-DATA = {
-    "F": {"name": "Growth", "kind": "fund", "price": 99},
-    "S": {"name": "Acme", "kind": "share", "price": 100},
-    "B": {"name": "Gilts", "kind": "bond", "price": 0},
-}
+from investment_assistant.products import watchlist
 
 
-class TestProducts(unittest.TestCase):
-
-    def test_random(self):
+class TestRandomWatchlist(unittest.TestCase):
+    def test_random_sequence_preserves_membership_and_order(self):
         rng = Random(20)
-        saved = []
-        model = {}
-        for _ in range(100):
-            code = rng.choice("FSB")
-            if rng.choice([True, False]):
-                model[code] = None
-                saved = run(DATA, saved, "add", code)
-            else:
-                model.pop(code, None)
-                saved = run(DATA, saved, "remove", code)
-            self.assertEqual(saved, list(model))
+        data = {str(i): {} for i in range(12)}
+        current, expected = [], {}
+        for step in range(250):
+            action = rng.choices(["add", "remove", "view", "clear"],
+                                 weights=[5, 3, 1, 1])[0]
+            code = None
+            if action in ("add", "remove"):
+                code = rng.choice(list(data))
+            with self.subTest(step=step, action=action, code=code):
+                if action == "add":
+                    expected[code] = None
+                elif action == "remove":
+                    expected.pop(code, None)
+                elif action == "clear":
+                    expected.clear()
+                current = watchlist(data, current, action, code)
+                self.assertEqual(current, list(expected))
 
-    def test_random_actions(self):
+    def test_random_corrupted_requests(self):
         rng = Random(200)
-        for _ in range(60):
-            saved = rng.choices("SFB", k=rng.randrange(10))
-            self.assertEqual(run(DATA, saved), list(dict.fromkeys(saved)))
-            self.assertEqual(run(DATA, saved, "clear"), [])
-            bad = rng.choice([None, 1, "", "  "])
-            with self.assertRaises(ValueError):
-                run(DATA, saved + [bad])
-            with self.assertRaises(ValueError):
-                run(DATA, saved, "add", bad)
-            with self.assertRaises(ValueError):
-                run(DATA, saved, "clear", "S")
-            with self.assertRaises(ValueError):
-                run(DATA, saved, "add", "X" + str(rng.random()))
-            with self.assertRaises(ValueError):
-                run(DATA, saved, "edit")
-            with self.assertRaises(TypeError):
-                run(DATA, rng.random())
+        for step in range(60):
+            saved = rng.choices("ABCD", k=rng.randrange(15))
+            value = rng.choice([None, 1, "", "  "])
+            damaged = saved.copy()
+            damaged.insert(rng.randrange(len(saved) + 1), value)
+            args = rng.choice([(damaged,), (saved, "add", value),
+                               (saved, "add", "X" + str(step)),
+                               (saved, "view", "A"), (saved, str(step))])
+            with self.subTest(step=step), self.assertRaises(ValueError):
+                watchlist({}, *args)

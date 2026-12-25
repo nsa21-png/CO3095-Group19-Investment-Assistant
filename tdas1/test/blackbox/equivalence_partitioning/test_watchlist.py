@@ -1,43 +1,26 @@
-"""Tests for issue #20."""
+"""Partition requests by listing status, membership and input type."""
 
 import unittest
 
-from investment_assistant.products import watchlist as run
-
-DATA = {
-    "F": {"name": "Growth", "kind": "fund", "price": 99},
-    "S": {"name": "Acme", "kind": "share", "price": 100},
-    "B": {"name": "Gilts", "kind": "bond", "price": 0},
-}
+from investment_assistant.products import watchlist
 
 
-class TestProducts(unittest.TestCase):
-
-    def test_equivalence(self):
-        args = ([], "add", "S")
-        self.assertEqual(run(DATA, *args), ["S"])
-        args = ([], "add", "X")
+class TestWatchlistPartitions(unittest.TestCase):
+    def test_listed_delisted_and_new(self):
+        data = {"L": {}, "N": {}}
+        saved = ("D", "L", "D")
+        self.assertEqual(watchlist(data, saved), ["D", "L"])
+        self.assertEqual(watchlist(data, saved, "remove", "D"), ["L"])
+        self.assertEqual(watchlist(data, saved, "add", "L"), ["D", "L"])
+        self.assertEqual(watchlist(data, saved, "add", "N"), ["D", "L", "N"])
+        self.assertEqual(watchlist(data, saved, "clear"), [])
         with self.assertRaises(ValueError):
-            run(DATA, *args)
-        args = ([], "edit")
-        with self.assertRaises(ValueError):
-            run(DATA, *args)
-        args = ("F",)
-        with self.assertRaises(TypeError):
-            run(DATA, *args)
+            watchlist(data, saved, "add", "D")
 
-    def test_invalid_requests(self):
+    def test_unsupported_requests(self):
         with self.assertRaises(TypeError):
-            run(DATA, None)
-        for args in [([], "bad"), ([], "clear", "F"), ([], "add", "X"),
-                     ([], "remove", None), ([], "add", " "), ([1],),
-                     ([" "],)]:
+            watchlist({}, {"D": True})
+        for args in (([], "replace"), (["D"], "clear", "D"),
+                     (["D"], "remove"), (["D", False], "view")):
             with self.subTest(args=args), self.assertRaises(ValueError):
-                run(DATA, *args)
-
-    def test_actions(self):
-        self.assertEqual(run(DATA, ["S"], "clear"), [])
-        self.assertEqual(run(DATA, [], "add", "F"), ["F"])
-        self.assertEqual(run(DATA, ["F"], "add", "F"), ["F"])
-        self.assertEqual(run(DATA, ["F", "S"], "remove", "F"), ["S"])
-        self.assertEqual(run(DATA, ["S", "S"]), ["S"])
+                watchlist({}, *args)

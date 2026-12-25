@@ -1,4 +1,6 @@
-# watchlist • symbolic path tree
+# Watchlist extended symbolic tree
+
+The [report tree](watchlist_report.md) uses at most one iteration and has 20 paths. The full set below also covers a second iteration.
 
 Enumerate view, clear, add, remove and invalid actions. For code
 arguments consider absent, blank, known and unknown codes. Each saved
@@ -11,7 +13,7 @@ decision sequence within that bound for well-shaped records and rules.
 Malformed containers, missing keys and external exceptions are outside
 the model. Longer lists have unboundedly many paths. After a successful
 iteration, repeat from * with the updated accumulator. A failed guard
-ends the path. The price helper is analysed separately where used.
+ends the path.
 
 ## Predicate key
 
