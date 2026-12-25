@@ -1,0 +1,12 @@
+Query:
+    Blank.
+    Name.
+    Code.
+Type:
+    Any.
+    Fund.
+    Share.
+    Bond.
+Maximum:
+    Unlimited.
+    Below share.
