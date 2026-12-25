@@ -1,17 +1,23 @@
 """Start the Financial Investment Assistant."""
 
 from investment_assistant import calculator_menu, menu, profile_menu
+from investment_assistant.product_menu import ProductMenu
 
 # Each section is a title and the function that opens it.
 SECTIONS = [
     ("Investment calculators", calculator_menu.open_menu),
-    ("Investor profile", profile_menu.open_menu),
 ]
 
 
 def main():
     """Show the main menu until the user leaves."""
-    menu.run_menu("Financial Investment Assistant", SECTIONS)
+    products = ProductMenu()
+    menu.run_menu("Financial Investment Assistant", SECTIONS + [
+        ("Catalogue search", products.search),
+        ("Watchlist", products.open_watchlist),
+        ("Price alerts", products.open_alerts),
+        ("Investor profile", profile_menu.open_menu),
+    ])
 
 
 if __name__ == "__main__":

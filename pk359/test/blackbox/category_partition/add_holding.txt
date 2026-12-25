@@ -1,0 +1,45 @@
+# TSL specification for add_holding (PIERCY-02)
+
+Parameters:
+
+  Portfolio:
+    missing.                     [error]
+    present.
+
+  Symbol:
+    not text.                    [error]
+    invalid.                     [error]
+    valid.
+
+  Asset type:
+    unknown.                     [error]
+    stock.                       [property plain]
+    bond.                        [property bond]
+    crypto.                      [property crypto]
+
+  Account:
+    general.
+    wrapper.                     [if plain]
+    wrapper, crypto.             [error]  [if crypto]
+
+  Quantity:
+    not positive.                [error]
+    whole.
+    fraction.                    [if plain]
+    fraction, bond.              [error]  [if bond]
+
+  Unit price:
+    not positive.                [error]
+    positive.
+
+  Currency:
+    unsupported.                 [error]
+    same as portfolio.
+    foreign, rate.
+    foreign, no rate.            [error]
+
+  Holdings:
+    50 already held.             [error]
+    same symbol, other type.     [error]
+    new symbol.
+    same symbol, same type.
