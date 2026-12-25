@@ -1,10 +1,11 @@
 """Start the Financial Investment Assistant."""
 
-from investment_assistant import calculator_menu, menu
+from investment_assistant import calculator_menu, menu, profile_menu
 
 # Each section is a title and the function that opens it.
 SECTIONS = [
     ("Investment calculators", calculator_menu.open_menu),
+    ("Investor profile", profile_menu.open_menu),
 ]
 
 
