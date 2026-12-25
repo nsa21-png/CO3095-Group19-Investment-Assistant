@@ -1,0 +1,56 @@
+"""Investor profile menu: branch coverage.
+
+Tool: unittest, with input and print replaced by unittest.mock.
+Together the tests take every branch of profile_menu.py.
+"""
+
+import unittest
+from unittest.mock import patch
+
+from investment_assistant import profile_menu
+from investment_assistant.profile_menu import ProfileMenu
+
+
+class ProfileMenuBranches(unittest.TestCase):
+
+    def setUp(self):
+        self.menu = ProfileMenu()
+
+    def run_with(self, action, *answers):
+        """Run a menu action with typed answers and return what it prints."""
+        with (patch("builtins.input", side_effect=answers),
+              patch("builtins.print") as output):
+            action()
+        return "\n".join(str(call.args[0]) for call in
+                         output.call_args_list if call.args)
+
+    def create_profile(self):
+        self.run_with(self.menu.create, "Alex", "30", "36000", "2000",
+                      "20000", "beginner")
+
+    def test_open_menu(self):
+        text = self.run_with(profile_menu.open_menu, "0")
+        self.assertIn("1. Create investor profile", text)
+
+    def test_create_and_view(self):
+        self.create_profile()
+        text = self.run_with(self.menu.view)
+        self.assertIn("Name: Alex", text)
+        self.assertIn("Savings: £20,000.00", text)
+
+    def test_view_without_profile(self):
+        with self.assertRaisesRegex(ValueError, "Create an investor"):
+            self.menu.view()
+
+    def test_questionnaire(self):
+        text = self.run_with(self.menu.answer_questions, *"44444")
+        self.assertIn("Risk tolerance: high", text)
+        self.assertNotIn("disagree", text)
+
+    def test_questionnaire_warns_about_opposite_answers(self):
+        text = self.run_with(self.menu.answer_questions, *"14222")
+        self.assertIn("disagree", text)
+
+
+if __name__ == "__main__":
+    unittest.main()

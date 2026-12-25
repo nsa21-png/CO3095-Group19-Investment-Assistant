@@ -81,5 +81,8 @@ To measure one technique, use its folder in the second command.
 | `investment_assistant/menu.py` | Menu and number input shared by every section |
 | `investment_assistant/calculators.py` | Investment calculators |
 | `investment_assistant/calculator_menu.py` | Text menu for the calculators |
+| `investment_assistant/profile_menu.py` | Text menu for the investor profile and risk |
+| `investment_assistant/profiles.py` | RHEMA-01: create a profile |
+| `investment_assistant/risk_tolerance.py` | RHEMA-02: risk questionnaire |
 
 To add a section, write a function that opens it, then add its title and function to `SECTIONS` in `main.py`.
