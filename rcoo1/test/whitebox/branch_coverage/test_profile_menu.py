@@ -51,6 +51,12 @@ class ProfileMenuBranches(unittest.TestCase):
         text = self.run_with(self.menu.answer_questions, *"14222")
         self.assertIn("disagree", text)
 
+    def test_capacity(self):
+        self.create_profile()
+        text = self.run_with(self.menu.show_capacity, "0", "4")
+        self.assertIn("Capacity for loss: low", text)
+        self.assertIn("cover 10.0 months", text)
+
 
 if __name__ == "__main__":
     unittest.main()
