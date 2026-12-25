@@ -1,0 +1,62 @@
+
+Test Case 1  		<single>
+   Months of expenses saved :  3 up to 6
+
+
+Test Case 2  		<single>
+   Months of expenses saved :  Under 3
+
+
+Test Case 3  		<single>
+   Months of expenses saved :  No expenses
+
+
+Test Case 4  		<single>
+   Spare income :  Under a fifth
+
+
+Test Case 5  		<single>
+   Spare income :  None
+
+
+Test Case 6  		<single>
+   Spare income :  Overspending
+
+
+Test Case 7  		<single>
+   Debt :  Up to savings
+
+
+Test Case 8  		<single>
+   Debt :  More than savings
+
+
+Test Case 9  		<error>
+   Debt :  Negative
+
+
+Test Case 10  		<error>
+   Debt :  Not a number
+
+
+Test Case 11  		<single>
+   Years :  5 to 9
+
+
+Test Case 12  		<single>
+   Years :  Under 5
+
+
+Test Case 13  		<error>
+   Years :  Outside 0 to 60
+
+
+Test Case 14  		<error>
+   Years :  Not whole
+
+
+Test Case 15  		(Key = 1.1.1.1.)
+   Months of expenses saved :  6 or more
+   Spare income             :  A fifth or more
+   Debt                     :  None
+   Years                    :  10 or more
