@@ -1,3 +1,11 @@
+"""RHEMA-01 create_profile: random testing.
+
+A fixed seed makes every run repeat the same random valid and invalid
+inputs.
+
+Tool: unittest.
+"""
+
 import random
 import unittest
 

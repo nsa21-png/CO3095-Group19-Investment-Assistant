@@ -1,3 +1,11 @@
+"""RHEMA-01 create_profile: boundary value analysis.
+
+Each limit for age, name length and money is tested on, just below and
+just above the edge.
+
+Tool: unittest.
+"""
+
 import unittest
 
 from investment_assistant.profiles import create_profile

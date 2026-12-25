@@ -1,3 +1,10 @@
+"""RHEMA-01 create_profile: statement coverage.
+
+Together the tests run every statement of the function at least once.
+
+Tool: unittest.
+"""
+
 import unittest
 from investment_assistant.profiles import create_profile
 

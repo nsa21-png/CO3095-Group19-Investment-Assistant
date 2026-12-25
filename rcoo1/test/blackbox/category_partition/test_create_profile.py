@@ -1,3 +1,11 @@
+"""RHEMA-01 create_profile: category partition.
+
+Each test uses one of the 20 frames in create_profile_frames.txt, which
+come from create_profile.tsl.
+
+Tool: unittest.
+"""
+
 import unittest
 
 from investment_assistant.profiles import create_profile
