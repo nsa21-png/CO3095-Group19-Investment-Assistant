@@ -108,7 +108,54 @@ def add_holding(
     currency="GBP",
     fx_rate=None,
 ):
-    """Add a holding to a portfolio (user story #11)."""
+    """Add a holding to a portfolio (user story #11).
+
+    Buying more of a symbol already held merges into one holding at the
+    weighted average cost. fx_rate is the number of portfolio-currency units
+    that one unit of currency is worth. It is needed when currency differs
+    from the portfolio's.
+    Returns (code, holding): code is "OK" or an error code, and holding is None
+    when there is an error. Each check returns as soon as it fails.
+    """
+    if portfolio is None:
+        return "NO_PORTFOLIO", None
+    if not isinstance(symbol, str):
+        return "SYMBOL_NOT_TEXT", None
+    clean_symbol = symbol.strip().upper()
+    if SYMBOL_PATTERN.fullmatch(clean_symbol) is None:
+        return "SYMBOL_INVALID", None
+    if asset_type not in ASSET_TYPES:
+        return "ASSET_TYPE_INVALID", None
+    if asset_type == "crypto" and portfolio.account_type in WRAPPER_ACCOUNTS:
+        return "CRYPTO_NOT_ALLOWED", None
+    if not is_positive_number(quantity):
+        return "QUANTITY_INVALID", None
+    if asset_type == "bond" and quantity != int(quantity):
+        return "BOND_WHOLE_UNITS", None
+    if not is_positive_number(unit_price):
+        return "PRICE_INVALID", None
+    if currency not in SUPPORTED_CURRENCIES:
+        return "CURRENCY_UNSUPPORTED", None
+    cost = unit_price
+    if currency != portfolio.base_currency:
+        if not is_positive_number(fx_rate):
+            return "FX_RATE_MISSING", None
+        cost = unit_price * fx_rate
+    existing = portfolio.holdings.get(clean_symbol)
+    if existing is None:
+        if len(portfolio.holdings) >= MAX_HOLDINGS:
+            return "HOLDING_LIMIT", None
+        holding = Holding(clean_symbol, asset_type, quantity, cost)
+        portfolio.holdings[clean_symbol] = holding
+        return OK, holding
+    if existing.asset_type != asset_type:
+        return "ASSET_TYPE_CONFLICT", None
+    total_quantity = existing.quantity + quantity
+    existing.average_cost = (
+        existing.quantity * existing.average_cost + quantity * cost
+    ) / total_quantity
+    existing.quantity = total_quantity
+    return OK, existing
 
 
 def save_portfolios(portfolios, path):
