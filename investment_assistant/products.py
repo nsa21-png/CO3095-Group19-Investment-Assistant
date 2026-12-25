@@ -81,8 +81,31 @@ def watchlist(catalogue, saved, action="view", code=None):
     return result
 
 
-def price_alerts():
-    """Reserved for price alerts."""
+def price_alerts(catalogue, rules):
+    """Return triggered (code, direction, target) rules for this snapshot."""
+    hits = []
+    seen = set()
+    for code, direction, level in rules:
+        if code not in catalogue:
+            raise ValueError("Unknown product")
+        if direction not in ("up", "down"):
+            raise ValueError("Invalid direction")
+        target = _pounds(level)
+        if target is None:
+            raise ValueError("Invalid target")
+        price = _pounds(catalogue[code]["price"])
+        if price is None:
+            raise ValueError("Invalid price")
+        if direction == "up":
+            if price < target:
+                continue
+        elif price > target:
+            continue
+        rule = (code, direction, target)
+        if rule not in seen:
+            seen.add(rule)
+            hits.append((code, direction, level))
+    return hits
 
 
 def recommended_asset_mix():
