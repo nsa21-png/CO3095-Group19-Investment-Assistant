@@ -58,7 +58,7 @@ class TestSymbolicExecution(unittest.TestCase):
     def test_p03_long_name(self):
         with self.assertRaisesRegex(ValueError, "Name"):
             create_profile(
-                "A" * 51, 25, 30000, 1000, 5000, "beginner"
+                "A" * 51, 25, 30000, 1000, 5000, "beginner",
             )
 
     def test_p04_invalid_age_type(self):
@@ -80,7 +80,7 @@ class TestSymbolicExecution(unittest.TestCase):
     def test_p08_infinite_income(self):
         with self.assertRaisesRegex(ValueError, "Annual income"):
             create_profile(
-                "Alex", 25, float("inf"), 1000, 5000, "beginner"
+                "Alex", 25, float("inf"), 1000, 5000, "beginner",
             )
 
     def test_p09_negative_income(self):
@@ -90,14 +90,14 @@ class TestSymbolicExecution(unittest.TestCase):
     def test_p10_invalid_expenses_type(self):
         with self.assertRaisesRegex(ValueError, "Monthly expenses"):
             create_profile(
-                "Alex", 25, 30000, "invalid", 5000, "beginner"
+                "Alex", 25, 30000, "invalid", 5000, "beginner",
             )
 
-    def test_p11_infinite_expenses(self):
-        with self.assertRaisesRegex(ValueError, "Monthly expenses"):
-            create_profile(
-                "Alex", 25, 30000, float("inf"), 5000, "beginner"
-            )
+def test_p11_infinite_expenses(self):
+    with self.assertRaisesRegex(ValueError, "Monthly expenses"):
+        create_profile(
+            "Alex", 25, 30000, float("inf"), 5000, "beginner",
+        )
 
     def test_p12_negative_expenses(self):
         with self.assertRaisesRegex(ValueError, "Monthly expenses"):
@@ -106,14 +106,14 @@ class TestSymbolicExecution(unittest.TestCase):
     def test_p13_invalid_savings_type(self):
         with self.assertRaisesRegex(ValueError, "Savings"):
             create_profile(
-                "Alex", 25, 30000, 1000, "invalid", "beginner"
+                "Alex", 25, 30000, 1000, "invalid", "beginner",
             )
 
-    def test_p14_infinite_savings(self):
-        with self.assertRaisesRegex(ValueError, "Savings"):
-            create_profile(
-                "Alex", 25, 30000, 1000, float("inf"), "beginner"
-            )
+def test_p14_infinite_savings(self):
+    with self.assertRaisesRegex(ValueError, "Savings"):
+        create_profile(
+            "Alex", 25, 30000, 1000, float("inf"), "beginner",
+        )
 
     def test_p15_negative_savings(self):
         with self.assertRaisesRegex(ValueError, "Savings"):
@@ -129,7 +129,7 @@ class TestSymbolicExecution(unittest.TestCase):
 
     def test_p18_valid_profile(self):
         profile = create_profile(
-            "Alex", 25, 30000, 1000, 5000, "beginner"
+            "Alex", 25, 30000, 1000, 5000, "beginner",
         )
 
         self.assertEqual(profile.name, "Alex")

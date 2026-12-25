@@ -33,31 +33,41 @@ class TestRandomProfile(unittest.TestCase):
         for _ in range(20):
             age = self.rng.randint(0, 17)
             with self.assertRaises(ValueError):
-                create_profile("Alex", age, 30000, 1000, 5000, "beginner")
+                create_profile(
+                    "Alex", age, 30000, 1000, 5000, "beginner"
+                )
 
     def test_random_overage(self):
         for _ in range(20):
             age = self.rng.randint(121, 200)
             with self.assertRaises(ValueError):
-                create_profile("Alex", age, 30000, 1000, 5000, "beginner")
+                create_profile(
+                    "Alex", age, 30000, 1000, 5000, "beginner"
+                )
 
     def test_random_invalid_age_type(self):
         for _ in range(20):
             age = self.rng.randint(18, 120) + 0.5
             with self.assertRaises(ValueError):
-                create_profile("Alex", age, 30000, 1000, 5000, "beginner")
+                create_profile(
+                    "Alex", age, 30000, 1000, 5000, "beginner"
+                )
 
     def test_random_long_names(self):
         for _ in range(20):
             name = "A" * self.rng.randint(51, 100)
             with self.assertRaises(ValueError):
-                create_profile(name, 25, 30000, 1000, 5000, "beginner")
+                create_profile(
+                    name, 25, 30000, 1000, 5000, "beginner"
+                )
 
     def test_random_blank_names(self):
         for _ in range(20):
             name = " " * self.rng.randint(1, 20)
             with self.assertRaises(ValueError):
-                create_profile(name, 25, 30000, 1000, 5000, "beginner")
+                create_profile(
+                    name, 25, 30000, 1000, 5000, "beginner"
+                )
 
     def test_random_negative_income(self):
         for _ in range(20):

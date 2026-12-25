@@ -9,26 +9,26 @@ class TestCreateProfile(unittest.TestCase):
 
     def test_valid_profile(self):
         profile = create_profile(
-            "Alex", 25, 30000, 1200, 5000, "beginner"
+            "Alex", 25, 30000, 1200, 5000, "beginner",
         )
         self.assertEqual(profile.name, "Alex")
         self.assertEqual(profile.age, 25)
 
     def test_valid_intermediate(self):
         profile = create_profile(
-            "Sarah", 35, 45000, 1500, 8000, "intermediate"
+            "Sarah", 35, 45000, 1500, 8000, "intermediate",
         )
         self.assertEqual(profile.experience, "intermediate")
 
     def test_valid_advanced(self):
         profile = create_profile(
-            "James", 50, 70000, 2000, 15000, "advanced"
+            "James", 50, 70000, 2000, 15000, "advanced",
         )
         self.assertEqual(profile.experience, "advanced")
 
     def test_name_with_spaces(self):
         profile = create_profile(
-            "  Alex  ", 25, 30000, 1200, 5000, "beginner"
+            "  Alex  ", 25, 30000, 1200, 5000, "beginner",
         )
         self.assertEqual(profile.name, "Alex")
 
@@ -81,13 +81,13 @@ class TestCreateProfile(unittest.TestCase):
     def test_infinite_income(self):
         with self.assertRaises(ValueError):
             create_profile(
-                "Alex", 25, float("inf"), 1200, 5000, "beginner"
+                "Alex", 25, float("inf"), 1200, 5000, "beginner",
             )
 
     def test_nan_savings(self):
         with self.assertRaises(ValueError):
             create_profile(
-                "Alex", 25, 30000, 1200, float("nan"), "beginner"
+                "Alex", 25, 30000, 1200, float("nan"), "beginner",
             )
 
     # Invalid experience partitions

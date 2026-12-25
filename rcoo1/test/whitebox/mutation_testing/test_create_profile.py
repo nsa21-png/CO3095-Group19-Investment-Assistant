@@ -27,7 +27,7 @@ mutant_two = create_mutant("age > 120", "age >= 120")
 # Mutant 3: Rejects a name containing exactly 50 characters
 mutant_three = create_mutant(
     "len(name.strip()) > 50",
-    "len(name.strip()) >= 50"
+    "len(name.strip()) >= 50",
 )
 
 # Mutant 4: Rejects zero financial amounts
@@ -75,55 +75,55 @@ class TestMutationTesting(unittest.TestCase):
     def test_negative_income(self):
         with self.assertRaises(ValueError):
             profiles.create_profile(
-                "Alex", 25, -1, 1000, 5000, "beginner"
+                "Alex", 25, -1, 1000, 5000, "beginner",
             )
 
-    def test_empty_name(self):
-        with self.assertRaises(ValueError):
-            profiles.create_profile(
-                "", 25, 30000, 1000, 5000, "beginner"
-            )
+def test_empty_name(self):
+    with self.assertRaises(ValueError):
+        profiles.create_profile(
+            "", 25, 30000, 1000, 5000, "beginner",
+        )
 
-    def test_long_name(self):
-        with self.assertRaises(ValueError):
-            profiles.create_profile(
-                "A" * 51, 25, 30000, 1000, 5000, "beginner"
-            )
+def test_long_name(self):
+    with self.assertRaises(ValueError):
+        profiles.create_profile(
+            "A" * 51, 25, 30000, 1000, 5000, "beginner",
+        )
 
-    def test_invalid_age_type(self):
-        with self.assertRaises(ValueError):
-            profiles.create_profile(
-                "Alex", "25", 30000, 1000, 5000, "beginner"
-            )
+def test_invalid_age_type(self):
+    with self.assertRaises(ValueError):
+        profiles.create_profile(
+            "Alex", "25", 30000, 1000, 5000, "beginner",
+        )
 
-    def test_underage(self):
-        with self.assertRaises(ValueError):
-            profiles.create_profile(
-                "Alex", 17, 30000, 1000, 5000, "beginner"
-            )
+def test_underage(self):
+    with self.assertRaises(ValueError):
+        profiles.create_profile(
+            "Alex", 17, 30000, 1000, 5000, "beginner",
+        )
 
     def test_invalid_income_type(self):
         with self.assertRaises(ValueError):
             profiles.create_profile(
-                "Alex", 25, "money", 1000, 5000, "beginner"
+                "Alex", 25, "money", 1000, 5000, "beginner",
             )
 
-    def test_infinite_income(self):
-        with self.assertRaises(ValueError):
-            profiles.create_profile(
-                "Alex", 25, float("inf"), 1000, 5000, "beginner"
-            )
+def test_infinite_income(self):
+    with self.assertRaises(ValueError):
+        profiles.create_profile(
+            "Alex", 25, float("inf"), 1000, 5000, "beginner",
+        )
 
     def test_invalid_experience_type(self):
         with self.assertRaises(ValueError):
             profiles.create_profile(
-                "Alex", 25, 30000, 1000, 5000, 123
+                "Alex", 25, 30000, 1000, 5000, 123,
             )
 
     def test_invalid_experience(self):
         with self.assertRaises(ValueError):
             profiles.create_profile(
-                "Alex", 25, 30000, 1000, 5000, "expert"
+                "Alex", 25, 30000, 1000, 5000, "expert",
             )
 
 

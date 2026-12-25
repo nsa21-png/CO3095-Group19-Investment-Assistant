@@ -1,7 +1,6 @@
 from investment_assistant import menu
 from investment_assistant.profiles import create_profile
 
-
 current_profile = None
 
 
@@ -18,7 +17,7 @@ def create_investor_profile():
     experience = input("Experience (beginner/intermediate/advanced): ")
 
     current_profile = create_profile(
-        name, age, income, expenses, savings, experience
+        name, age, income, expenses, savings, experience,
     )
 
     print("Investor profile created successfully!")
@@ -41,7 +40,7 @@ def view_profile():
 def open_menu():
     options = [
         ("Create investor profile", create_investor_profile),
-        ("View investor profile", view_profile)
+        ("View investor profile", view_profile),
     ]
 
     menu.run_menu("Investor Profile Menu", options)
