@@ -51,8 +51,34 @@ def catalogue_search(catalogue, query="", kind=None, minimum=0, maximum=None):
     return matches
 
 
-def watchlist():
-    """Reserved for watchlist."""
+def watchlist(catalogue, saved, action="view", code=None):
+    """Return a new ordered list of unique codes. Retain delisted entries."""
+    if action not in ("view", "add", "remove", "clear"):
+        raise ValueError("Invalid action")
+    if not isinstance(saved, (list, tuple)):
+        raise TypeError("Expected a list or tuple")
+    if action in ("view", "clear"):
+        if code is not None:
+            raise ValueError("Unexpected code")
+    elif not isinstance(code, str) or not code.strip():
+        raise ValueError("Product code required")
+
+    if action == "clear":
+        return []
+    result = []
+    for item in saved:
+        if not isinstance(item, str) or not item.strip():
+            raise ValueError("Invalid saved code")
+        if action == "remove" and item == code:
+            continue
+        if item not in result:
+            result.append(item)
+    if action == "add":
+        if code not in catalogue:
+            raise ValueError("Unknown product")
+        if code not in result:
+            result.append(code)
+    return result
 
 
 def price_alerts():
