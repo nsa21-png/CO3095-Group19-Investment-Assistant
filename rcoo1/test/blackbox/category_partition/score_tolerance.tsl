@@ -1,0 +1,23 @@
+# RHEMA-02 score_tolerance: category partition specification
+
+Answer list:
+    Five answers.
+    Not a list. [error]
+    Too few. [error]
+    Too many. [error]
+
+Answer value:
+    Whole number 1 to 4.
+    Not a whole number. [error]
+    Below 1. [error]
+    Above 4. [error]
+
+Total score:
+    10 to 15.
+    9 or less. [single]
+    16 or more. [single]
+
+First two answers:
+    Agree.
+    Sell and highest growth. [single]
+    Buy and steady growth. [single]
