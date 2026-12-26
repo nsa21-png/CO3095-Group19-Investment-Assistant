@@ -3,9 +3,10 @@
 Tool: unittest. Each mutant is a copy of create_portfolio with one small
 fault, made with these operators: ROR relational operator replacement, COR
 conditional operator replacement, UOI unary operator insertion or removal,
-SVR scalar variable replacement and ABS removal of a method call. A mutant
-is killed when at least one test input gives a different result from the
-original function.
+SVR scalar variable replacement and MCD method call deletion (taking
+.strip() or .lower() out of an expression). A mutant is killed when at
+least one test input gives a different result from the original
+function.
 
 Mutation score = killed / (total - equivalent). The score is checked by
 test_every_mutant_is_killed, and the equivalent mutants (which no input
@@ -21,7 +22,7 @@ from investment_assistant.portfolio import Portfolio
 # Number, operator, original code, mutated code.
 MUTANTS = [
     (1, "UOI", "not isinstance(name, str)", "isinstance(name, str)"),
-    (2, "ABS", "name.strip()", "name"),
+    (2, "MCD", "name.strip()", "name"),
     (3, "ROR", 'clean_name == ""', 'clean_name != ""'),
     (4, "ROR", "len(clean_name) > MAX_NAME_LENGTH",
      "len(clean_name) >= MAX_NAME_LENGTH"),
@@ -43,8 +44,8 @@ MUTANTS = [
      "elif holder_age <= MIN_ADULT_AGE:"),
     (16, "ROR", "len(portfolios) >= MAX_PORTFOLIOS",
      "len(portfolios) > MAX_PORTFOLIOS"),
-    (17, "ABS", "clean_name.lower() in", "clean_name in"),
-    (18, "ABS", "existing.lower() for", "existing for"),
+    (17, "MCD", "clean_name.lower() in", "clean_name in"),
+    (18, "MCD", "existing.lower() for", "existing for"),
     (19, "SVR", "portfolios[clean_name] = portfolio",
      "portfolios[name] = portfolio"),
     (20, "SVR", "Portfolio(clean_name, account_type, base_currency)",
