@@ -1,0 +1,146 @@
+
+Test Case 1  		<error>
+   Text :  blank
+
+
+Test Case 2  		<error>
+   Text :  not JSON
+
+
+Test Case 3  		<error>
+   Text :  not an object
+
+
+Test Case 4  		<error>
+   Version :  missing
+
+
+Test Case 5  		<error>
+   Version :  not a whole number
+
+
+Test Case 6  		<error>
+   Version :  zero or less
+
+
+Test Case 7  		<error>
+   Version :  newer
+
+
+Test Case 8  		<error>
+   List :  not a list
+
+
+Test Case 9  		<error>
+   List :  too many
+
+
+Test Case 10  		<error>
+   Entries :  invalid entry
+
+
+Test Case 11  		<error>
+   Entries :  same name twice
+
+
+Test Case 12  		<error>
+   Holdings :  invalid holding
+
+
+Test Case 13  		<error>
+   Holdings :  same symbol twice
+
+
+Test Case 14 		(Key = 4.5.3.)
+
+   Text        :  object
+
+   Version     :  current
+
+   List        :  none
+
+
+
+Test Case 15 		(Key = 4.5.4.3.3.)
+
+   Text        :  object
+
+   Version     :  current
+
+   List        :  one
+
+   Entries     :  valid
+
+   Holdings    :  none
+
+
+
+Test Case 16 		(Key = 4.5.4.3.4.)
+
+   Text        :  object
+
+   Version     :  current
+
+   List        :  one
+
+   Entries     :  valid
+
+   Holdings    :  one
+
+
+
+Test Case 17 		(Key = 4.5.4.3.5.)
+
+   Text        :  object
+
+   Version     :  current
+
+   List        :  one
+
+   Entries     :  valid
+
+   Holdings    :  several
+
+
+
+Test Case 18 		(Key = 4.5.5.3.3.)
+
+   Text        :  object
+
+   Version     :  current
+
+   List        :  several
+
+   Entries     :  valid
+
+   Holdings    :  none
+
+
+
+Test Case 19 		(Key = 4.5.5.3.4.)
+
+   Text        :  object
+
+   Version     :  current
+
+   List        :  several
+
+   Entries     :  valid
+
+   Holdings    :  one
+
+
+
+Test Case 20 		(Key = 4.5.5.3.5.)
+
+   Text        :  object
+
+   Version     :  current
+
+   List        :  several
+
+   Entries     :  valid
+
+   Holdings    :  several
+
+

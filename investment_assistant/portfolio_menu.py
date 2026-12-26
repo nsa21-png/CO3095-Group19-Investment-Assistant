@@ -1,0 +1,206 @@
+"""Text menu for portfolios: create, add holdings, view, save and load."""
+
+from investment_assistant import menu
+from investment_assistant.portfolio import (
+    ACCOUNT_TYPES, ASSET_TYPES, MAX_NAME_LENGTH, OK, SUPPORTED_CURRENCIES,
+    add_holding, create_portfolio, load_portfolios, save_portfolios)
+
+DEFAULT_FILE = "portfolios.json"
+
+# Plain words for each result code that the portfolio functions return.
+MESSAGES = {
+    "NAME_NOT_TEXT": "The name must be text.",
+    "NAME_EMPTY": "The name cannot be blank.",
+    "NAME_TOO_LONG": f"The name can have at most {MAX_NAME_LENGTH} "
+                     "characters.",
+    "NAME_INVALID": "A portfolio name in the file is not valid.",
+    "ACCOUNT_TYPE_INVALID": "The account type must be "
+                            + ", ".join(ACCOUNT_TYPES) + ".",
+    "CURRENCY_UNSUPPORTED": "The currency must be "
+                            + ", ".join(SUPPORTED_CURRENCIES) + ".",
+    "AGE_INVALID": "The age must be a whole number from 0 to 120.",
+    "JISA_ADULT": "A JISA is for a holder under 18.",
+    "UNDER_18": "This account type needs a holder aged 18 or over.",
+    "PORTFOLIO_LIMIT": "You already have the most portfolios allowed.",
+    "DUPLICATE_NAME": "You already have a portfolio with that name.",
+    "NO_PORTFOLIO": "Choose a portfolio first.",
+    "SYMBOL_NOT_TEXT": "The symbol must be text.",
+    "SYMBOL_INVALID": "The symbol can have 1 to 12 letters, digits, dots "
+                      "or hyphens.",
+    "ASSET_TYPE_INVALID": "The asset type must be "
+                          + ", ".join(ASSET_TYPES) + ".",
+    "CRYPTO_NOT_ALLOWED": "ISA, SIPP and JISA accounts cannot hold crypto.",
+    "QUANTITY_INVALID": "The quantity must be a number above zero.",
+    "BOND_WHOLE_UNITS": "Bonds must be bought in whole units.",
+    "PRICE_INVALID": "The price must be a number above zero.",
+    "FX_RATE_MISSING": "Give an exchange rate above zero for that currency.",
+    "HOLDING_LIMIT": "This portfolio already has the most holdings allowed.",
+    "ASSET_TYPE_CONFLICT": "You already hold that symbol as another type.",
+    "PATH_INVALID": "Type a file name.",
+    "PORTFOLIOS_INVALID": "The portfolios could not be saved.",
+    "TOO_MANY_PORTFOLIOS": "There are more portfolios than are allowed.",
+    "PORTFOLIO_INVALID": "A portfolio could not be saved.",
+    "NAME_MISMATCH": "A portfolio name does not match its entry.",
+    "PATH_IS_DIRECTORY": "That is a folder, not a file.",
+    "FOLDER_MISSING": "The folder for that file does not exist.",
+    "READ_ONLY": "That file is read only.",
+    "WRITE_FAILED": "The file could not be written.",
+    "NOT_JSON_FILE": "The file name must end in .json.",
+    "NO_FILE": "That file does not exist.",
+    "EMPTY_FILE": "That file is empty.",
+    "FILE_TOO_LARGE": "That file is too large to load.",
+    "NOT_TEXT": "That file is not a text file.",
+    "READ_FAILED": "That file could not be read.",
+    "CORRUPT_JSON": "That file is not valid JSON.",
+    "BAD_FORMAT": "That file is not a saved portfolio file.",
+    "VERSION_MISSING": "That file has no version number.",
+    "BAD_VERSION": "That file has a version number that is not valid.",
+    "NEWER_VERSION": "That file was saved by a newer version of the program.",
+    "ENTRY_NOT_OBJECT": "A portfolio in the file is not in the right form.",
+    "HOLDINGS_INVALID": "The holdings in the file are not in the right form.",
+    "HOLDING_NOT_OBJECT": "A holding in the file is not in the right form.",
+    "DUPLICATE_SYMBOL": "A symbol appears twice in one portfolio.",
+    "COST_INVALID": "A holding in the file has a cost that is not valid.",
+}
+
+
+def describe(code):
+    """Return plain words for a result code.
+
+    Codes from reading a file can end in a colon and the position of the
+    portfolio in the file, such as NAME_EMPTY:2.
+    """
+    base, _, position = code.partition(":")
+    text = MESSAGES.get(base, f"Something went wrong ({base}).")
+    if position:
+        text += f" This is portfolio {int(position) + 1} in the file."
+    return text
+
+
+def holding_line(holding):
+    """Return one line of text for a holding."""
+    return (f"  {holding.symbol}  {holding.asset_type}  "
+            f"{holding.quantity:,.10g} units at average cost "
+            f"{holding.average_cost:,.2f}")
+
+
+class PortfolioMenu:
+    """Menu actions, keeping the portfolios until the program closes."""
+
+    def __init__(self):
+        self.portfolios = {}
+
+    def open(self):
+        """Show the portfolio menu."""
+        menu.run_menu("Portfolios", [
+            ("Create a portfolio", self.create),
+            ("Add a holding", self.add),
+            ("View my portfolios", self.view),
+            ("Save portfolios to a file", self.save),
+            ("Load portfolios from a file", self.load),
+        ])
+
+    def find(self, name):
+        """Return the portfolio with this name, or explain that none is."""
+        wanted = name.strip().lower()
+        for portfolio in self.portfolios.values():
+            if portfolio.name.lower() == wanted:
+                return portfolio
+        raise ValueError(f"There is no portfolio called '{name.strip()}'.")
+
+    def create(self):
+        """PIERCY-01: Ask for the details and create a portfolio."""
+        name = input("Portfolio name: ")
+        account_type = input(
+            f"Account type ({', '.join(ACCOUNT_TYPES)}): ").strip().upper()
+        currency = input(
+            f"Base currency ({', '.join(SUPPORTED_CURRENCIES)}): "
+        ).strip().upper()
+        age = menu.read_number("Age of the account holder: ", int)
+        code, portfolio = create_portfolio(
+            self.portfolios, name, account_type, currency, age)
+        if code != OK:
+            print(describe(code))
+            return
+        print(f"Created {portfolio.account_type} portfolio "
+              f"{portfolio.name} in {portfolio.base_currency}.")
+
+    def add(self):
+        """PIERCY-02: Ask for the details and add a holding."""
+        if not self.portfolios:
+            raise ValueError("Create a portfolio first.")
+        print("Your portfolios: " + ", ".join(self.portfolios))
+        portfolio = self.find(input("Portfolio name: "))
+        symbol = input("Symbol, for example VUSA: ")
+        asset_type = input(
+            f"Asset type ({', '.join(ASSET_TYPES)}): ").strip().lower()
+        quantity = menu.read_number("Quantity: ")
+        price = menu.read_number("Price per unit: ")
+        currency = input(
+            f"Currency of the price (Enter for {portfolio.base_currency}): "
+        ).strip().upper() or portfolio.base_currency
+        fx_rate = None
+        if (currency in SUPPORTED_CURRENCIES
+                and currency != portfolio.base_currency):
+            fx_rate = menu.read_number(
+                f"How many {portfolio.base_currency} is 1 {currency} worth? ")
+        code, holding = add_holding(
+            portfolio, symbol, asset_type, quantity, price, currency, fx_rate)
+        if code != OK:
+            print(describe(code))
+            return
+        print(f"Added to {portfolio.name}:")
+        print(holding_line(holding))
+
+    def view(self):
+        """Show every portfolio and its holdings."""
+        if not self.portfolios:
+            print("You have no portfolios yet.")
+            return
+        for portfolio in self.portfolios.values():
+            print(f"\n{portfolio.name} "
+                  f"({portfolio.account_type}, {portfolio.base_currency})")
+            if not portfolio.holdings:
+                print("  No holdings yet.")
+            for holding in portfolio.holdings.values():
+                print(holding_line(holding))
+
+    def save(self):
+        """PIERCY-03: Save every portfolio to a file."""
+        if not self.portfolios:
+            print("You have no portfolios to save.")
+            return
+        path = input(
+            f"File to save to (Enter for {DEFAULT_FILE}): ").strip()
+        path = path or DEFAULT_FILE
+        code = save_portfolios(self.portfolios, path)
+        if code != OK:
+            print(describe(code))
+            return
+        print(f"Saved {len(self.portfolios)} portfolio(s) to {path}.")
+
+    def load(self):
+        """PIERCY-03: Load portfolios from a file."""
+        path = input(
+            f"File to load (Enter for {DEFAULT_FILE}): ").strip()
+        path = path or DEFAULT_FILE
+        if self.portfolios:
+            answer = input(
+                "Loading replaces your current portfolios. Continue? (y/n): ")
+            if answer.strip().lower() != "y":
+                print("Nothing was loaded.")
+                return
+        code, loaded = load_portfolios(path)
+        if code != OK:
+            print(describe(code))
+            return
+        self.portfolios = loaded
+        print(f"Loaded {len(loaded)} portfolio(s) from {path}.")
+
+
+PORTFOLIO_MENU = PortfolioMenu()
+
+
+def open_menu():
+    """Show the portfolio menu."""
+    PORTFOLIO_MENU.open()

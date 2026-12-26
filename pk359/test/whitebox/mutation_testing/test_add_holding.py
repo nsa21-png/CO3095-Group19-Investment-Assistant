@@ -4,8 +4,9 @@ Tool: unittest. Each mutant is a copy of add_holding with one small fault,
 made with these operators: ROR relational operator replacement, COR
 conditional operator replacement, AOR arithmetic operator replacement, UOI
 unary operator insertion or removal, SVR scalar variable replacement and
-ABS removal of a method call. A mutant is killed when at least one test
-input gives a different result from the original function.
+MCD method call deletion (taking .strip() or .upper() out of an
+expression). A mutant is killed when at least one test input gives a
+different result from the original function.
 
 Mutation score = killed / (total - equivalent). The score is checked by
 test_every_mutant_is_killed, and the equivalent mutants (which no input
@@ -22,8 +23,8 @@ from investment_assistant.portfolio import Holding, Portfolio
 MUTANTS = [
     (1, "ROR", "portfolio is None", "portfolio is not None"),
     (2, "UOI", "not isinstance(symbol, str)", "isinstance(symbol, str)"),
-    (3, "ABS", "symbol.strip().upper()", "symbol.strip()"),
-    (4, "ABS", "symbol.strip().upper()", "symbol.upper()"),
+    (3, "MCD", "symbol.strip().upper()", "symbol.strip()"),
+    (4, "MCD", "symbol.strip().upper()", "symbol.upper()"),
     (5, "ROR", "fullmatch(clean_symbol) is None",
      "fullmatch(clean_symbol) is not None"),
     (6, "UOI", "asset_type not in ASSET_TYPES", "asset_type in ASSET_TYPES"),
