@@ -1,0 +1,35 @@
+# TSL specification for parse_portfolio_json (PIERCY-03)
+
+Parameters:
+
+  Text:
+    blank.                       [error]
+    not JSON.                    [error]
+    not an object.               [error]
+    object.                      [property object]
+
+  Version:
+    missing.                     [error]
+    not a whole number.          [error]
+    zero or less.                [error]
+    newer.                       [error]
+    current.                     [if object]  [property current]
+
+  List:
+    not a list.                  [error]
+    too many.                    [error]
+    none.                        [if current]
+    one.                         [if current]  [property nonempty]
+    several.                     [if current]  [property nonempty]
+
+  Entries:
+    invalid entry.               [error]
+    same name twice.             [error]
+    valid.                       [if nonempty]
+
+  Holdings:
+    invalid holding.             [error]
+    same symbol twice.           [error]
+    none.                        [if nonempty]
+    one.                         [if nonempty]
+    several.                     [if nonempty]
