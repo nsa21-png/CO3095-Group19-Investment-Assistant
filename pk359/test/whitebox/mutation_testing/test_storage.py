@@ -4,11 +4,11 @@ Tool: unittest. Each mutant is a copy of one story #12 function with one
 small fault, made with these operators: ROR relational operator
 replacement, COR conditional operator replacement, AOR arithmetic operator
 replacement, UOI unary operator insertion or removal, SVR scalar variable
-replacement, CRP constant replacement, ABS removal or change of a method
-call, MCR method call replacement and LOP loop change. A mutant is killed
-when at least one test input gives a different result from the original
-function. For functions that write or read files the result also includes
-the text of the file and any file left behind.
+replacement, CRP constant replacement, MCD method call deletion, MCI
+method call insertion, MCR method call replacement and LOP loop change.
+A mutant is killed when at least one test input gives a different result
+from the original function. For functions that write or read files the
+result also includes the text of the file and any file left behind.
 
 Functions mutated: portfolio_to_dict, holding_from_dict,
 portfolio_from_dict, parse_portfolio_json, save_portfolios and
@@ -112,7 +112,7 @@ MUTANTS = [
      "len(name) >= MAX_NAME_LENGTH"),
     ("portfolio_from_dict", 7, "ROR", "len(name) > MAX_NAME_LENGTH",
      "len(name) < MAX_NAME_LENGTH"),
-    ("portfolio_from_dict", 8, "ABS", "len(name) > MAX_NAME_LENGTH",
+    ("portfolio_from_dict", 8, "MCI", "len(name) > MAX_NAME_LENGTH",
      "len(name.strip()) > MAX_NAME_LENGTH"),
     ("portfolio_from_dict", 9, "UOI",
      'entry.get("account_type") not in ACCOUNT_TYPES',
@@ -133,7 +133,7 @@ MUTANTS = [
      "len(holdings) >= MAX_HOLDINGS"),
     ("portfolio_from_dict", 15, "ROR", "len(holdings) > MAX_HOLDINGS",
      "len(holdings) < MAX_HOLDINGS"),
-    ("portfolio_from_dict", 16, "ABS", "name.strip(), entry",
+    ("portfolio_from_dict", 16, "MCD", "name.strip(), entry",
      "name, entry"),
     ("portfolio_from_dict", 17, "SVR",
      'entry["account_type"], entry["base_currency"]',
@@ -156,7 +156,7 @@ MUTANTS = [
     # parse_portfolio_json
     ("parse_portfolio_json", 1, "ROR", 'text.strip() == ""',
      'text.strip() != ""'),
-    ("parse_portfolio_json", 2, "ABS", 'text.strip() == ""',
+    ("parse_portfolio_json", 2, "MCD", 'text.strip() == ""',
      'text == ""'),
     ("parse_portfolio_json", 3, "SVR", "except (ValueError, RecursionError):",
      "except ValueError:"),
@@ -194,9 +194,9 @@ MUTANTS = [
     ("parse_portfolio_json", 20, "UOI",
      "if portfolio.name.lower() in names:",
      "if portfolio.name.lower() not in names:"),
-    ("parse_portfolio_json", 21, "ABS", "if portfolio.name.lower() in names",
+    ("parse_portfolio_json", 21, "MCD", "if portfolio.name.lower() in names",
      "if portfolio.name in names"),
-    ("parse_portfolio_json", 22, "ABS", "names.add(portfolio.name.lower())",
+    ("parse_portfolio_json", 22, "MCD", "names.add(portfolio.name.lower())",
      "names.add(portfolio.name)"),
     ("parse_portfolio_json", 23, "SVR",
      "portfolios[portfolio.name] = portfolio",
@@ -270,7 +270,7 @@ MUTANTS = [
      'path.strip() != ""'),
     ("load_portfolios", 4, "UOI", 'if not path.lower().endswith(".json"):',
      'if path.lower().endswith(".json"):'),
-    ("load_portfolios", 5, "ABS", "path.lower().endswith",
+    ("load_portfolios", 5, "MCD", "path.lower().endswith",
      "path.endswith"),
     ("load_portfolios", 6, "CRP", 'endswith(".json")',
      'endswith("json")'),
@@ -293,7 +293,7 @@ MUTANTS = [
     ("load_portfolios", 16, "CRP", 'return "NOT_TEXT", {}',
      'return "READ_FAILED", {}'),
     ("load_portfolios", 17, "SVR", "except OSError:", "except IOError:"),
-    ("load_portfolios", 18, "ABS", "parse_portfolio_json(text)",
+    ("load_portfolios", 18, "MCI", "parse_portfolio_json(text)",
      "parse_portfolio_json(text.strip())"),
     ("load_portfolios", 19, "AOR", "size = os.path.getsize(path)",
      "size = os.path.getsize(path) - 1"),
