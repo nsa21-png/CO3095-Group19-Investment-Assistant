@@ -82,6 +82,8 @@ To measure one technique, use its folder in the second command.
 | `investment_assistant/calculators.py` | Investment calculators |
 | `investment_assistant/calculator_menu.py` | Text menu for the calculators |
 | `investment_assistant/profile_menu.py` | Text menu for the investor profile and risk |
+| `investment_assistant/portfolio.py` | PIERCY-01 to PIERCY-03: portfolios, holdings and saved files |
+| `investment_assistant/portfolio_menu.py` | Text menu for portfolios |
 | `investment_assistant/profiles.py` | RHEMA-01: create a profile |
 | `investment_assistant/risk_tolerance.py` | RHEMA-02: risk questionnaire |
 | `investment_assistant/loss_capacity.py` | RHEMA-03: capacity for loss |
