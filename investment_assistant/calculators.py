@@ -1,0 +1,241 @@
+"""Investment calculators for the Financial Investment Assistant."""
+
+MIN_RATE = -100.0
+MAX_RATE = 100.0
+MAX_YEARS = 60
+MONTHS_PER_YEAR = 12
+MAX_FEE = 10.0
+LOW_IMPACT = 5.0
+HIGH_IMPACT = 15.0
+
+
+def project_growth(lump_sum, monthly_contribution, annual_rate, years,
+                   pay_at_start=False):
+    """NED-01: Project how a lump sum and contributions could grow.
+
+    Growth is compounded monthly at the rate that gives annual_rate over
+    a full year.
+
+    Args:
+        lump_sum: Amount invested today, in pounds.
+        monthly_contribution: Amount added each month, in pounds.
+        annual_rate: Expected yearly growth, as a percentage.
+        years: Whole number of years, from 1 to 60.
+        pay_at_start: True if contributions are paid at the start of each
+            month, False if they are paid at the end.
+
+    Returns:
+        A dictionary with the final value, total paid in, growth, outcome
+        ("gain", "loss" or "no change") and the balance after each year.
+
+    Raises:
+        ValueError: If an input is outside its allowed range.
+    """
+    if lump_sum < 0:
+        raise ValueError("Lump sum cannot be negative.")
+    if monthly_contribution < 0:
+        raise ValueError("Monthly contribution cannot be negative.")
+    if lump_sum == 0 and monthly_contribution == 0:
+        raise ValueError("Enter a lump sum or a monthly contribution.")
+    if annual_rate <= MIN_RATE or annual_rate > MAX_RATE:
+        raise ValueError("Annual rate must be above -100 and up to 100.")
+    if years < 1 or years > MAX_YEARS:
+        raise ValueError("Years must be from 1 to 60.")
+
+    monthly_growth = (1 + annual_rate / 100) ** (1 / MONTHS_PER_YEAR)
+    balance = lump_sum
+    yearly_balances = []
+    for _ in range(years):
+        for _ in range(MONTHS_PER_YEAR):
+            if pay_at_start:
+                balance = (balance + monthly_contribution) * monthly_growth
+            else:
+                balance = balance * monthly_growth + monthly_contribution
+        yearly_balances.append(round(balance, 2))
+
+    total_paid_in = round(
+        lump_sum + monthly_contribution * MONTHS_PER_YEAR * years, 2)
+    final_value = yearly_balances[-1]
+    growth = round(final_value - total_paid_in, 2)
+    if growth > 0:
+        outcome = "gain"
+    elif growth < 0:
+        outcome = "loss"
+    else:
+        outcome = "no change"
+
+    return {
+        "final_value": final_value,
+        "total_paid_in": total_paid_in,
+        "growth": growth,
+        "outcome": outcome,
+        "yearly_balances": yearly_balances,
+    }
+
+
+def fee_impact(lump_sum, monthly_contribution, annual_rate, years,
+               annual_fee, other_fee):
+    """NED-02: Show how fees reduce returns and which fee costs less.
+
+    A fee is taken from the balance as a percentage each year, spread
+    evenly over the months. Contributions are paid at the end of the month.
+
+    Args:
+        lump_sum: Amount invested today, in pounds.
+        monthly_contribution: Amount added each month, in pounds.
+        annual_rate: Expected yearly growth before fees, as a percentage.
+        years: Whole number of years, from 1 to 60.
+        annual_fee: Yearly fee of the current option, as a percentage.
+        other_fee: Yearly fee of the option to compare, as a percentage.
+
+    Returns:
+        A dictionary with the final value without fees and with each fee,
+        the fee cost in pounds and as a percentage, the impact ("none",
+        "low", "medium" or "high"), the cheaper option, the saving from
+        choosing it and the fee cost built up by the end of each year.
+
+    Raises:
+        ValueError: If an input is outside its allowed range.
+    """
+    if annual_fee < 0 or annual_fee > MAX_FEE:
+        raise ValueError("Annual fee must be from 0 to 10.")
+    if other_fee < 0 or other_fee > MAX_FEE:
+        raise ValueError("Other fee must be from 0 to 10.")
+
+    no_fee = project_growth(
+        lump_sum, monthly_contribution, annual_rate, years)
+    current = project_growth(
+        lump_sum, monthly_contribution,
+        rate_after_fee(annual_rate, annual_fee), years)
+    other = project_growth(
+        lump_sum, monthly_contribution,
+        rate_after_fee(annual_rate, other_fee), years)
+
+    yearly_costs = []
+    for year in range(years):
+        cost = (no_fee["yearly_balances"][year]
+                - current["yearly_balances"][year])
+        yearly_costs.append(round(cost, 2))
+
+    fee_cost = yearly_costs[-1]
+    cost_percent = 0.0
+    if no_fee["final_value"] > 0:
+        cost_percent = round(fee_cost / no_fee["final_value"] * 100, 2)
+    if cost_percent == 0:
+        impact = "none"
+    elif cost_percent < LOW_IMPACT:
+        impact = "low"
+    elif cost_percent < HIGH_IMPACT:
+        impact = "medium"
+    else:
+        impact = "high"
+
+    if annual_fee < other_fee:
+        cheaper_option = "current"
+    elif annual_fee > other_fee:
+        cheaper_option = "other"
+    else:
+        cheaper_option = "same"
+
+    return {
+        "value_without_fees": no_fee["final_value"],
+        "value_with_fee": current["final_value"],
+        "value_with_other_fee": other["final_value"],
+        "fee_cost": fee_cost,
+        "cost_percent": cost_percent,
+        "impact": impact,
+        "cheaper_option": cheaper_option,
+        "saving": round(
+            abs(current["final_value"] - other["final_value"]), 2),
+        "yearly_costs": yearly_costs,
+    }
+
+
+def rate_after_fee(annual_rate, annual_fee):
+    """Return the yearly growth rate left after a yearly fee."""
+    return ((1 + annual_rate / 100) * (1 - annual_fee / 100) - 1) * 100
+
+
+def calculate_returns(amount_invested, yearly_values, inflation_rate):
+    """NED-03: Calculate total, annualised and real returns.
+
+    The amount is invested once, with nothing added or taken out later.
+
+    Args:
+        amount_invested: Amount paid in at the start, in pounds.
+        yearly_values: Value of the investment at the end of each year,
+            in pounds, for 1 to 60 years.
+        inflation_rate: Average yearly inflation, as a percentage.
+
+    Returns:
+        A dictionary with the total, annualised, real annualised and real
+        total returns and each year's return, all as percentages, and the
+        outcome ("ahead of inflation", "behind inflation" or "level with
+        inflation").
+
+    Raises:
+        ValueError: If an input is outside its allowed range.
+    """
+    years = len(yearly_values)
+    if amount_invested <= 0:
+        raise ValueError("Amount invested must be above 0.")
+    if years < 1 or years > MAX_YEARS:
+        raise ValueError("Enter values for 1 to 60 years.")
+    if inflation_rate <= MIN_RATE or inflation_rate > MAX_RATE:
+        raise ValueError("Inflation must be above -100 and up to 100.")
+
+    yearly_returns = []
+    previous = amount_invested
+    for value in yearly_values:
+        if value < 0:
+            raise ValueError("Yearly values cannot be negative.")
+        if previous > 0:
+            yearly_returns.append(round((value / previous - 1) * 100, 2))
+        else:
+            yearly_returns.append(0.0)
+        previous = value
+
+    total_growth = yearly_values[-1] / amount_invested
+    annual_growth = total_growth ** (1 / years)
+    price_growth = 1 + inflation_rate / 100
+    real_annualised = round((annual_growth / price_growth - 1) * 100, 2)
+    if real_annualised > 0:
+        outcome = "ahead of inflation"
+    elif real_annualised < 0:
+        outcome = "behind inflation"
+    else:
+        outcome = "level with inflation"
+
+    return {
+        "total_return": round((total_growth - 1) * 100, 2),
+        "annualised_return": round((annual_growth - 1) * 100, 2),
+        "real_annualised_return": real_annualised,
+        "real_total_return": round(
+            (total_growth / price_growth ** years - 1) * 100, 2),
+        "yearly_returns": yearly_returns,
+        "outcome": outcome,
+    }
+
+
+def compare_platform_costs():
+    """NED-04: Compare the costs of investment platforms."""
+
+
+def estimate_capital_gains_tax():
+    """NED-05: Estimate Capital Gains Tax on a sale."""
+
+
+def estimate_dividend_tax():
+    """NED-06: Estimate tax on dividends."""
+
+
+def project_retirement_income():
+    """NED-07: Project retirement income."""
+
+
+def compare_debt_and_investing():
+    """NED-08: Compare paying off debt with investing."""
+
+
+def compare_lump_sum_and_drip_feed():
+    """NED-09: Compare a lump sum with monthly drip-feeding."""

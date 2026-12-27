@@ -1,0 +1,24 @@
+# DAVID-01
+Parameters:
+
+Query:
+    Blank.
+    Name.
+    Code.
+Type:
+    Any.
+    Fund.
+    Share.
+    Bond.
+Maximum:
+    Unlimited.
+    Below share.
+Scenario:
+    Ordinary.
+    Nontext query.  [error]
+    Unknown type.  [error]
+    Bad lower.  [error]
+    Invalid upper.  [error]
+    Inverted range.  [error]
+    Narrow range.  [single]
+    Penny fraction.  [error]

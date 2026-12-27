@@ -1,0 +1,108 @@
+
+Test Case 1  		<error>
+   Path :  not text
+
+
+Test Case 2  		<error>
+   Path :  blank
+
+
+Test Case 3  		<error>
+   Path :  not .json
+
+
+Test Case 4  		<error>
+   Path :  missing file
+
+
+Test Case 5  		<error>
+   Path :  directory
+
+
+Test Case 6  		<error>
+   File :  empty
+
+
+Test Case 7  		<error>
+   File :  too large
+
+
+Test Case 8  		<error>
+   File :  not UTF-8
+
+
+Test Case 9  		<error>
+   File :  cannot be read
+
+
+Test Case 10  		<error>
+   Content :  whitespace only
+
+
+Test Case 11  		<error>
+   Content :  not JSON
+
+
+Test Case 12  		<error>
+   Content :  newer version
+
+
+Test Case 13 		(Key = 6.5.4.)
+
+   Path        :  .json file
+
+   File        :  normal
+
+   Content     :  none
+
+
+
+Test Case 14 		(Key = 6.5.5.)
+
+   Path        :  .json file
+
+   File        :  normal
+
+   Content     :  one
+
+
+
+Test Case 15 		(Key = 6.5.6.)
+
+   Path        :  .json file
+
+   File        :  normal
+
+   Content     :  several
+
+
+
+Test Case 16 		(Key = 7.5.4.)
+
+   Path        :  .JSON file
+
+   File        :  normal
+
+   Content     :  none
+
+
+
+Test Case 17 		(Key = 7.5.5.)
+
+   Path        :  .JSON file
+
+   File        :  normal
+
+   Content     :  one
+
+
+
+Test Case 18 		(Key = 7.5.6.)
+
+   Path        :  .JSON file
+
+   File        :  normal
+
+   Content     :  several
+
+

@@ -1,0 +1,27 @@
+# RHEMA-03 assess_capacity: category partition specification
+
+Months of expenses saved:
+    6 or more.
+    3 up to 6. [single]
+    Under 3. [single]
+    No expenses. [single]
+
+Spare income:
+    A fifth or more.
+    Under a fifth. [single]
+    None. [single]
+    Overspending. [single]
+
+Debt:
+    None.
+    Up to savings. [single]
+    More than savings. [single]
+    Negative. [error]
+    Not a number. [error]
+
+Years:
+    10 or more.
+    5 to 9. [single]
+    Under 5. [single]
+    Outside 0 to 60. [error]
+    Not whole. [error]

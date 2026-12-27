@@ -1,0 +1,27 @@
+# TSL specification for load_portfolios (PIERCY-03)
+
+Parameters:
+
+  Path:
+    not text.                    [error]
+    blank.                       [error]
+    not .json.                   [error]
+    missing file.                [error]
+    directory.                   [error]
+    .json file.                  [property file]
+    .JSON file.                  [property file]
+
+  File:
+    empty.                       [error]
+    too large.                   [error]
+    not UTF-8.                   [error]
+    cannot be read.              [error]
+    normal.                      [if file]
+
+  Content:
+    whitespace only.             [error]
+    not JSON.                    [error]
+    newer version.               [error]
+    none.                        [if file]
+    one.                         [if file]
+    several.                     [if file]

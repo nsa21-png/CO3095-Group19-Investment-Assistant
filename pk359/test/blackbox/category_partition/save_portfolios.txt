@@ -1,0 +1,31 @@
+# TSL specification for save_portfolios (PIERCY-03)
+
+Parameters:
+
+  Path:
+    not text.                    [error]
+    blank.                       [error]
+    directory.                   [error]
+    folder missing.              [error]
+    read-only file.              [error]
+    new file.
+    existing file.
+    name only.
+
+  Portfolios:
+    not a dict.                  [error]
+    too many.                    [error]
+    not a Portfolio.             [error]
+    key differs.                 [error]
+    none.
+    one.                         [property nonempty]
+    several.                     [property nonempty]
+
+  Holdings:
+    none.                        [if nonempty]
+    one.                         [if nonempty]
+    fifty.                       [if nonempty]
+
+  Disk:
+    write fails.                 [error]
+    write works.
