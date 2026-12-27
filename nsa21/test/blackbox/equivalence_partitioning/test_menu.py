@@ -66,6 +66,14 @@ class TestMenu(unittest.TestCase):
             ["1", "3", "1000", "2", "1100", "1210", "3", "0", "0"], main.main)
         self.assertIn("6.8% (ahead of inflation)", output)
 
+    def test_platform_costs(self):
+        """EP1 and EP7: expected Beta at £63.00, saving £57.00."""
+        _, output = run_with(
+            ["1", "4", "20000", "12", "2", "Beta", "0.45", "0", "1.5", "45",
+             "", "0", "120", "0", "0", "0", "0"], main.main)
+        self.assertIn("Beta: £63.00\nPlatform 2: £120.00", output)
+        self.assertIn("Choosing Beta saves up to £57.00 a year.", output)
+
     def test_refused_value(self):
         """EP8: expected a message, then the menu again."""
         _, output = run_with(
