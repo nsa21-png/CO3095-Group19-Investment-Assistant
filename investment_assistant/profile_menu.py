@@ -1,16 +1,26 @@
-"""Text menu for the investor profile, risk questionnaire and capacity."""
+"""Text menu for the investor profile and risk."""
 
 from investment_assistant import menu
 from investment_assistant.loss_capacity import assess_capacity
 from investment_assistant.profiles import create_profile
+from investment_assistant.risk_profile import final_risk_profile
 from investment_assistant.risk_tolerance import QUESTIONS, score_tolerance
+
+# Why the final risk level was chosen.
+RISK_REASONS = {
+    "tolerance": "This is the most risk you are comfortable with.",
+    "capacity": "This is the most risk you can afford.",
+    "both": "This suits both your comfort with risk and what you can afford.",
+    "experience": "Reduced from high because you are a beginner.",
+    "answers": "Reduced from high because two of your answers disagree.",
+}
 
 
 class ProfileMenu:
     """Menu actions, keeping the answers until the program closes."""
 
     def __init__(self):
-        self.user = {"profile": None, "tolerance": None}
+        self.user = {"profile": None, "tolerance": None, "capacity": None}
 
     def open(self):
         """Show the investor profile menu."""
@@ -19,6 +29,7 @@ class ProfileMenu:
             ("View investor profile", self.view),
             ("Answer the risk questionnaire", self.answer_questions),
             ("Check my capacity for loss", self.show_capacity),
+            ("See my final risk profile", self.show_risk),
         ])
 
     def profile(self):
@@ -36,6 +47,8 @@ class ProfileMenu:
             menu.read_number("Monthly expenses (£): "),
             menu.read_number("Savings (£): "),
             input("Experience (beginner/intermediate/advanced): "))
+        # Capacity depends on the profile, so it has to be checked again.
+        self.user["capacity"] = None
         print("Investor profile created.")
 
     def view(self):
@@ -68,12 +81,32 @@ class ProfileMenu:
             profile.annual_income, profile.monthly_expenses, profile.savings,
             menu.read_number("Debt, not counting a mortgage (£): "),
             menu.read_number("Years until you need the money: ", int))
+        self.user["capacity"] = capacity
         print(f"\nCapacity for loss: {capacity['level']}")
         if profile.monthly_expenses == 0:
             print("You have no expenses to cover.")
         else:
             print(f"Your savings cover {capacity['months_covered']} months "
                   "of expenses.")
+
+    def final_risk(self):
+        """RHEMA-04: Return the final risk level and what decided it."""
+        profile = self.profile()
+        tolerance = self.user["tolerance"]
+        capacity = self.user["capacity"]
+        if tolerance is None:
+            raise ValueError("Answer the risk questionnaire first.")
+        if capacity is None:
+            raise ValueError("Check your capacity for loss first.")
+        return final_risk_profile(
+            tolerance["level"], capacity["level"], profile.experience,
+            tolerance["consistent"])
+
+    def show_risk(self):
+        """RHEMA-04: Show the final risk profile and the reason for it."""
+        risk = self.final_risk()
+        print(f"\nFinal risk profile: {risk['level']}")
+        print(RISK_REASONS[risk["limited_by"]])
 
 
 PROFILE_MENU = ProfileMenu()
