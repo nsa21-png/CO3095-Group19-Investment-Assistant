@@ -24,9 +24,9 @@ class ProfileMenuBranches(unittest.TestCase):
         return "\n".join(str(call.args[0]) for call in
                          output.call_args_list if call.args)
 
-    def create_profile(self):
+    def create_profile(self, experience="beginner"):
         self.run_with(self.menu.create, "Alex", "30", "36000", "2000",
-                      "20000", "beginner")
+                      "20000", experience)
 
     def test_open_menu(self):
         text = self.run_with(profile_menu.open_menu, "0")
@@ -63,6 +63,46 @@ class ProfileMenuBranches(unittest.TestCase):
         text = self.run_with(self.menu.show_capacity, "0", "10")
         self.assertIn("You have no expenses to cover.", text)
         self.assertNotIn("inf", text)
+
+    def test_final_risk(self):
+        """The lower level is shown with the reason for it."""
+        self.create_profile("advanced")
+        self.run_with(self.menu.answer_questions, *"44444")
+        self.run_with(self.menu.show_capacity, "0", "4")
+        text = self.run_with(self.menu.show_risk)
+        self.assertIn("Final risk profile: low", text)
+        self.assertIn("This is the most risk you can afford.", text)
+
+    def test_final_risk_for_a_beginner(self):
+        self.create_profile()
+        self.run_with(self.menu.answer_questions, *"44444")
+        self.run_with(self.menu.show_capacity, "0", "10")
+        text = self.run_with(self.menu.show_risk)
+        self.assertIn("Final risk profile: medium", text)
+        self.assertIn("because you are a beginner", text)
+
+    def test_final_risk_says_what_is_missing(self):
+        with self.assertRaisesRegex(ValueError, "Create an investor"):
+            self.menu.show_risk()
+        self.create_profile()
+        with self.assertRaisesRegex(ValueError, "questionnaire first"):
+            self.menu.show_risk()
+        self.run_with(self.menu.answer_questions, *"22222")
+        with self.assertRaisesRegex(ValueError, "capacity for loss first"):
+            self.menu.show_risk()
+
+    def test_new_profile_needs_capacity_checked_again(self):
+        self.create_profile()
+        self.run_with(self.menu.answer_questions, *"22222")
+        self.run_with(self.menu.show_capacity, "0", "10")
+        self.assertEqual(self.menu.final_risk()["level"], "medium")
+        self.create_profile()
+        with self.assertRaisesRegex(ValueError, "capacity for loss first"):
+            self.menu.final_risk()
+
+    def test_every_reason_is_explained(self):
+        self.assertEqual(set(profile_menu.RISK_REASONS), {
+            "tolerance", "capacity", "both", "experience", "answers"})
 
 
 if __name__ == "__main__":
