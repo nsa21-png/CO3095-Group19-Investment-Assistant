@@ -2,8 +2,9 @@
 
 from investment_assistant import menu
 from investment_assistant.calculators import (
-    MAX_PLATFORMS, MAX_YEARS, MIN_PLATFORMS, calculate_returns,
-    compare_platform_costs, fee_impact, project_growth)
+    MAX_PLATFORMS, MAX_SALES, MAX_YEARS, MIN_PLATFORMS, calculate_returns,
+    compare_platform_costs, estimate_capital_gains_tax, fee_impact,
+    project_growth)
 
 
 def open_menu():
@@ -13,6 +14,7 @@ def open_menu():
         ("See how fees reduce returns", show_fee_impact),
         ("Calculate returns after inflation", show_returns),
         ("Compare platform costs", show_platform_costs),
+        ("Estimate Capital Gains Tax", show_capital_gains_tax),
     ])
 
 
@@ -97,3 +99,34 @@ def show_platform_costs():
             print("More than one platform has the lowest cost.")
         print(f"Choosing {result['cheapest']} saves up to "
               f"£{result['saving']:,.2f} a year.")
+
+
+def show_capital_gains_tax():
+    """NED-05: Ask for the year's sales and show the estimated tax."""
+    print("\nThis covers the tax year 6 April 2026 to 5 April 2027.")
+    print("Leave out anything held in an ISA or pension.")
+    count = menu.read_number("Number of sales: ", int)
+    if count < 1 or count > MAX_SALES:
+        raise ValueError("Enter from 1 to 20 sales.")
+    sales = []
+    for number in range(1, count + 1):
+        sales.append((
+            menu.read_number(
+                f"Sale {number}: amount received after fees (£): "),
+            menu.read_number(
+                f"Sale {number}: amount you paid, with fees (£): ")))
+    income = menu.read_number(
+        "Taxable income this year, after your Personal Allowance (£): ")
+    result = estimate_capital_gains_tax(sales, income)
+    if result["net_gain"] < 0:
+        print(f"\nOverall loss: £{-result['net_gain']:,.2f}")
+    else:
+        print(f"\nOverall gain: £{result['net_gain']:,.2f}")
+    if result["tax"] == 0:
+        print("No Capital Gains Tax to pay.")
+    else:
+        print(f"Gain above the allowance: £{result['taxable_gain']:,.2f}")
+        print(f"Taxed at 18%: £{result['basic_part']:,.2f}")
+        print(f"Taxed at 24%: £{result['higher_part']:,.2f}")
+        print(f"Estimated tax: £{result['tax']:,.2f}")
+    print(f"Tax-free allowance left: £{result['allowance_left']:,.2f}")

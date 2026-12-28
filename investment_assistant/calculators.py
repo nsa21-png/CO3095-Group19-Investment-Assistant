@@ -9,6 +9,13 @@ LOW_IMPACT = 5.0
 HIGH_IMPACT = 15.0
 MIN_PLATFORMS = 2
 MAX_PLATFORMS = 10
+MAX_SALES = 20
+# Capital Gains Tax for 6 April 2026 to 5 April 2027, from
+# https://www.gov.uk/capital-gains-tax/rates
+CGT_ALLOWANCE = 3000
+BASIC_RATE_BAND = 37700
+CGT_BASIC_RATE = 18
+CGT_HIGHER_RATE = 24
 
 
 def project_growth(lump_sum, monthly_contribution, annual_rate, years,
@@ -278,8 +285,71 @@ def compare_platform_costs(balance, trades, platforms):
     }
 
 
-def estimate_capital_gains_tax():
-    """NED-05: Estimate Capital Gains Tax on a sale."""
+def estimate_capital_gains_tax(sales, taxable_income):
+    """NED-05: Estimate Capital Gains Tax on one tax year's sales.
+
+    Uses the 2026 to 2027 rates for a UK resident selling investments held
+    outside an ISA or pension. Losses made in the same year are taken off
+    the gains. Losses from earlier years are not included.
+
+    Args:
+        sales: List of 1 to 20 sales. Each one is a tuple of the amount
+            received after selling fees and the amount paid including
+            buying costs, both in pounds.
+        taxable_income: Income for the year after the Personal Allowance,
+            in pounds.
+
+    Returns:
+        A dictionary with the net gain, the taxable gain, the parts of it
+        taxed at 18% and 24%, the tax, the tax-free allowance left and the
+        outcome ("no gain", "within allowance", "basic rate", "higher rate"
+        or "both rates").
+
+    Raises:
+        ValueError: If an input is outside its allowed range.
+    """
+    if len(sales) < 1 or len(sales) > MAX_SALES:
+        raise ValueError("Enter from 1 to 20 sales.")
+    if taxable_income < 0:
+        raise ValueError("Taxable income cannot be negative.")
+
+    gains = 0
+    losses = 0
+    for received, paid in sales:
+        if received < 0 or paid < 0:
+            raise ValueError("Sale amounts cannot be negative.")
+        if received > paid:
+            gains += received - paid
+        else:
+            losses += paid - received
+
+    net_gain = round(gains - losses, 2)
+    taxable_gain = round(max(0, net_gain - CGT_ALLOWANCE), 2)
+    band_left = max(0, BASIC_RATE_BAND - taxable_income)
+    basic_part = round(min(taxable_gain, band_left), 2)
+    higher_part = round(taxable_gain - basic_part, 2)
+    if net_gain <= 0:
+        outcome = "no gain"
+    elif taxable_gain == 0:
+        outcome = "within allowance"
+    elif higher_part == 0:
+        outcome = "basic rate"
+    elif basic_part == 0:
+        outcome = "higher rate"
+    else:
+        outcome = "both rates"
+
+    return {
+        "net_gain": net_gain,
+        "taxable_gain": taxable_gain,
+        "basic_part": basic_part,
+        "higher_part": higher_part,
+        "tax": round((basic_part * CGT_BASIC_RATE
+                      + higher_part * CGT_HIGHER_RATE) / 100, 2),
+        "allowance_left": round(
+            CGT_ALLOWANCE - min(CGT_ALLOWANCE, max(0, net_gain)), 2),
+        "outcome": outcome,
+    }
 
 
 def estimate_dividend_tax():
