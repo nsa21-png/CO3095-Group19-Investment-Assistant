@@ -1,0 +1,34 @@
+# TSL specification for estimate_capital_gains_tax (NED-05)
+
+Parameters:
+
+  Number of sales:
+    none.                [error]
+    above twenty.        [error]
+    one.                 [property one]
+    several.             [property several]
+
+  Taxable income:
+    negative.            [error]
+    room left in the basic rate band.      [property room]
+    basic rate band used up.
+
+  Amount received:
+    negative.            [error]
+    zero.                [single]
+    positive.
+
+  Amount paid:
+    negative.            [error]
+    zero.                [single]
+    positive.
+
+  Losses in the same year:
+    none.
+    some.                [if several]
+
+  Net gain:
+    a loss.              [single]
+    up to the allowance.
+    above the allowance, all fits in the band.      [if room]
+    above the allowance, more than the band left.
