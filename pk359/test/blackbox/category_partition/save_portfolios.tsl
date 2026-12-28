@@ -1,0 +1,286 @@
+
+Test Case 1  		<error>
+   Path :  not text
+
+
+Test Case 2  		<error>
+   Path :  blank
+
+
+Test Case 3  		<error>
+   Path :  directory
+
+
+Test Case 4  		<error>
+   Path :  folder missing
+
+
+Test Case 5  		<error>
+   Path :  read-only file
+
+
+Test Case 6  		<error>
+   Portfolios :  not a dict
+
+
+Test Case 7  		<error>
+   Portfolios :  too many
+
+
+Test Case 8  		<error>
+   Portfolios :  not a Portfolio
+
+
+Test Case 9  		<error>
+   Portfolios :  key differs
+
+
+Test Case 10  		<error>
+   Disk :  write fails
+
+
+Test Case 11 		(Key = 6.5.2.)
+
+   Path        :  new file
+
+   Portfolios  :  none
+
+   Disk        :  write works
+
+
+
+Test Case 12 		(Key = 6.6.1.2.)
+
+   Path        :  new file
+
+   Portfolios  :  one
+
+   Holdings    :  none
+
+   Disk        :  write works
+
+
+
+Test Case 13 		(Key = 6.6.2.2.)
+
+   Path        :  new file
+
+   Portfolios  :  one
+
+   Holdings    :  one
+
+   Disk        :  write works
+
+
+
+Test Case 14 		(Key = 6.6.3.2.)
+
+   Path        :  new file
+
+   Portfolios  :  one
+
+   Holdings    :  fifty
+
+   Disk        :  write works
+
+
+
+Test Case 15 		(Key = 6.7.1.2.)
+
+   Path        :  new file
+
+   Portfolios  :  several
+
+   Holdings    :  none
+
+   Disk        :  write works
+
+
+
+Test Case 16 		(Key = 6.7.2.2.)
+
+   Path        :  new file
+
+   Portfolios  :  several
+
+   Holdings    :  one
+
+   Disk        :  write works
+
+
+
+Test Case 17 		(Key = 6.7.3.2.)
+
+   Path        :  new file
+
+   Portfolios  :  several
+
+   Holdings    :  fifty
+
+   Disk        :  write works
+
+
+
+Test Case 18 		(Key = 7.5.2.)
+
+   Path        :  existing file
+
+   Portfolios  :  none
+
+   Disk        :  write works
+
+
+
+Test Case 19 		(Key = 7.6.1.2.)
+
+   Path        :  existing file
+
+   Portfolios  :  one
+
+   Holdings    :  none
+
+   Disk        :  write works
+
+
+
+Test Case 20 		(Key = 7.6.2.2.)
+
+   Path        :  existing file
+
+   Portfolios  :  one
+
+   Holdings    :  one
+
+   Disk        :  write works
+
+
+
+Test Case 21 		(Key = 7.6.3.2.)
+
+   Path        :  existing file
+
+   Portfolios  :  one
+
+   Holdings    :  fifty
+
+   Disk        :  write works
+
+
+
+Test Case 22 		(Key = 7.7.1.2.)
+
+   Path        :  existing file
+
+   Portfolios  :  several
+
+   Holdings    :  none
+
+   Disk        :  write works
+
+
+
+Test Case 23 		(Key = 7.7.2.2.)
+
+   Path        :  existing file
+
+   Portfolios  :  several
+
+   Holdings    :  one
+
+   Disk        :  write works
+
+
+
+Test Case 24 		(Key = 7.7.3.2.)
+
+   Path        :  existing file
+
+   Portfolios  :  several
+
+   Holdings    :  fifty
+
+   Disk        :  write works
+
+
+
+Test Case 25 		(Key = 8.5.2.)
+
+   Path        :  name only
+
+   Portfolios  :  none
+
+   Disk        :  write works
+
+
+
+Test Case 26 		(Key = 8.6.1.2.)
+
+   Path        :  name only
+
+   Portfolios  :  one
+
+   Holdings    :  none
+
+   Disk        :  write works
+
+
+
+Test Case 27 		(Key = 8.6.2.2.)
+
+   Path        :  name only
+
+   Portfolios  :  one
+
+   Holdings    :  one
+
+   Disk        :  write works
+
+
+
+Test Case 28 		(Key = 8.6.3.2.)
+
+   Path        :  name only
+
+   Portfolios  :  one
+
+   Holdings    :  fifty
+
+   Disk        :  write works
+
+
+
+Test Case 29 		(Key = 8.7.1.2.)
+
+   Path        :  name only
+
+   Portfolios  :  several
+
+   Holdings    :  none
+
+   Disk        :  write works
+
+
+
+Test Case 30 		(Key = 8.7.2.2.)
+
+   Path        :  name only
+
+   Portfolios  :  several
+
+   Holdings    :  one
+
+   Disk        :  write works
+
+
+
+Test Case 31 		(Key = 8.7.3.2.)
+
+   Path        :  name only
+
+   Portfolios  :  several
+
+   Holdings    :  fifty
+
+   Disk        :  write works
+
+

@@ -1,0 +1,196 @@
+
+Test Case 1  		<error>
+   Scenario :  Nontext query
+
+
+Test Case 2  		<error>
+   Scenario :  Unknown type
+
+
+Test Case 3  		<error>
+   Scenario :  Bad lower
+
+
+Test Case 4  		<error>
+   Scenario :  Invalid upper
+
+
+Test Case 5  		<error>
+   Scenario :  Inverted range
+
+
+Test Case 6  		<single>
+   Scenario :  Narrow range
+
+
+Test Case 7  		<error>
+   Scenario :  Penny fraction
+
+
+Test Case 8  		(Key = 1.1.1.1.)
+   Query      :  Blank
+   Type       :  Any
+   Maximum    :  Unlimited
+   Scenario   :  Ordinary
+
+
+Test Case 9  		(Key = 1.1.2.1.)
+   Query      :  Blank
+   Type       :  Any
+   Maximum    :  Below share
+   Scenario   :  Ordinary
+
+
+Test Case 10 		(Key = 1.2.1.1.)
+   Query      :  Blank
+   Type       :  Fund
+   Maximum    :  Unlimited
+   Scenario   :  Ordinary
+
+
+Test Case 11 		(Key = 1.2.2.1.)
+   Query      :  Blank
+   Type       :  Fund
+   Maximum    :  Below share
+   Scenario   :  Ordinary
+
+
+Test Case 12 		(Key = 1.3.1.1.)
+   Query      :  Blank
+   Type       :  Share
+   Maximum    :  Unlimited
+   Scenario   :  Ordinary
+
+
+Test Case 13 		(Key = 1.3.2.1.)
+   Query      :  Blank
+   Type       :  Share
+   Maximum    :  Below share
+   Scenario   :  Ordinary
+
+
+Test Case 14 		(Key = 1.4.1.1.)
+   Query      :  Blank
+   Type       :  Bond
+   Maximum    :  Unlimited
+   Scenario   :  Ordinary
+
+
+Test Case 15 		(Key = 1.4.2.1.)
+   Query      :  Blank
+   Type       :  Bond
+   Maximum    :  Below share
+   Scenario   :  Ordinary
+
+
+Test Case 16 		(Key = 2.1.1.1.)
+   Query      :  Name
+   Type       :  Any
+   Maximum    :  Unlimited
+   Scenario   :  Ordinary
+
+
+Test Case 17 		(Key = 2.1.2.1.)
+   Query      :  Name
+   Type       :  Any
+   Maximum    :  Below share
+   Scenario   :  Ordinary
+
+
+Test Case 18 		(Key = 2.2.1.1.)
+   Query      :  Name
+   Type       :  Fund
+   Maximum    :  Unlimited
+   Scenario   :  Ordinary
+
+
+Test Case 19 		(Key = 2.2.2.1.)
+   Query      :  Name
+   Type       :  Fund
+   Maximum    :  Below share
+   Scenario   :  Ordinary
+
+
+Test Case 20 		(Key = 2.3.1.1.)
+   Query      :  Name
+   Type       :  Share
+   Maximum    :  Unlimited
+   Scenario   :  Ordinary
+
+
+Test Case 21 		(Key = 2.3.2.1.)
+   Query      :  Name
+   Type       :  Share
+   Maximum    :  Below share
+   Scenario   :  Ordinary
+
+
+Test Case 22 		(Key = 2.4.1.1.)
+   Query      :  Name
+   Type       :  Bond
+   Maximum    :  Unlimited
+   Scenario   :  Ordinary
+
+
+Test Case 23 		(Key = 2.4.2.1.)
+   Query      :  Name
+   Type       :  Bond
+   Maximum    :  Below share
+   Scenario   :  Ordinary
+
+
+Test Case 24 		(Key = 3.1.1.1.)
+   Query      :  Code
+   Type       :  Any
+   Maximum    :  Unlimited
+   Scenario   :  Ordinary
+
+
+Test Case 25 		(Key = 3.1.2.1.)
+   Query      :  Code
+   Type       :  Any
+   Maximum    :  Below share
+   Scenario   :  Ordinary
+
+
+Test Case 26 		(Key = 3.2.1.1.)
+   Query      :  Code
+   Type       :  Fund
+   Maximum    :  Unlimited
+   Scenario   :  Ordinary
+
+
+Test Case 27 		(Key = 3.2.2.1.)
+   Query      :  Code
+   Type       :  Fund
+   Maximum    :  Below share
+   Scenario   :  Ordinary
+
+
+Test Case 28 		(Key = 3.3.1.1.)
+   Query      :  Code
+   Type       :  Share
+   Maximum    :  Unlimited
+   Scenario   :  Ordinary
+
+
+Test Case 29 		(Key = 3.3.2.1.)
+   Query      :  Code
+   Type       :  Share
+   Maximum    :  Below share
+   Scenario   :  Ordinary
+
+
+Test Case 30 		(Key = 3.4.1.1.)
+   Query      :  Code
+   Type       :  Bond
+   Maximum    :  Unlimited
+   Scenario   :  Ordinary
+
+
+Test Case 31 		(Key = 3.4.2.1.)
+   Query      :  Code
+   Type       :  Bond
+   Maximum    :  Below share
+   Scenario   :  Ordinary
+

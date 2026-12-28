@@ -1,0 +1,88 @@
+
+Test Case 1  		<error>
+   Scenario :  Invalid action
+
+
+Test Case 2  		<error>
+   Scenario :  Bad saved list
+
+
+Test Case 3  		<error>
+   Scenario :  Unexpected code
+
+
+Test Case 4  		<error>
+   Scenario :  Empty code
+
+
+Test Case 5  		<error>
+   Scenario :  Invalid item
+
+
+Test Case 6  		<error>
+   Scenario :  Unknown product
+
+
+Test Case 7  		<single>
+   Scenario :  Repeated
+
+
+Test Case 8  		<single>
+   Scenario :  Clear saved
+
+
+Test Case 9  		(Key = 1.1.1.1.)
+   Saved      :  Empty
+   Action     :  Add
+   Code       :  Fund
+   Scenario   :  Ordinary
+
+
+Test Case 10 		(Key = 1.1.2.1.)
+   Saved      :  Empty
+   Action     :  Add
+   Code       :  Share
+   Scenario   :  Ordinary
+
+
+Test Case 11 		(Key = 1.2.1.1.)
+   Saved      :  Empty
+   Action     :  Remove
+   Code       :  Fund
+   Scenario   :  Ordinary
+
+
+Test Case 12 		(Key = 1.2.2.1.)
+   Saved      :  Empty
+   Action     :  Remove
+   Code       :  Share
+   Scenario   :  Ordinary
+
+
+Test Case 13 		(Key = 2.1.1.1.)
+   Saved      :  Existing
+   Action     :  Add
+   Code       :  Fund
+   Scenario   :  Ordinary
+
+
+Test Case 14 		(Key = 2.1.2.1.)
+   Saved      :  Existing
+   Action     :  Add
+   Code       :  Share
+   Scenario   :  Ordinary
+
+
+Test Case 15 		(Key = 2.2.1.1.)
+   Saved      :  Existing
+   Action     :  Remove
+   Code       :  Fund
+   Scenario   :  Ordinary
+
+
+Test Case 16 		(Key = 2.2.2.1.)
+   Saved      :  Existing
+   Action     :  Remove
+   Code       :  Share
+   Scenario   :  Ordinary
+
