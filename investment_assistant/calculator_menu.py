@@ -2,7 +2,8 @@
 
 from investment_assistant import menu
 from investment_assistant.calculators import (
-    MAX_YEARS, calculate_returns, fee_impact, project_growth)
+    MAX_PLATFORMS, MAX_YEARS, MIN_PLATFORMS, calculate_returns,
+    compare_platform_costs, fee_impact, project_growth)
 
 
 def open_menu():
@@ -11,6 +12,7 @@ def open_menu():
         ("Project investment growth", show_growth),
         ("See how fees reduce returns", show_fee_impact),
         ("Calculate returns after inflation", show_returns),
+        ("Compare platform costs", show_platform_costs),
     ])
 
 
@@ -64,3 +66,34 @@ def show_returns():
     print(f"Yearly return: {result['annualised_return']}%")
     print(f"Yearly return after inflation: "
           f"{result['real_annualised_return']}% ({result['outcome']})")
+
+
+def show_platform_costs():
+    """NED-04: Ask for each platform's charges and show the cheapest."""
+    balance = menu.read_number("Balance you hold (£): ")
+    trades = menu.read_number("Trades you make in a year: ", int)
+    count = menu.read_number("Number of platforms to compare: ", int)
+    if count < MIN_PLATFORMS or count > MAX_PLATFORMS:
+        raise ValueError("Compare 2 to 10 platforms.")
+    platforms = []
+    for number in range(1, count + 1):
+        name = input(f"\nName of platform {number}: ").strip()
+        platforms.append((
+            name or f"Platform {number}",
+            menu.read_number("Yearly percentage fee (%): "),
+            menu.read_number("Flat yearly fee (£): "),
+            menu.read_number("Cost of one trade (£): "),
+            menu.read_number(
+                "Most the percentage fee can cost a year (£, 0 for no cap): ")
+        ))
+    result = compare_platform_costs(balance, trades, platforms)
+    print("\nYearly cost, cheapest first:")
+    for name, cost in result["costs"]:
+        print(f"{name}: £{cost:,.2f}")
+    if result["outcome"] == "same cost":
+        print("Every platform costs the same.")
+    else:
+        if result["outcome"] == "joint cheapest":
+            print("More than one platform has the lowest cost.")
+        print(f"Choosing {result['cheapest']} saves up to "
+              f"£{result['saving']:,.2f} a year.")

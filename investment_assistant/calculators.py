@@ -7,6 +7,8 @@ MONTHS_PER_YEAR = 12
 MAX_FEE = 10.0
 LOW_IMPACT = 5.0
 HIGH_IMPACT = 15.0
+MIN_PLATFORMS = 2
+MAX_PLATFORMS = 10
 
 
 def project_growth(lump_sum, monthly_contribution, annual_rate, years,
@@ -217,8 +219,63 @@ def calculate_returns(amount_invested, yearly_values, inflation_rate):
     }
 
 
-def compare_platform_costs():
-    """NED-04: Compare the costs of investment platforms."""
+def compare_platform_costs(balance, trades, platforms):
+    """NED-04: Compare the yearly costs of investment platforms.
+
+    The user types in each platform's charges, so no real prices are
+    stored. The percentage fee is worked out on today's balance.
+
+    Args:
+        balance: Amount held on the platform, in pounds.
+        trades: Number of trades made in a year.
+        platforms: List of 2 to 10 platforms. Each one is a tuple of name,
+            yearly percentage fee, flat yearly fee in pounds, cost of one
+            trade in pounds, and the most the percentage fee can come to
+            in a year in pounds (0 if there is no cap).
+
+    Returns:
+        A dictionary with the (name, yearly cost) pairs from cheapest to
+        dearest, the name of the cheapest platform, the yearly saving
+        compared with the dearest one, and the outcome ("one cheapest",
+        "joint cheapest" or "same cost").
+
+    Raises:
+        ValueError: If an input is outside its allowed range.
+    """
+    if balance <= 0:
+        raise ValueError("Balance must be above 0.")
+    if trades < 0:
+        raise ValueError("Trades cannot be negative.")
+    if len(platforms) < MIN_PLATFORMS or len(platforms) > MAX_PLATFORMS:
+        raise ValueError("Compare 2 to 10 platforms.")
+
+    costs = []
+    for name, percent_fee, flat_fee, trade_fee, fee_cap in platforms:
+        if min(percent_fee, flat_fee, trade_fee, fee_cap) < 0:
+            raise ValueError("Platform fees cannot be negative.")
+        if percent_fee > MAX_FEE:
+            raise ValueError("Percentage fee must be from 0 to 10.")
+        holding_cost = balance * percent_fee / 100
+        if fee_cap > 0 and holding_cost > fee_cap:
+            holding_cost = fee_cap
+        costs.append(
+            (name, round(holding_cost + flat_fee + trade_fee * trades, 2)))
+
+    costs.sort(key=lambda platform: platform[1])
+    saving = round(costs[-1][1] - costs[0][1], 2)
+    if saving == 0:
+        outcome = "same cost"
+    elif costs[0][1] == costs[1][1]:
+        outcome = "joint cheapest"
+    else:
+        outcome = "one cheapest"
+
+    return {
+        "costs": costs,
+        "cheapest": costs[0][0],
+        "saving": saving,
+        "outcome": outcome,
+    }
 
 
 def estimate_capital_gains_tax():

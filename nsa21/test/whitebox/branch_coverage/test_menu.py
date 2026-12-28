@@ -10,6 +10,9 @@ B3  number is finite           every test      test_b3
 B4  years > 60                 test_b4         test_b6
 B5  cheaper option is "same"   test_b5         test_b5
 B6  loop over the years        test_b6         loop exit, same test
+B7  number of platforms wrong  test_b7         test_b8
+B8  outcome is "same cost"     test_b8         test_b8
+B9  outcome is "joint"         test_b8         test_b8
 """
 
 import io
@@ -34,7 +37,7 @@ class TestMenuBranches(unittest.TestCase):
 
     def test_b2_true(self):
         """Expected: a message, then the menu closes."""
-        self.assertIn("not on the list", output_for(["4", "0"]))
+        self.assertIn("not on the list", output_for(["9", "0"]))
 
     def test_b3_false(self):
         """Expected: asked again after text and after infinity."""
@@ -63,6 +66,25 @@ class TestMenuBranches(unittest.TestCase):
         """Expected: a 21% total return."""
         output = output_for(["3", "1000", "2", "1100", "1210", "3", "0"])
         self.assertIn("Total return: 21.0%", output)
+
+    def test_b7_true(self):
+        """Expected: 1 and 11 platforms are refused before any names."""
+        for number in ("1", "11"):
+            with self.subTest(number=number):
+                output = output_for(["4", "1000", "0", number, "0"])
+                self.assertIn("Compare 2 to 10 platforms.", output)
+
+    def test_b8_and_b9(self):
+        """Expected: one cheapest, joint cheapest, then the same."""
+        cases = [((10, 20), "Choosing Platform 1 saves up to £10.00"),
+                 ((10, 10, 20), "More than one platform has the lowest"),
+                 ((10, 10), "Every platform costs the same.")]
+        for flat_fees, expected in cases:
+            answers = ["4", "1000", "0", str(len(flat_fees))]
+            for fee in flat_fees:
+                answers += ["", "0", str(fee), "0", "0"]
+            with self.subTest(expected=expected):
+                self.assertIn(expected, output_for(answers + ["0"]))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,39 @@
+# TSL specification for compare_platform_costs (NED-04)
+
+Parameters:
+
+  Balance:
+    zero or lower.       [error]
+    positive.
+
+  Trades:
+    negative.            [error]
+    none.                [single]
+    some.
+
+  Number of platforms:
+    one.                 [error]
+    above ten.           [error]
+    two.
+    several.
+
+  Percentage fee:
+    negative.            [error]
+    above 10.            [error]
+    zero.
+    positive.            [property percent]
+
+  Flat and trading fees:
+    negative.            [error]
+    none.
+    charged.
+
+  Fee cap:
+    negative.            [error]
+    no cap.
+    above the fee.       [if percent]
+    below the fee.       [if percent]
+
+  Costs:
+    all the same.        [single]
+    different.
