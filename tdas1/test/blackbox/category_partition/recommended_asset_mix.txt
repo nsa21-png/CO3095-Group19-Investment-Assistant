@@ -1,0 +1,24 @@
+# DAVID-04
+Parameters:
+
+Level:
+    Low.
+    Medium.
+    High.
+Source:
+    Plain level.
+    Profile dictionary.
+Budget:
+    Percentages only.
+    One pound.
+    Two deposits totalling two pence.
+Scenario:
+    Ordinary.
+    Missing level. [error]
+    Inconsistent profile. [error]
+    Unknown level. [error]
+    Budget as text. [error]
+    Negative deposit. [error]
+    Zero deposit. [error]
+    Fractional penny. [error]
+    Boolean deposit. [error]
