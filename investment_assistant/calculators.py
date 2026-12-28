@@ -300,10 +300,10 @@ def estimate_capital_gains_tax(sales, taxable_income):
             in pounds.
 
     Returns:
-        A dictionary with the net gain, the taxable gain, the parts of it
-        taxed at 18% and 24%, the tax, the tax-free allowance left and the
-        outcome ("no gain", "within allowance", "basic rate", "higher rate"
-        or "both rates").
+        A dictionary with the total gains, the total losses, the net gain,
+        the taxable gain, the parts of it taxed at 18% and 24%, the tax, the
+        tax-free allowance left and the outcome ("no gain", "within
+        allowance", "basic rate", "higher rate" or "both rates").
 
     Raises:
         ValueError: If an input is outside its allowed range.
@@ -340,6 +340,8 @@ def estimate_capital_gains_tax(sales, taxable_income):
         outcome = "both rates"
 
     return {
+        "gains": round(gains, 2),
+        "losses": round(losses, 2),
         "net_gain": net_gain,
         "taxable_gain": taxable_gain,
         "basic_part": basic_part,

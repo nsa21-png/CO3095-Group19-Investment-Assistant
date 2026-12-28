@@ -74,6 +74,13 @@ class TestMenu(unittest.TestCase):
         self.assertIn("Beta: £63.00\nPlatform 2: £120.00", output)
         self.assertIn("Choosing Beta saves up to £57.00 a year.", output)
 
+    def test_capital_gains_tax(self):
+        """EP1 and EP7: expected £10,842.00, as in GOV.UK's example."""
+        _, output = run_with(
+            ["1", "5", "1", "60000", "7400", "20000", "0", "0"], main.main)
+        self.assertIn("Taxed at 18%: £17,700.00", output)
+        self.assertIn("Estimated tax: £10,842.00", output)
+
     def test_refused_value(self):
         """EP8: expected a message, then the menu again."""
         _, output = run_with(

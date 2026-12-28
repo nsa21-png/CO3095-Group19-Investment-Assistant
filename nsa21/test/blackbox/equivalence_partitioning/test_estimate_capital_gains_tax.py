@@ -38,6 +38,8 @@ class TestEquivalencePartitioning(unittest.TestCase):
         1500 x 18% = 270.
         """
         result = estimate_capital_gains_tax([GAIN, LOSS], 20000)
+        self.assertEqual(7000, result["gains"])
+        self.assertEqual(2500, result["losses"])
         self.assertEqual(4500, result["net_gain"])
         self.assertEqual(1500, result["taxable_gain"])
         self.assertEqual(270, result["tax"])

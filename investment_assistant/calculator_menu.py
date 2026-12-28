@@ -118,10 +118,8 @@ def show_capital_gains_tax():
     income = menu.read_number(
         "Taxable income this year, after your Personal Allowance (£): ")
     result = estimate_capital_gains_tax(sales, income)
-    if result["net_gain"] < 0:
-        print(f"\nOverall loss: £{-result['net_gain']:,.2f}")
-    else:
-        print(f"\nOverall gain: £{result['net_gain']:,.2f}")
+    print(f"\nTotal gains: £{result['gains']:,.2f}")
+    print(f"Total losses: £{result['losses']:,.2f}")
     if result["tax"] == 0:
         print("No Capital Gains Tax to pay.")
     else:
