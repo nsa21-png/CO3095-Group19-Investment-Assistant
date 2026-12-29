@@ -108,8 +108,56 @@ def price_alerts(catalogue, rules):
     return hits
 
 
-def recommended_asset_mix():
-    """Reserved for recommended asset mix."""
+# Fictional classroom allocations in percentage points.
+# In a tie, spare pennies go to the first category in the row.
+ASSET_MIXES = {
+    "low": {"bond": 70, "fund": 25, "share": 5},
+    "medium": {"bond": 40, "fund": 40, "share": 20},
+    "high": {"bond": 15, "fund": 35, "share": 50},
+}
+
+
+def recommended_asset_mix(risk_profile, contributions=()):
+    """Split an example budget according to an already assessed risk level.
+
+    Accept a level or a profile dictionary with a level. Optional amounts
+    are positive GBP values supplied singly or as a list or tuple. An empty
+    sequence requests percentages alone. Return fresh dictionaries keyed
+    by catalogue kind. Pooled amounts are distributed in integer pennies.
+    """
+    if isinstance(risk_profile, dict):
+        if risk_profile.get("consistent", True) is not True:
+            raise ValueError("Review the inconsistent risk answers first.")
+        risk_profile = risk_profile.get("level")
+    if not isinstance(risk_profile, str):
+        raise ValueError("A text risk level is required.")
+    level = risk_profile.strip().casefold()
+    if level not in ASSET_MIXES:
+        raise ValueError("Choose low, medium or high risk.")
+
+    if type(contributions) in (int, float, Decimal):
+        contributions = [contributions]
+    if not isinstance(contributions, (list, tuple)):
+        raise ValueError("Use an amount or a list of amounts.")
+
+    total = 0
+    for value in contributions:
+        amount = _pounds(value)
+        if amount is None or amount == 0:
+            raise ValueError("Use positive amounts in whole pennies.")
+        numerator, denominator = amount.as_integer_ratio()
+        total += numerator * 100 // denominator
+
+    weights = ASSET_MIXES[level].copy()
+    # Round down first, then give spare pennies to the largest remainders.
+    scaled = {kind: total * percent for kind, percent in weights.items()}
+    pence = {kind: value // 100 for kind, value in scaled.items()}
+    spare = total - sum(pence.values())
+    order = sorted(scaled, key=lambda k: scaled[k] % 100, reverse=True)
+    for kind in order[:spare]:
+        pence[kind] += 1
+
+    return {"level": level, "percentages": weights, "pence": pence}
 
 
 def product_recommendations():

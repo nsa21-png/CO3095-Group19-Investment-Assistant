@@ -78,7 +78,10 @@ def check_tree(test, function, count, concolic):
                 else:
                     test.assertEqual(call(*args), expected)
             if not concolic:
-                test.assertLessEqual(route.count("*+"), 2)
+                # A loop exit separates consecutive, loops without nesting.
+                steps = "".join(tag[1] for tag in route if tag[0] == "*")
+                for visit in steps.split("-"):
+                    test.assertLessEqual(len(visit), 2)
                 test.assertEqual(events, route)
             elif number == 1:
                 test.assertIsNone(parent)

@@ -3,9 +3,9 @@
 import re
 from decimal import Decimal
 
-from investment_assistant import menu
+from investment_assistant import menu, profile_menu
 from investment_assistant.products import catalogue_search, price_alerts
-from investment_assistant.products import watchlist
+from investment_assistant.products import recommended_asset_mix, watchlist
 
 
 def read_price(prompt, default=None):
@@ -57,7 +57,22 @@ class ProductMenu:
             ("Add", lambda: self.change_saved("add")),
             ("Remove", lambda: self.change_saved("remove")),
             ("Clear", lambda: self.change_saved("clear")),
+            ("Recommended asset mix", self.show_mix),
         ])
+
+    def show_mix(self):
+        """Preview an illustrative split using a risk profile level."""
+        print("Classroom example only. These are fictional allocations.")
+        level = profile_menu.PROFILE_MENU.final_risk()["level"]
+        budget = read_price("Budget in pounds (Enter for percentages): ", ())
+        mix = recommended_asset_mix(level, budget)
+        print(f"Example mix for {mix['level']} risk")
+        for kind, percent in mix["percentages"].items():
+            amount = ""
+            if budget != ():
+                pounds, pennies = divmod(mix["pence"][kind], 100)
+                amount = f"  £{pounds:,}.{pennies:02d}"
+            print(f"{kind.title()}s  {percent}%{amount}")
 
     def change_saved(self, action):
         code = None
