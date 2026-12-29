@@ -118,12 +118,26 @@ def make_portfolio(setup):
     return portfolio
 
 
-def trace(name, setup, arguments):
-    """Run the function and return (result, lines run inside it)."""
-    function = getattr(portfolio_module, name)
+def build_call(name, setup, arguments):
+    """Return the arguments for one call, with a fresh portfolio."""
+    if name == "is_finite_number":
+        return arguments
     portfolio = None if setup == "none" else make_portfolio(setup)
-    call = arguments if name == "is_finite_number" else (
-        portfolio,) + arguments
+    return (portfolio,) + arguments
+
+
+def trace(name, setup, arguments):
+    """Run the function and return (result, lines run inside it).
+
+    The function is first run once without the trace. A coverage tool
+    (coverage.py) cannot see the lines that run under sys.settrace, so this
+    run is the one it counts. The tracer that was set before the call is
+    put back afterwards, so coverage.py keeps working for the tests that
+    follow.
+    """
+    function = getattr(portfolio_module, name)
+    function(*build_call(name, setup, arguments))
+    call = build_call(name, setup, arguments)
     lines = []
 
     def local(frame, event, arg):
@@ -136,11 +150,12 @@ def trace(name, setup, arguments):
             return local
         return None
 
+    previous = sys.gettrace()
     sys.settrace(tracer)
     try:
         result = function(*call)
     finally:
-        sys.settrace(None)
+        sys.settrace(previous)
     return result, tuple(lines)
 
 
