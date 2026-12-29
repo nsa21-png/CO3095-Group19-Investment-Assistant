@@ -2,9 +2,9 @@
 
 from investment_assistant import menu
 from investment_assistant.calculators import (
-    MAX_PLATFORMS, MAX_SALES, MAX_YEARS, MIN_PLATFORMS, calculate_returns,
-    compare_platform_costs, estimate_capital_gains_tax, fee_impact,
-    project_growth)
+    MAX_DIVIDENDS, MAX_PLATFORMS, MAX_SALES, MAX_YEARS, MIN_PLATFORMS,
+    calculate_returns, compare_platform_costs, estimate_capital_gains_tax,
+    estimate_dividend_tax, fee_impact, project_growth)
 
 
 def open_menu():
@@ -15,6 +15,7 @@ def open_menu():
         ("Calculate returns after inflation", show_returns),
         ("Compare platform costs", show_platform_costs),
         ("Estimate Capital Gains Tax", show_capital_gains_tax),
+        ("Estimate dividend tax", show_dividend_tax),
     ])
 
 
@@ -128,3 +129,23 @@ def show_capital_gains_tax():
         print(f"Taxed at 24%: £{result['higher_part']:,.2f}")
         print(f"Estimated tax: £{result['tax']:,.2f}")
     print(f"Tax-free allowance left: £{result['allowance_left']:,.2f}")
+
+
+def show_dividend_tax():
+    """NED-06: Ask for the year's dividends and show the estimated tax."""
+    print("\nThis covers the tax year 6 April 2026 to 5 April 2027.")
+    print("Leave out dividends from an ISA or pension.")
+    count = menu.read_number("Number of dividend payments: ", int)
+    if count < 1 or count > MAX_DIVIDENDS:
+        raise ValueError("Enter from 1 to 50 dividends.")
+    dividends = [menu.read_number(f"Dividend {number} (£): ")
+                 for number in range(1, count + 1)]
+    income = menu.read_number(
+        "Other income this year before tax, such as wages (£): ")
+    result = estimate_dividend_tax(dividends, income)
+    print(f"\nTotal dividends: £{result['total']:,.2f}")
+    print(f"Covered by your Personal Allowance: £{result['covered']:,.2f}")
+    print(f"Covered by the dividend allowance: £{result['untaxed']:,.2f}")
+    for rate, amount in result["taxed"]:
+        print(f"Taxed at {rate}%: £{amount:,.2f}")
+    print(f"Estimated tax: £{result['tax']:,.2f}")

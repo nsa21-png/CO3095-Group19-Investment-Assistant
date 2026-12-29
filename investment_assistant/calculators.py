@@ -16,6 +16,17 @@ CGT_ALLOWANCE = 3000
 BASIC_RATE_BAND = 37700
 CGT_BASIC_RATE = 18
 CGT_HIGHER_RATE = 24
+MAX_DIVIDENDS = 50
+# Dividend tax for the same tax year, from
+# https://www.gov.uk/tax-on-dividends and
+# https://www.gov.uk/income-tax-rates
+DIVIDEND_ALLOWANCE = 500
+PERSONAL_ALLOWANCE = 12570
+TAPER_START = 100000
+TAPER_END = 125140
+# Top of each band in taxable income, and its tax rate on dividends.
+DIVIDEND_BANDS = [(BASIC_RATE_BAND, 10.75), (TAPER_END, 35.75),
+                  (float("inf"), 39.35)]
 
 
 def project_growth(lump_sum, monthly_contribution, annual_rate, years,
@@ -354,8 +365,73 @@ def estimate_capital_gains_tax(sales, taxable_income):
     }
 
 
-def estimate_dividend_tax():
-    """NED-06: Estimate tax on dividends."""
+def estimate_dividend_tax(dividends, other_income):
+    """NED-06: Estimate the tax on one tax year's dividends.
+
+    Uses the 2026 to 2027 rates for shares held outside an ISA or pension.
+    Dividends count as the top part of the income, and the £500 dividend
+    allowance uses up part of a tax band. The Personal Allowance falls by
+    £1 for every £2 of income above £100,000. Savings interest and other
+    tax reliefs are not included.
+
+    Args:
+        dividends: List of 1 to 50 dividend payments in pounds.
+        other_income: Other income for the year before tax, such as wages,
+            in pounds.
+
+    Returns:
+        A dictionary with the total dividends, the Personal Allowance, the
+        dividends covered by it, the dividends covered by the dividend
+        allowance, the tax and a list of the bands that are taxed. Each
+        band is a tuple of the rate in percent and the amount in pounds.
+
+    Raises:
+        ValueError: If an input is outside its allowed range.
+    """
+    if len(dividends) < 1 or len(dividends) > MAX_DIVIDENDS:
+        raise ValueError("Enter from 1 to 50 dividends.")
+    if other_income < 0:
+        raise ValueError("Other income cannot be negative.")
+
+    total = 0
+    for payment in dividends:
+        if payment < 0:
+            raise ValueError("Dividends cannot be negative.")
+        total += payment
+
+    income = round(other_income + total, 2)
+    if income > TAPER_END:
+        allowance = 0
+    elif income > TAPER_START:
+        allowance = PERSONAL_ALLOWANCE - (income - TAPER_START) // 2
+    else:
+        allowance = PERSONAL_ALLOWANCE
+
+    covered = 0
+    if other_income < allowance:
+        covered = round(min(total, allowance - other_income), 2)
+    untaxed = round(min(DIVIDEND_ALLOWANCE, total - covered), 2)
+    left = round(total - covered - untaxed, 2)
+    position = max(0, other_income - allowance) + untaxed
+
+    tax = 0
+    taxed = []
+    for limit, rate in DIVIDEND_BANDS:
+        part = round(min(left, max(0, limit - position)), 2)
+        if part > 0:
+            taxed.append((rate, part))
+            tax += part * rate / 100
+        position += part
+        left = round(left - part, 2)
+
+    return {
+        "total": round(total, 2),
+        "personal_allowance": allowance,
+        "covered": covered,
+        "untaxed": untaxed,
+        "taxed": taxed,
+        "tax": round(tax, 2),
+    }
 
 
 def project_retirement_income():
