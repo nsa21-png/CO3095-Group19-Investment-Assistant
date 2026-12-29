@@ -16,6 +16,9 @@ ACCOUNT_TYPES = ("GIA", "ISA", "SIPP", "JISA")
 WRAPPER_ACCOUNTS = ("ISA", "SIPP", "JISA")
 SUPPORTED_CURRENCIES = ("GBP", "USD", "EUR")
 ASSET_TYPES = ("stock", "etf", "fund", "bond", "cash", "crypto")
+TRANSACTION_TYPES = ("buy", "sell", "dividend", "deposit", "withdrawal")
+CASH_SYMBOL = "CASH"
+MAX_AMOUNT = 10 ** 12
 
 MAX_PORTFOLIOS = 10
 MAX_NAME_LENGTH = 30
@@ -59,6 +62,19 @@ def is_positive_number(value):
         and math.isfinite(value)
         and value > 0
     )
+
+
+def is_finite_number(value):
+    """True for a finite int or float of any sign (booleans do not count).
+
+    A whole number too big for a float is not finite, so it gives False.
+    """
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    try:
+        return math.isfinite(value)
+    except OverflowError:
+        return False
 
 
 def create_portfolio(
@@ -340,8 +356,144 @@ def load_portfolios(path):
     return parse_portfolio_json(text)
 
 
+def find_holding(portfolio, symbol):
+    """Look up a symbol that the portfolio holds (user story #13).
+
+    The symbol is trimmed and put in capitals first, as add_holding does.
+    Returns (code, holding): code is "OK" or an error code, and holding is
+    None when there is an error.
+    """
+    if portfolio is None:
+        return "NO_PORTFOLIO", None
+    if not isinstance(symbol, str):
+        return "SYMBOL_NOT_TEXT", None
+    holding = portfolio.holdings.get(symbol.strip().upper())
+    if holding is None:
+        return "NOT_HELD", None
+    return OK, holding
+
+
+def change_cash(portfolio, amount):
+    """Add cash to a portfolio or take cash out of it (user story #13).
+
+    Cash is kept as a holding with the symbol CASH, a quantity equal to the
+    amount held and an average cost of 1. A positive amount is paid in and a
+    negative amount is taken out. Amounts are rounded to 8 decimal places.
+    Taking out all of the cash removes the CASH holding, and the holding
+    that is returned then has a quantity of 0.
+    Returns (code, holding): code is "OK" or an error code, and holding is
+    None when there is an error.
+    """
+    if portfolio is None:
+        return "NO_PORTFOLIO", None
+    if not is_finite_number(amount):
+        return "AMOUNT_INVALID", None
+    amount = round(amount, 8)
+    if amount == 0 or abs(amount) > MAX_AMOUNT:
+        return "AMOUNT_INVALID", None
+    cash = portfolio.holdings.get(CASH_SYMBOL)
+    if cash is not None and cash.asset_type != "cash":
+        return "ASSET_TYPE_CONFLICT", None
+    if cash is None:
+        if amount < 0:
+            return "INSUFFICIENT_CASH", None
+        if len(portfolio.holdings) >= MAX_HOLDINGS:
+            return "HOLDING_LIMIT", None
+        cash = Holding(CASH_SYMBOL, "cash", 0, 1.0)
+        portfolio.holdings[CASH_SYMBOL] = cash
+    new_total = round(cash.quantity + amount, 8)
+    if new_total < 0:
+        return "INSUFFICIENT_CASH", None
+    cash.quantity = new_total
+    if new_total == 0:
+        del portfolio.holdings[CASH_SYMBOL]
+    return OK, cash
+
+
+def sell_holding(portfolio, symbol, quantity):
+    """Sell some or all of a holding (user story #13).
+
+    Quantities are rounded to 8 decimal places. The average cost per unit
+    does not change when part of a holding is sold. Selling all of it
+    removes the holding, and the holding that is returned then has a
+    quantity of 0. Cash is not sold: use a withdrawal.
+    Returns (code, holding): code is "OK" or an error code, and holding is
+    None when there is an error.
+    """
+    code, holding = find_holding(portfolio, symbol)
+    if code != OK:
+        return code, None
+    if not is_finite_number(quantity) or round(quantity, 8) <= 0:
+        return "QUANTITY_INVALID", None
+    if holding.asset_type == "cash":
+        return "USE_WITHDRAWAL", None
+    if holding.asset_type == "bond" and quantity != int(quantity):
+        return "BOND_WHOLE_UNITS", None
+    remaining = round(holding.quantity - quantity, 8)
+    if remaining < 0:
+        return "INSUFFICIENT_QUANTITY", None
+    if remaining == 0:
+        holding.quantity = 0
+        del portfolio.holdings[holding.symbol]
+    else:
+        holding.quantity = remaining
+    return OK, holding
+
+
 def apply_transaction(portfolio, transaction):
-    """Record a buy, sell, dividend, deposit or withdrawal (user story #13)."""
+    """Record a buy, sell, dividend, deposit or withdrawal (user story #13).
+
+    transaction is a dict with a "type" (letter case and spaces around it do
+    not matter) and the fields that the type needs:
+      buy         symbol, asset_type, quantity, price, and optionally
+                  currency and fx_rate (the same rules as add_holding)
+      sell        symbol, quantity
+      dividend    symbol, amount (cash received, in the portfolio currency)
+      deposit     amount
+      withdrawal  amount
+    Dividends, deposits and withdrawals change the CASH holding. Buying and
+    selling change only the asset itself, not the cash.
+    Returns (code, holding): code is "OK" or an error code, and holding is
+    the holding that changed, or None when there is an error. Each check
+    returns as soon as it fails.
+    """
+    if portfolio is None:
+        return "NO_PORTFOLIO", None
+    if not isinstance(transaction, dict):
+        return "TRANSACTION_INVALID", None
+    kind = transaction.get("type")
+    if not isinstance(kind, str):
+        return "TYPE_INVALID", None
+    kind = kind.strip().lower()
+    if kind not in TRANSACTION_TYPES:
+        return "TYPE_INVALID", None
+    if kind == "buy":
+        if transaction.get("asset_type") == "cash":
+            return "USE_DEPOSIT", None
+        return add_holding(
+            portfolio,
+            transaction.get("symbol"),
+            transaction.get("asset_type"),
+            transaction.get("quantity"),
+            transaction.get("price"),
+            transaction.get("currency", portfolio.base_currency),
+            transaction.get("fx_rate"),
+        )
+    if kind == "sell":
+        return sell_holding(
+            portfolio, transaction.get("symbol"), transaction.get("quantity"))
+    if kind == "dividend":
+        code, holding = find_holding(portfolio, transaction.get("symbol"))
+        if code != OK:
+            return code, None
+        if holding.asset_type == "cash":
+            return "DIVIDEND_ON_CASH", None
+    amount = transaction.get("amount")
+    if not is_finite_number(amount) or amount <= 0:
+        return "AMOUNT_INVALID", None
+    if kind == "withdrawal":
+        amount = -amount
+    return change_cash(portfolio, amount)
 
 
 def update_prices(portfolio, prices):

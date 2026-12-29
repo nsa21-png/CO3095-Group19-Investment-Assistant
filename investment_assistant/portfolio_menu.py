@@ -1,9 +1,11 @@
-"""Text menu for portfolios: create, add holdings, view, save and load."""
+"""Text menu for portfolios: create, add holdings, record transactions,
+view, save and load."""
 
 from investment_assistant import menu
 from investment_assistant.portfolio import (
     ACCOUNT_TYPES, ASSET_TYPES, MAX_NAME_LENGTH, OK, SUPPORTED_CURRENCIES,
-    add_holding, create_portfolio, load_portfolios, save_portfolios)
+    TRANSACTION_TYPES, add_holding, apply_transaction, create_portfolio,
+    load_portfolios, save_portfolios)
 
 DEFAULT_FILE = "portfolios.json"
 
@@ -61,6 +63,17 @@ MESSAGES = {
     "HOLDING_NOT_OBJECT": "A holding in the file is not in the right form.",
     "DUPLICATE_SYMBOL": "A symbol appears twice in one portfolio.",
     "COST_INVALID": "A holding in the file has a cost that is not valid.",
+    "TRANSACTION_INVALID": "The transaction is not in the right form.",
+    "TYPE_INVALID": "The transaction must be "
+                    + ", ".join(TRANSACTION_TYPES) + ".",
+    "USE_DEPOSIT": "Cash is added with a deposit, not a buy.",
+    "USE_WITHDRAWAL": "Cash is taken out with a withdrawal, not a sale.",
+    "NOT_HELD": "This portfolio does not hold that symbol.",
+    "INSUFFICIENT_QUANTITY": "You hold fewer units than that.",
+    "DIVIDEND_ON_CASH": "Cash does not pay dividends.",
+    "AMOUNT_INVALID": "The amount must be a number above zero, "
+                      "and at most 1,000,000,000,000.",
+    "INSUFFICIENT_CASH": "There is not enough cash for that.",
 }
 
 
@@ -98,6 +111,7 @@ class PortfolioMenu:
             ("View my portfolios", self.view),
             ("Save portfolios to a file", self.save),
             ("Load portfolios from a file", self.load),
+            ("Record a transaction", self.record),
         ])
 
     def find(self, name):
@@ -150,6 +164,45 @@ class PortfolioMenu:
             print(describe(code))
             return
         print(f"Added to {portfolio.name}:")
+        print(holding_line(holding))
+
+    def record(self):
+        """PIERCY-04: Record a buy, sell, dividend, deposit or withdrawal."""
+        if not self.portfolios:
+            raise ValueError("Create a portfolio first.")
+        print("Your portfolios: " + ", ".join(self.portfolios))
+        portfolio = self.find(input("Portfolio name: "))
+        kind = input(
+            f"Transaction ({', '.join(TRANSACTION_TYPES)}): "
+        ).strip().lower()
+        transaction = {"type": kind}
+        if kind in ("buy", "sell", "dividend"):
+            transaction["symbol"] = input("Symbol, for example VUSA: ")
+        if kind == "buy":
+            transaction["asset_type"] = input(
+                f"Asset type ({', '.join(ASSET_TYPES)}): ").strip().lower()
+        if kind in ("buy", "sell"):
+            transaction["quantity"] = menu.read_number("Quantity: ")
+        if kind == "buy":
+            transaction["price"] = menu.read_number("Price per unit: ")
+            currency = input(
+                "Currency of the price "
+                f"(Enter for {portfolio.base_currency}): "
+            ).strip().upper() or portfolio.base_currency
+            transaction["currency"] = currency
+            if (currency in SUPPORTED_CURRENCIES
+                    and currency != portfolio.base_currency):
+                transaction["fx_rate"] = menu.read_number(
+                    f"How many {portfolio.base_currency} "
+                    f"is 1 {currency} worth? ")
+        if kind in ("dividend", "deposit", "withdrawal"):
+            transaction["amount"] = menu.read_number(
+                f"Amount in {portfolio.base_currency}: ")
+        code, holding = apply_transaction(portfolio, transaction)
+        if code != OK:
+            print(describe(code))
+            return
+        print(f"Recorded the {kind} in {portfolio.name}:")
         print(holding_line(holding))
 
     def view(self):
