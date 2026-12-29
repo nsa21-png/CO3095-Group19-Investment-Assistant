@@ -1,0 +1,109 @@
+"""Investor profile menu: branch coverage.
+
+Tool: unittest, with input and print replaced by unittest.mock.
+Together the tests take every branch of profile_menu.py.
+"""
+
+import unittest
+from unittest.mock import patch
+
+from investment_assistant import profile_menu
+from investment_assistant.profile_menu import ProfileMenu
+
+
+class ProfileMenuBranches(unittest.TestCase):
+
+    def setUp(self):
+        self.menu = ProfileMenu()
+
+    def run_with(self, action, *answers):
+        """Run a menu action with typed answers and return what it prints."""
+        with (patch("builtins.input", side_effect=answers),
+              patch("builtins.print") as output):
+            action()
+        return "\n".join(str(call.args[0]) for call in
+                         output.call_args_list if call.args)
+
+    def create_profile(self, experience="beginner"):
+        self.run_with(self.menu.create, "Alex", "30", "36000", "2000",
+                      "20000", experience)
+
+    def test_open_menu(self):
+        text = self.run_with(profile_menu.open_menu, "0")
+        self.assertIn("1. Create investor profile", text)
+
+    def test_create_and_view(self):
+        self.create_profile()
+        text = self.run_with(self.menu.view)
+        self.assertIn("Name: Alex", text)
+        self.assertIn("Savings: £20,000.00", text)
+
+    def test_view_without_profile(self):
+        with self.assertRaisesRegex(ValueError, "Create an investor"):
+            self.menu.view()
+
+    def test_questionnaire(self):
+        text = self.run_with(self.menu.answer_questions, *"44444")
+        self.assertIn("Risk tolerance: high", text)
+        self.assertNotIn("disagree", text)
+
+    def test_questionnaire_warns_about_opposite_answers(self):
+        text = self.run_with(self.menu.answer_questions, *"14222")
+        self.assertIn("disagree", text)
+
+    def test_capacity(self):
+        self.create_profile()
+        text = self.run_with(self.menu.show_capacity, "0", "4")
+        self.assertIn("Capacity for loss: low", text)
+        self.assertIn("cover 10.0 months", text)
+
+    def test_capacity_without_expenses(self):
+        self.run_with(self.menu.create, "Alex", "30", "36000", "0",
+                      "20000", "beginner")
+        text = self.run_with(self.menu.show_capacity, "0", "10")
+        self.assertIn("You have no expenses to cover.", text)
+        self.assertNotIn("inf", text)
+
+    def test_final_risk(self):
+        """The lower level is shown with the reason for it."""
+        self.create_profile("advanced")
+        self.run_with(self.menu.answer_questions, *"44444")
+        self.run_with(self.menu.show_capacity, "0", "4")
+        text = self.run_with(self.menu.show_risk)
+        self.assertIn("Final risk profile: low", text)
+        self.assertIn("This is the most risk you can afford.", text)
+
+    def test_final_risk_for_a_beginner(self):
+        self.create_profile()
+        self.run_with(self.menu.answer_questions, *"44444")
+        self.run_with(self.menu.show_capacity, "0", "10")
+        text = self.run_with(self.menu.show_risk)
+        self.assertIn("Final risk profile: medium", text)
+        self.assertIn("because you are a beginner", text)
+
+    def test_final_risk_says_what_is_missing(self):
+        with self.assertRaisesRegex(ValueError, "Create an investor"):
+            self.menu.show_risk()
+        self.create_profile()
+        with self.assertRaisesRegex(ValueError, "questionnaire first"):
+            self.menu.show_risk()
+        self.run_with(self.menu.answer_questions, *"22222")
+        with self.assertRaisesRegex(ValueError, "capacity for loss first"):
+            self.menu.show_risk()
+
+    def test_new_profile_needs_capacity_checked_again(self):
+        self.create_profile()
+        self.run_with(self.menu.answer_questions, *"22222")
+        self.run_with(self.menu.show_capacity, "0", "10")
+        self.assertEqual(self.menu.final_risk()["level"], "medium")
+        self.create_profile()
+        with self.assertRaisesRegex(ValueError, "capacity for loss first"):
+            self.menu.final_risk()
+
+    def test_every_reason_is_explained(self):
+        self.assertEqual(set(profile_menu.RISK_REASONS), {
+            "tolerance", "capacity", "both", "experience", "answers"})
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,46 @@
+
+Test Case 1  		<error>
+   Answer list :  Not a list
+
+
+Test Case 2  		<error>
+   Answer list :  Too few
+
+
+Test Case 3  		<error>
+   Answer list :  Too many
+
+
+Test Case 4  		<error>
+   Answer value :  Not a whole number
+
+
+Test Case 5  		<error>
+   Answer value :  Below 1
+
+
+Test Case 6  		<error>
+   Answer value :  Above 4
+
+
+Test Case 7  		<single>
+   Total score :  9 or less
+
+
+Test Case 8  		<single>
+   Total score :  16 or more
+
+
+Test Case 9  		<single>
+   First two answers :  Sell and highest growth
+
+
+Test Case 10  		<single>
+   First two answers :  Buy and steady growth
+
+
+Test Case 11  		(Key = 1.1.1.1.)
+   Answer list       :  Five answers
+   Answer value      :  Whole number 1 to 4
+   Total score       :  10 to 15
+   First two answers :  Agree
