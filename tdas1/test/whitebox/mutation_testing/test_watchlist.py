@@ -1,4 +1,7 @@
-"""Check 12 single-edit mutants of watchlist against branch tests."""
+"""Mutation testing. Tool: unittest.
+
+Check 12 single-edit mutants of watchlist against branch tests.
+"""
 
 import unittest
 

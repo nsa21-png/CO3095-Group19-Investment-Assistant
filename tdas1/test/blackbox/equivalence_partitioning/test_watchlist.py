@@ -1,4 +1,7 @@
-"""Partition requests by listing status, membership and input type."""
+"""Equivalence partitioning. Tool: unittest.
+
+Partition requests by listing status, membership and input type.
+"""
 
 import unittest
 

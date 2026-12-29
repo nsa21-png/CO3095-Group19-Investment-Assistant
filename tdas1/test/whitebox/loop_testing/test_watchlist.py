@@ -1,4 +1,7 @@
-"""Loop counts and removal at the beginning, middle and end."""
+"""Loop testing. Tool: unittest.
+
+Loop counts and removal at the beginning, middle and end.
+"""
 
 import unittest
 

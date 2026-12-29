@@ -1,4 +1,7 @@
-"""Vary actual rule count and the location of the exit."""
+"""Loop testing. Tool: unittest.
+
+Vary actual rule count and the location of the exit.
+"""
 
 import unittest
 

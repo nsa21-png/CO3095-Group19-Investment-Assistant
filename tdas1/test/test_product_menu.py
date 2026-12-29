@@ -1,4 +1,7 @@
-"""Drive the product screens through the real main menu."""
+"""Integration testing. Tool: unittest.
+
+Drive the product screens through the real main menu.
+"""
 
 import io
 import runpy

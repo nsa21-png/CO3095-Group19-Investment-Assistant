@@ -1,4 +1,7 @@
-"""Check monetary precision, the minimum and rounding ties."""
+"""Boundary value analysis. Tool: unittest.
+
+Check monetary precision, the minimum and rounding ties.
+"""
 
 import unittest
 from decimal import Decimal

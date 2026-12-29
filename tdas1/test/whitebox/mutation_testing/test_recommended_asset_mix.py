@@ -1,4 +1,7 @@
-"""Check twelve single changes against the branch tests."""
+"""Mutation testing. Tool: unittest.
+
+Check twelve single changes against the branch tests.
+"""
 
 import unittest
 

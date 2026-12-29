@@ -1,4 +1,7 @@
-"""Loop counts, final match and early exit for catalogue traversal."""
+"""Loop testing. Tool: unittest.
+
+Loop counts, final match and early exit for catalogue traversal.
+"""
 
 import unittest
 

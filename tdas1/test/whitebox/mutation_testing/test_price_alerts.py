@@ -1,4 +1,7 @@
-"""Check 12 single-edit mutants of price_alerts against branch tests."""
+"""Mutation testing. Tool: unittest.
+
+Check 12 single-edit mutants of price_alerts against branch tests.
+"""
 
 import unittest
 

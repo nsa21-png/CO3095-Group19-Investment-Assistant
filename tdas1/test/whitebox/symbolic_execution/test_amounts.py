@@ -1,4 +1,7 @@
-"""One shared decision subtree for both prices and thresholds."""
+"""Symbolic execution. Tool: unittest.
+
+One shared decision subtree for both prices and thresholds.
+"""
 
 import unittest
 from decimal import Decimal

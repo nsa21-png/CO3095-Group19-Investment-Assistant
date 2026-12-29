@@ -1,4 +1,7 @@
-"""Boundaries are zero/one saved item and zero/one non-space character."""
+"""Boundary value analysis. Tool: unittest.
+
+Boundaries are zero/one saved item and zero/one non-space character.
+"""
 
 import unittest
 

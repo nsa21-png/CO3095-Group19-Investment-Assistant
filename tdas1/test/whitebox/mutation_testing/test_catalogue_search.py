@@ -1,4 +1,7 @@
-"""Check 12 single-edit mutants of catalogue_search against branch tests."""
+"""Mutation testing. Tool: unittest.
+
+Check 12 single-edit mutants of catalogue_search against branch tests.
+"""
 
 import unittest
 

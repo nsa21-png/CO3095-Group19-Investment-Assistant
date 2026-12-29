@@ -1,4 +1,7 @@
-"""Tests for issue #20."""
+"""Category partition. Tools: TSLgenerator and unittest.
+
+Tests for issue #20.
+"""
 
 import unittest
 

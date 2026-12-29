@@ -1,4 +1,7 @@
-"""Check concrete parent prefixes and the next negated predicate."""
+"""Concolic testing. Tool: unittest.
+
+Check concrete parent prefixes and the next negated predicate.
+"""
 
 import unittest
 
