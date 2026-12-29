@@ -13,6 +13,8 @@ B6  loop over the years        test_b6         loop exit, same test
 B7  number of platforms wrong  test_b7         test_b8
 B8  outcome is "same cost"     test_b8         test_b8
 B9  outcome is "joint"         test_b8         test_b8
+B10 number of sales wrong      test_b10        test_b11
+B11 no tax to pay              test_b11        test_b11
 """
 
 import io
@@ -85,6 +87,23 @@ class TestMenuBranches(unittest.TestCase):
                 answers += ["", "0", str(fee), "0", "0"]
             with self.subTest(expected=expected):
                 self.assertIn(expected, output_for(answers + ["0"]))
+
+    def test_b10_true(self):
+        """Expected: 0 and 21 sales are refused before any amounts."""
+        for number in ("0", "21"):
+            with self.subTest(number=number):
+                output = output_for(["5", number, "0"])
+                self.assertIn("Enter from 1 to 20 sales.", output)
+
+    def test_b11(self):
+        """Expected: a loss, a gain with no tax, then 5000 x 18%."""
+        cases = [("500", "Total losses: £500.00\nNo Capital Gains Tax"),
+                 ("3000", "Total losses: £0.00\nNo Capital Gains Tax"),
+                 ("9000", "Estimated tax: £900.00")]
+        for received, expected in cases:
+            with self.subTest(received=received):
+                output = output_for(["5", "1", received, "1000", "0", "0"])
+                self.assertIn(expected, output)
 
 
 if __name__ == "__main__":
