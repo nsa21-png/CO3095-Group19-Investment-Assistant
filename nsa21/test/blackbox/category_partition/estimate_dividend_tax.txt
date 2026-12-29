@@ -1,0 +1,29 @@
+# TSL specification for estimate_dividend_tax (NED-06)
+
+Parameters:
+
+  Number of dividends:
+    none.                [error]
+    above fifty.         [error]
+    one.
+    several.
+
+  Dividend payment:
+    negative.            [error]
+    zero.                [single]
+    positive.
+
+  Other income:
+    negative.            [error]
+    below the Personal Allowance.      [property below]
+    above the Personal Allowance.      [property above]
+
+  Total income:
+    up to 100000.                      [property full]
+    above 100000 up to 125140.         [property reduced]
+    above 125140.                      [if above]
+
+  Tax rates that apply:
+    none, all covered by allowances.   [if above || full]
+    one rate.                          [if above || full]
+    more than one rate.
