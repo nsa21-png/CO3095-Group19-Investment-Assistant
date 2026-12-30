@@ -1,0 +1,88 @@
+
+Test Case 1  		<error>
+   Text :  not text
+
+
+Test Case 2  		<error>
+   Text :  empty
+
+
+Test Case 3  		<error>
+   Text :  header wrong
+
+
+Test Case 4  		<error>
+   Text :  header only
+
+
+Test Case 5  		<error>
+   Row :  wrong number of cells
+
+
+Test Case 6  		<error>
+   Row :  symbol not valid
+
+
+Test Case 7  		<error>
+   Row :  same symbol twice
+
+
+Test Case 8  		<error>
+   Row :  price not in digits
+
+
+Test Case 9  		<error>
+   Row :  price zero
+
+
+Test Case 10  		<error>
+   Row :  price too big
+
+
+Test Case 11  		<error>
+   Row :  more than 1000 rows
+
+
+Test Case 12  		<error>
+   Row :  cell too large
+
+
+Test Case 13 		(Key = 5.9.1.)
+
+   Text        :  has rows
+
+   Row         :  valid
+
+   Layout      :  plain
+
+
+
+Test Case 14 		(Key = 5.9.2.)
+
+   Text        :  has rows
+
+   Row         :  valid
+
+   Layout      :  blank lines
+
+
+
+Test Case 15 		(Key = 5.9.3.)
+
+   Text        :  has rows
+
+   Row         :  valid
+
+   Layout      :  capitals and spaces
+
+
+
+Test Case 16 		(Key = 5.9.4.)
+
+   Text        :  has rows
+
+   Row         :  valid
+
+   Layout      :  quoted cells
+
+
