@@ -1,0 +1,25 @@
+
+Test Case 1  		<single>
+   PIN :  Wrong
+
+
+Test Case 2  		<error>
+   PIN :  Not text
+
+
+Test Case 3  		<single>
+   Earlier failures :  Fewer than 3
+
+
+Test Case 4  		<single>
+   Lock :  Active
+
+
+Test Case 5  		<single>
+   Lock :  Finished
+
+
+Test Case 6  		(Key = 1.1.1.)
+   PIN              :  Right
+   Earlier failures :  None
+   Lock             :  Not locked

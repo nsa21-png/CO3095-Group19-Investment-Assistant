@@ -1,0 +1,228 @@
+"""Investment product management. All monetary inputs are in pounds."""
+
+from decimal import Decimal
+
+
+def _pounds(value):
+    """Normalise finite non-negative amounts without rounding fractions."""
+    if type(value) not in (int, float, Decimal):
+        return None
+    amount = Decimal(str(value))
+    if not amount.is_finite() or amount < 0:
+        return None
+    # A fraction of a penny is invalid. Ignore insignificant trailing zeros.
+    _, digits, exponent = amount.as_tuple()
+    if exponent < -2 and any(digits[exponent + 2:]):
+        return None
+    return amount
+
+
+def catalogue_search(catalogue, query="", kind=None, minimum=0, maximum=None):
+    """Copy matches in input order. Both price bounds are inclusive."""
+    if not isinstance(query, str):
+        raise TypeError("Expected a text query")
+    if kind not in (None, "fund", "share", "bond"):
+        raise ValueError("Unknown product type")
+    low = _pounds(minimum)
+    if low is None:
+        raise ValueError("Invalid minimum")
+    high = None
+    if maximum is not None:
+        high = _pounds(maximum)
+        if high is None or high < low:
+            raise ValueError("Invalid maximum")
+
+    text = query.strip().casefold()
+    matches = {}
+    for code, product in catalogue.items():
+        if kind is not None and product["kind"] != kind:
+            continue
+        name = product["name"].casefold()
+        if text not in code.casefold() and text not in name:
+            continue
+        price = _pounds(product["price"])
+        if price is None:
+            raise ValueError("Invalid price")
+        if price < low:
+            continue
+        if high is not None and price > high:
+            continue
+        matches[code] = product.copy()
+    return matches
+
+
+def watchlist(catalogue, saved, action="view", code=None):
+    """Return a new ordered list of unique codes. Retain delisted entries."""
+    if action not in ("view", "add", "remove", "clear"):
+        raise ValueError("Invalid action")
+    if not isinstance(saved, (list, tuple)):
+        raise TypeError("Expected a list or tuple")
+    if action in ("view", "clear"):
+        if code is not None:
+            raise ValueError("Unexpected code")
+    elif not isinstance(code, str) or not code.strip():
+        raise ValueError("Product code required")
+
+    if action == "clear":
+        return []
+    result = []
+    for item in saved:
+        if not isinstance(item, str) or not item.strip():
+            raise ValueError("Invalid saved code")
+        if action == "remove" and item == code:
+            continue
+        if item not in result:
+            result.append(item)
+    if action == "add":
+        if code not in catalogue:
+            raise ValueError("Unknown product")
+        if code not in result:
+            result.append(code)
+    return result
+
+
+def price_alerts(catalogue, rules):
+    """Return triggered (code, direction, target) rules for this snapshot."""
+    hits = []
+    seen = set()
+    for code, direction, level in rules:
+        if code not in catalogue:
+            raise ValueError("Unknown product")
+        if direction not in ("up", "down"):
+            raise ValueError("Invalid direction")
+        target = _pounds(level)
+        if target is None:
+            raise ValueError("Invalid target")
+        price = _pounds(catalogue[code]["price"])
+        if price is None:
+            raise ValueError("Invalid price")
+        if direction == "up":
+            if price < target:
+                continue
+        elif price > target:
+            continue
+        rule = (code, direction, target)
+        if rule not in seen:
+            seen.add(rule)
+            hits.append((code, direction, level))
+    return hits
+
+
+# Fictional classroom allocations in percentage points.
+# In a tie, spare pennies go to the first category in the row.
+ASSET_MIXES = {
+    "low": {"bond": 70, "fund": 25, "share": 5},
+    "medium": {"bond": 40, "fund": 40, "share": 20},
+    "high": {"bond": 15, "fund": 35, "share": 50},
+}
+
+
+def recommended_asset_mix(risk_profile, contributions=()):
+    """Split an example budget according to an already assessed risk level.
+
+    Accept a level or a profile dictionary with a level. Optional amounts
+    are positive GBP values supplied singly or as a list or tuple. An empty
+    sequence requests percentages alone. Return fresh dictionaries keyed
+    by catalogue kind. Pooled amounts are distributed in integer pennies.
+    """
+    if isinstance(risk_profile, dict):
+        if risk_profile.get("consistent", True) is not True:
+            raise ValueError("Review the inconsistent risk answers first.")
+        risk_profile = risk_profile.get("level")
+    if not isinstance(risk_profile, str):
+        raise ValueError("A text risk level is required.")
+    level = risk_profile.strip().casefold()
+    if level not in ASSET_MIXES:
+        raise ValueError("Choose low, medium or high risk.")
+
+    if type(contributions) in (int, float, Decimal):
+        contributions = [contributions]
+    if not isinstance(contributions, (list, tuple)):
+        raise ValueError("Use an amount or a list of amounts.")
+
+    total = 0
+    for value in contributions:
+        amount = _pounds(value)
+        if amount is None or amount == 0:
+            raise ValueError("Use positive amounts in whole pennies.")
+        numerator, denominator = amount.as_integer_ratio()
+        total += numerator * 100 // denominator
+
+    weights = ASSET_MIXES[level].copy()
+    # Round down first, then give spare pennies to the largest remainders.
+    scaled = {kind: total * percent for kind, percent in weights.items()}
+    pence = {kind: value // 100 for kind, value in scaled.items()}
+    spare = total - sum(pence.values())
+    order = sorted(scaled, key=lambda k: scaled[k] % 100, reverse=True)
+    for kind in order[:spare]:
+        pence[kind] += 1
+
+    return {"level": level, "percentages": weights, "pence": pence}
+
+
+def product_recommendations(catalogue, asset_mix):
+        """Pick one product per category, keeping the first on a tie."""
+        if not isinstance(catalogue, dict):
+            raise ValueError("Expected a product catalogue.")
+        if not isinstance(asset_mix, dict):
+            raise ValueError("Expected an asset mix.")
+
+        budgets = asset_mix.get("pence")
+        kinds = {"bond", "fund", "share"}
+        if not isinstance(budgets, dict) or budgets.keys() != kinds:
+            raise ValueError("Include budgets for bonds, funds and shares.")
+        if not all(type(value) is int for value in budgets.values()):
+            raise ValueError("Use whole pennies for each budget.")
+        if min(budgets.values()) < 0:
+            raise ValueError("Budgets cannot be negative.")
+        if not any(budgets.values()):
+            raise ValueError("Supply an amount when creating the mix.")
+
+        picks = {
+            kind: {"code": None, "units": 0, "left_pence": budget}
+            for kind, budget in budgets.items()
+        }
+
+        for code, product in catalogue.items():
+            if not isinstance(code, str) or not code.strip():
+                raise ValueError("Invalid product code.")
+            if not isinstance(product, dict):
+                raise ValueError("Invalid catalogue entry.")
+
+            kind = product.get("kind")
+            if kind not in ("bond", "fund", "share"):
+                continue
+
+            price = _pounds(product.get("price"))
+            if price is None:
+                raise ValueError("Invalid product price.")
+            if price == 0:
+                continue
+
+            numerator, denominator = price.as_integer_ratio()
+            price_pence = numerator * 100 // denominator
+            units, change = divmod(budgets[kind], price_pence)
+
+            if units == 0:
+                continue
+            if change < picks[kind]["left_pence"]:
+                picks[kind] = {"code": code, "units": units, "left_pence": change}
+
+        return picks
+
+
+
+def risk_measures():
+    """Reserved for risk measures."""
+
+
+def diversification_score():
+    """Reserved for diversification score."""
+
+
+def portfolio_risk_sustainability():
+    """Reserved for portfolio risk sustainability."""
+
+
+def portfolio_text_report():
+    """Reserved for portfolio text report."""

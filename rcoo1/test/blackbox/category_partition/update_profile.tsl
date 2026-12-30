@@ -1,0 +1,21 @@
+# RHEMA-06 update_profile: category partition specification
+
+Profile:
+    Exists.
+    Missing. [error]
+
+Changes:
+    One detail.
+    Several details. [single]
+    None given. [error]
+    Unknown detail. [error]
+
+Detail:
+    Money.
+    Experience. [single]
+    Name or age. [single]
+
+New value:
+    Different.
+    Same as before. [error]
+    Not allowed. [error]

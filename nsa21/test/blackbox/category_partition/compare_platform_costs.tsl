@@ -1,0 +1,200 @@
+
+Test Case 1  		<error>
+   Balance :  zero or lower
+
+
+Test Case 2  		<error>
+   Trades :  negative
+
+
+Test Case 3  		<single>
+   Trades :  none
+
+
+Test Case 4  		<error>
+   Number of platforms :  one
+
+
+Test Case 5  		<error>
+   Number of platforms :  above ten
+
+
+Test Case 6  		<error>
+   Percentage fee :  negative
+
+
+Test Case 7  		<error>
+   Percentage fee :  above 10
+
+
+Test Case 8  		<error>
+   Flat and trading fees :  negative
+
+
+Test Case 9  		<error>
+   Fee cap :  negative
+
+
+Test Case 10 		<single>
+   Costs :  all the same
+
+
+Test Case 11 		(Key = 2.3.3.3.2.2.2.)
+   Balance               :  positive
+   Trades                :  some
+   Number of platforms   :  two
+   Percentage fee        :  zero
+   Flat and trading fees :  none
+   Fee cap               :  no cap
+   Costs                 :  different
+
+
+Test Case 12 		(Key = 2.3.3.3.3.2.2.)
+   Balance               :  positive
+   Trades                :  some
+   Number of platforms   :  two
+   Percentage fee        :  zero
+   Flat and trading fees :  charged
+   Fee cap               :  no cap
+   Costs                 :  different
+
+
+Test Case 13 		(Key = 2.3.3.4.2.2.2.)
+   Balance               :  positive
+   Trades                :  some
+   Number of platforms   :  two
+   Percentage fee        :  positive
+   Flat and trading fees :  none
+   Fee cap               :  no cap
+   Costs                 :  different
+
+
+Test Case 14 		(Key = 2.3.3.4.2.3.2.)
+   Balance               :  positive
+   Trades                :  some
+   Number of platforms   :  two
+   Percentage fee        :  positive
+   Flat and trading fees :  none
+   Fee cap               :  above the fee
+   Costs                 :  different
+
+
+Test Case 15 		(Key = 2.3.3.4.2.4.2.)
+   Balance               :  positive
+   Trades                :  some
+   Number of platforms   :  two
+   Percentage fee        :  positive
+   Flat and trading fees :  none
+   Fee cap               :  below the fee
+   Costs                 :  different
+
+
+Test Case 16 		(Key = 2.3.3.4.3.2.2.)
+   Balance               :  positive
+   Trades                :  some
+   Number of platforms   :  two
+   Percentage fee        :  positive
+   Flat and trading fees :  charged
+   Fee cap               :  no cap
+   Costs                 :  different
+
+
+Test Case 17 		(Key = 2.3.3.4.3.3.2.)
+   Balance               :  positive
+   Trades                :  some
+   Number of platforms   :  two
+   Percentage fee        :  positive
+   Flat and trading fees :  charged
+   Fee cap               :  above the fee
+   Costs                 :  different
+
+
+Test Case 18 		(Key = 2.3.3.4.3.4.2.)
+   Balance               :  positive
+   Trades                :  some
+   Number of platforms   :  two
+   Percentage fee        :  positive
+   Flat and trading fees :  charged
+   Fee cap               :  below the fee
+   Costs                 :  different
+
+
+Test Case 19 		(Key = 2.3.4.3.2.2.2.)
+   Balance               :  positive
+   Trades                :  some
+   Number of platforms   :  several
+   Percentage fee        :  zero
+   Flat and trading fees :  none
+   Fee cap               :  no cap
+   Costs                 :  different
+
+
+Test Case 20 		(Key = 2.3.4.3.3.2.2.)
+   Balance               :  positive
+   Trades                :  some
+   Number of platforms   :  several
+   Percentage fee        :  zero
+   Flat and trading fees :  charged
+   Fee cap               :  no cap
+   Costs                 :  different
+
+
+Test Case 21 		(Key = 2.3.4.4.2.2.2.)
+   Balance               :  positive
+   Trades                :  some
+   Number of platforms   :  several
+   Percentage fee        :  positive
+   Flat and trading fees :  none
+   Fee cap               :  no cap
+   Costs                 :  different
+
+
+Test Case 22 		(Key = 2.3.4.4.2.3.2.)
+   Balance               :  positive
+   Trades                :  some
+   Number of platforms   :  several
+   Percentage fee        :  positive
+   Flat and trading fees :  none
+   Fee cap               :  above the fee
+   Costs                 :  different
+
+
+Test Case 23 		(Key = 2.3.4.4.2.4.2.)
+   Balance               :  positive
+   Trades                :  some
+   Number of platforms   :  several
+   Percentage fee        :  positive
+   Flat and trading fees :  none
+   Fee cap               :  below the fee
+   Costs                 :  different
+
+
+Test Case 24 		(Key = 2.3.4.4.3.2.2.)
+   Balance               :  positive
+   Trades                :  some
+   Number of platforms   :  several
+   Percentage fee        :  positive
+   Flat and trading fees :  charged
+   Fee cap               :  no cap
+   Costs                 :  different
+
+
+Test Case 25 		(Key = 2.3.4.4.3.3.2.)
+   Balance               :  positive
+   Trades                :  some
+   Number of platforms   :  several
+   Percentage fee        :  positive
+   Flat and trading fees :  charged
+   Fee cap               :  above the fee
+   Costs                 :  different
+
+
+Test Case 26 		(Key = 2.3.4.4.3.4.2.)
+   Balance               :  positive
+   Trades                :  some
+   Number of platforms   :  several
+   Percentage fee        :  positive
+   Flat and trading fees :  charged
+   Fee cap               :  below the fee
+   Costs                 :  different
+

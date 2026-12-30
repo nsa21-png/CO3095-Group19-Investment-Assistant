@@ -1,0 +1,24 @@
+# RHEMA-04 final_risk_profile: category partition specification
+
+Tolerance:
+    High.
+    Medium. [single]
+    Low. [single]
+    Unknown. [error]
+
+Capacity:
+    High.
+    Medium. [single]
+    Low. [single]
+    Unknown. [error]
+
+Experience:
+    Advanced.
+    Intermediate. [single]
+    Beginner. [single]
+    Unknown. [error]
+
+Answers agree:
+    Yes.
+    No. [single]
+    Not true or false. [error]

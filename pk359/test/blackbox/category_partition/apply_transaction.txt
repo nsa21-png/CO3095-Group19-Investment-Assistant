@@ -1,0 +1,45 @@
+# TSL specification for apply_transaction (PIERCY-04)
+
+Parameters:
+
+  Portfolio:
+    missing.                     [error]
+    present.
+
+  Transaction:
+    not a dict.                  [error]
+    type missing.                [error]
+    type unknown.                [error]
+    buy.                         [property buy]
+    sell.                        [property sell]
+    dividend.                    [property dividend]
+    deposit.                     [property deposit]
+    withdrawal.                  [property withdrawal]
+
+  Detail:
+    buy, new stock.              [if buy]
+    buy, more of a held stock.   [if buy]
+    buy, cash asset.             [error]  [if buy]
+    buy, refused by add_holding. [error]  [if buy]
+    sell, part of a holding.     [if sell]
+    sell, all of a holding.      [if sell]
+    sell, symbol not text.       [error]  [if sell]
+    sell, symbol not held.       [error]  [if sell]
+    sell, quantity not valid.    [error]  [if sell]
+    sell, cash.                  [error]  [if sell]
+    sell, part of a bond.        [error]  [if sell]
+    sell, more than held.        [error]  [if sell]
+    dividend, held symbol.       [if dividend]
+    dividend, symbol not held.   [error]  [if dividend]
+    dividend, cash.              [error]  [if dividend]
+    dividend, amount not valid.  [error]  [if dividend]
+    deposit, no cash held.       [if deposit]
+    deposit, cash held.          [if deposit]
+    deposit, CASH held as a stock. [error]  [if deposit]
+    deposit, portfolio full.     [error]  [if deposit]
+    deposit, amount not valid.   [error]  [if deposit]
+    withdrawal, part of the cash. [if withdrawal]
+    withdrawal, all of the cash. [if withdrawal]
+    withdrawal, more than the cash. [error]  [if withdrawal]
+    withdrawal, no cash held.    [error]  [if withdrawal]
+    withdrawal, amount not valid. [error]  [if withdrawal]

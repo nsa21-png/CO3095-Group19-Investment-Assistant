@@ -1,0 +1,22 @@
+# DAVID-03
+Parameters:
+
+Product:
+    Fund.
+    Share.
+Direction:
+    Up.
+    Down.
+Target:
+    Low.
+    Equal fund.
+    Equal share.
+    High.
+Scenario:
+    Ordinary.
+    Unknown code.  [error]
+    Bad direction.  [error]
+    Negative.  [error]
+    Bad type.  [error]
+    Fraction.  [error]
+    Duplicate.  [single]

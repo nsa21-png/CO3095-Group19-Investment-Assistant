@@ -1,0 +1,38 @@
+
+Test Case 1  		<error>
+   Profile :  Missing
+
+
+Test Case 2  		<single>
+   Changes :  Several details
+
+
+Test Case 3  		<error>
+   Changes :  None given
+
+
+Test Case 4  		<error>
+   Changes :  Unknown detail
+
+
+Test Case 5  		<single>
+   Detail :  Experience
+
+
+Test Case 6  		<single>
+   Detail :  Name or age
+
+
+Test Case 7  		<error>
+   New value :  Same as before
+
+
+Test Case 8  		<error>
+   New value :  Not allowed
+
+
+Test Case 9  		(Key = 1.1.1.1.)
+   Profile   :  Exists
+   Changes   :  One detail
+   Detail    :  Money
+   New value :  Different

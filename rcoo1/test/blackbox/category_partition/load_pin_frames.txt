@@ -1,0 +1,25 @@
+
+Test Case 1  		<single>
+   File :  Missing
+
+
+Test Case 2  		<error>
+   Contents :  Not JSON
+
+
+Test Case 3  		<error>
+   Contents :  JSON but not a dictionary
+
+
+Test Case 4  		<error>
+   Parts :  One missing
+
+
+Test Case 5  		<error>
+   Parts :  One extra
+
+
+Test Case 6  		(Key = 1.1.1.)
+   File     :  Exists
+   Contents :  JSON dictionary
+   Parts    :  All four
