@@ -96,6 +96,7 @@ To measure one technique, use its folder in the second command.
 | `investment_assistant/risk_profile.py` | RHEMA-04: final risk profile |
 | `investment_assistant/pin_login.py` | RHEMA-05: PIN checks, login and the saved PIN file |
 | `investment_assistant/pin_menu.py` | Prompts for setting a PIN and logging in |
+| `investment_assistant/profile_updates.py` | RHEMA-06: update a profile |
 | `investment_assistant/validation.py` | Number checks shared by these files |
 
 To add a section, write a function that opens it, then add its title and function to `SECTIONS` in `main.py`.
