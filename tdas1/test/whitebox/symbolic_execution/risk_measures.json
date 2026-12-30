@@ -1,0 +1,23 @@
+[
+[["A+"], ["100 90"], "ValueError", null, -1],
+[["A-", "B+"], [[]], "ValueError", 1, 0],
+[["A-", "B-", "C+"], [[null, 10]], "ValueError", 2, 1],
+[["A-", "B-", "C-", "D+"], [[0, 10]], "ValueError", 3, 2],
+[["A-", "B-", "C-", "D-", "*+", "F-", "G+"], [[100, -1]], "ValueError", 4, 3],
+[["A-", "B-", "C-", "D-", "*+", "F-", "G-", "H-", "I+", "J-", "*-"], [[100, 120]], {"periods": 1, "down_periods": 0, "volatility_pct": 0, "max_drawdown_pct": 0, "worst_return_pct": 20}, 5, 6],
+[["A-", "B-", "C-", "D-", "*+", "F-", "G-", "H-", "I+", "J-", "*+", "F-", "G+"], [[100, 120, 1.002]], "ValueError", 6, 10],
+[["A-", "B-", "C-", "D-", "*+", "F-", "G-", "H-", "I+", "J-", "*+", "F-", "G-", "H-", "I+", "J-", "*-"], [[100, 120, 144]], {"periods": 2, "down_periods": 0, "volatility_pct": 0, "max_drawdown_pct": 0, "worst_return_pct": 20}, 7, 12],
+[["A-", "B-", "C-", "D-", "*+", "F-", "G-", "H-", "I+", "J-", "*+", "F-", "G-", "H-", "I-", "J-", "*-"], [[100, 120, 120]], {"periods": 2, "down_periods": 0, "volatility_pct": 10, "max_drawdown_pct": 0, "worst_return_pct": 0}, 8, 14],
+[["A-", "B-", "C-", "D-", "*+", "F-", "G-", "H-", "I+", "J-", "*+", "F-", "G-", "H+", "I-", "J+", "*-"], [[100, 120, 96]], {"periods": 2, "down_periods": 1, "volatility_pct": 20, "max_drawdown_pct": 20, "worst_return_pct": -20}, 8, 13],
+[["A-", "B-", "C-", "D-", "*+", "F-", "G-", "H-", "I-", "J-", "*-"], [[100, 100]], {"periods": 1, "down_periods": 0, "volatility_pct": 0, "max_drawdown_pct": 0, "worst_return_pct": 0}, 6, 8],
+[["A-", "B-", "C-", "D-", "*+", "F-", "G-", "H-", "I-", "J-", "*+", "F-", "G+"], [[100, 100, 1.002]], "ValueError", 11, 10],
+[["A-", "B-", "C-", "D-", "*+", "F-", "G-", "H-", "I-", "J-", "*+", "F-", "G-", "H-", "I+", "J-", "*-"], [[100, 100, 120]], {"periods": 2, "down_periods": 0, "volatility_pct": 10, "max_drawdown_pct": 0, "worst_return_pct": 0}, 12, 12],
+[["A-", "B-", "C-", "D-", "*+", "F-", "G-", "H-", "I-", "J-", "*+", "F-", "G-", "H-", "I-", "J-", "*-"], [[100, 100, 100]], {"periods": 2, "down_periods": 0, "volatility_pct": 0, "max_drawdown_pct": 0, "worst_return_pct": 0}, 13, 14],
+[["A-", "B-", "C-", "D-", "*+", "F-", "G-", "H-", "I-", "J-", "*+", "F-", "G-", "H+", "I-", "J+", "*-"], [[100, 100, 80]], {"periods": 2, "down_periods": 1, "volatility_pct": 10, "max_drawdown_pct": 20, "worst_return_pct": -20}, 13, 13],
+[["A-", "B-", "C-", "D-", "*+", "F-", "G-", "H+", "I-", "J+", "*-"], [[100, 80]], {"periods": 1, "down_periods": 1, "volatility_pct": 0, "max_drawdown_pct": 20, "worst_return_pct": -20}, 6, 7],
+[["A-", "B-", "C-", "D-", "*+", "F-", "G-", "H+", "I-", "J+", "*+", "F+"], [[100, 0, 10]], "ValueError", 16, 10],
+[["A-", "B-", "C-", "D-", "*+", "F-", "G-", "H+", "I-", "J+", "*+", "F-", "G+"], [[100, 80, 1.002]], "ValueError", 17, 11],
+[["A-", "B-", "C-", "D-", "*+", "F-", "G-", "H+", "I-", "J+", "*+", "F-", "G-", "H-", "I+", "J-", "*-"], [[100, 80, 120]], {"periods": 2, "down_periods": 1, "volatility_pct": 35, "max_drawdown_pct": 20, "worst_return_pct": -20}, 18, 12],
+[["A-", "B-", "C-", "D-", "*+", "F-", "G-", "H+", "I-", "J+", "*+", "F-", "G-", "H-", "I-", "J-", "*-"], [[100, 80, 100]], {"periods": 2, "down_periods": 1, "volatility_pct": 22.5, "max_drawdown_pct": 20, "worst_return_pct": -20}, 19, 14],
+[["A-", "B-", "C-", "D-", "*+", "F-", "G-", "H+", "I-", "J+", "*+", "F-", "G-", "H+", "I-", "J+", "*-"], [[100, 80, 60]], {"periods": 2, "down_periods": 2, "volatility_pct": 2.5, "max_drawdown_pct": 40, "worst_return_pct": -25}, 19, 13]
+]
