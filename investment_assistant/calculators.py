@@ -27,6 +27,12 @@ TAPER_END = 125140
 # Top of each band in taxable income, and its tax rate on dividends.
 DIVIDEND_BANDS = [(BASIC_RATE_BAND, 10.75), (TAPER_END, 35.75),
                   (float("inf"), 39.35)]
+MIN_AGE = 18
+MAX_RETIREMENT_AGE = 75
+PLAN_TO_AGE = 90
+# State Pension age if born from 6 March 1961 to 5 April 1977, from
+# https://www.gov.uk/government/publications/state-pension-age-timetable
+STATE_PENSION_AGE = 67
 
 
 def project_growth(lump_sum, monthly_contribution, annual_rate, years,
@@ -434,8 +440,69 @@ def estimate_dividend_tax(dividends, other_income):
     }
 
 
-def project_retirement_income():
-    """NED-07: Project retirement income."""
+def project_retirement_income(age, retirement_age, savings,
+                              monthly_contribution, annual_rate,
+                              target_income, state_pension):
+    """NED-07: Project the income from savings and the State Pension.
+
+    Savings grow until retirement. Each year after that, the State Pension
+    is paid from age 67 and savings are used for the rest of the target
+    income, until age 90. Every amount is in today's money, so annual_rate
+    is the growth above inflation. Tax is not included.
+
+    Args:
+        age: Age now in whole years, from 18.
+        retirement_age: Age when work stops, above age and up to 75.
+        savings: Amount saved so far, in pounds.
+        monthly_contribution: Amount added each month until retirement, in
+            pounds.
+        annual_rate: Expected yearly growth above inflation, as a
+            percentage.
+        target_income: Income wanted for each year of retirement, in
+            pounds.
+        state_pension: Expected State Pension for a year, in pounds.
+
+    Returns:
+        A dictionary with the savings at retirement, the income for each
+        year as a list of (age, income) tuples, the first age when the
+        income is below the target (None if there is none) and the savings
+        left at 90.
+
+    Raises:
+        ValueError: If an input is outside its allowed range.
+    """
+    if age < MIN_AGE or age >= retirement_age:
+        raise ValueError(
+            "Your age must be 18 or more and below your retirement age.")
+    if retirement_age > MAX_RETIREMENT_AGE:
+        raise ValueError("Retirement age cannot be above 75.")
+    if target_income <= 0 or state_pension < 0:
+        raise ValueError("Enter a target income above 0 and a State Pension "
+                         "of 0 or more.")
+
+    pot = project_growth(savings, monthly_contribution, annual_rate,
+                         retirement_age - age)["final_value"]
+    left = pot
+    incomes = []
+    short_from = None
+    for year_age in range(retirement_age, PLAN_TO_AGE):
+        pension = 0
+        if year_age >= STATE_PENSION_AGE:
+            pension = state_pension
+        drawn = round(max(0, target_income - pension), 2)
+        if left < drawn:
+            drawn = left
+            if short_from is None:
+                short_from = year_age
+        incomes.append((year_age, round(pension + drawn, 2)))
+        left = round((left - drawn) * (1 + annual_rate / 100), 2)
+
+    return {
+        "pot": pot,
+        "incomes": incomes,
+        "short_from": short_from,
+        "left": left,
+    }
 
 
 def compare_debt_and_investing():

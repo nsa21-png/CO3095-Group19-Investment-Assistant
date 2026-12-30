@@ -4,7 +4,8 @@ from investment_assistant import menu
 from investment_assistant.calculators import (
     MAX_DIVIDENDS, MAX_PLATFORMS, MAX_SALES, MAX_YEARS, MIN_PLATFORMS,
     calculate_returns, compare_platform_costs, estimate_capital_gains_tax,
-    estimate_dividend_tax, fee_impact, project_growth)
+    estimate_dividend_tax, fee_impact, project_growth,
+    project_retirement_income)
 
 
 def open_menu():
@@ -16,6 +17,7 @@ def open_menu():
         ("Compare platform costs", show_platform_costs),
         ("Estimate Capital Gains Tax", show_capital_gains_tax),
         ("Estimate dividend tax", show_dividend_tax),
+        ("Project retirement income", show_retirement_income),
     ])
 
 
@@ -149,3 +151,29 @@ def show_dividend_tax():
     for rate, amount in result["taxed"]:
         print(f"Taxed at {rate}%: £{amount:,.2f}")
     print(f"Estimated tax: £{result['tax']:,.2f}")
+
+
+def show_retirement_income():
+    """NED-07: Ask for the details and show the projected income."""
+    print("\nUse today's prices for every amount.")
+    age = menu.read_number("Your age: ", int)
+    retirement_age = menu.read_number("Age you want to retire: ", int)
+    savings = menu.read_number("Retirement savings so far (£): ")
+    monthly = menu.read_number("Monthly contribution (£): ")
+    rate = menu.read_number("Expected yearly growth above inflation (%): ")
+    target = menu.read_number("Income you want each year in retirement (£): ")
+    print("The full State Pension is £12,547.60 a year (2026 to 2027).")
+    pension = menu.read_number("State Pension you expect for a year (£): ")
+    result = project_retirement_income(
+        age, retirement_age, savings, monthly, rate, target, pension)
+    print(f"\nSavings at {retirement_age}: £{result['pot']:,.2f}")
+    if result["short_from"] is None:
+        print(f"You are saving enough for £{target:,.2f} a year until 90.")
+        print(f"Savings left at 90: £{result['left']:,.2f}")
+    else:
+        lowest = min(income for _, income in result["incomes"])
+        print("You are not saving enough. Your income falls below "
+              f"£{target:,.2f} at age {result['short_from']}.")
+        print(f"Your lowest yearly income would be £{lowest:,.2f}.")
+    print("Tax is not included. The State Pension starts at 67 here, but it "
+          "starts at 68 if you were born after 5 April 1977.")
