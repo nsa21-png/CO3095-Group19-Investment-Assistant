@@ -1,0 +1,28 @@
+# DAVID-05
+Parameters:
+
+Category:
+    Bond.
+    Fund.
+    Share.
+Budget:
+    No allocation.
+    One pound.
+    Three pounds.
+Offer:
+    Missing.
+    Unpriced.
+    Two options.
+Scenario:
+    Ordinary.
+    Wrong catalogue type. [error]
+    Missing mix. [error]
+    Missing pence. [error]
+    Extra category. [error]
+    Fractional penny budget. [error]
+    Negative budget. [error]
+    Empty allocation. [error]
+    Invalid code type. [error]
+    Blank code. [error]
+    Missing record. [error]
+    Invalid price. [error]

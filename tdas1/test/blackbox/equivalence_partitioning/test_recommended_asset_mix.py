@@ -1,4 +1,7 @@
-"""Representative profiles and budget representations."""
+"""Equivalence partitioning. Tool: unittest.
+
+Representative profiles and budget representations.
+"""
 
 import unittest
 from decimal import Decimal

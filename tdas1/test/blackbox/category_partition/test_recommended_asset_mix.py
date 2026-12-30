@@ -1,4 +1,7 @@
-"""Run the 8 error and 18 ordinary TSLgenerator frames."""
+"""Category partition. Tools: TSLgenerator and unittest.
+
+Run the 8 error and 18 ordinary TSLgenerator frames.
+"""
 
 import unittest
 from pathlib import Path

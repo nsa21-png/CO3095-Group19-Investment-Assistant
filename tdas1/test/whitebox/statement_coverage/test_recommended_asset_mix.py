@@ -1,4 +1,7 @@
-"""Execute the allocation, copying and error statements."""
+"""Statement coverage. Tool: unittest.
+
+Execute the allocation, copying and error statements.
+"""
 
 import unittest
 

@@ -1,4 +1,7 @@
-"""Pair hit/miss branches and first/repeated decisions for both directions."""
+"""Branch coverage. Tool: unittest.
+
+Pair hit/miss branches and first/repeated decisions for both directions.
+"""
 
 import unittest
 

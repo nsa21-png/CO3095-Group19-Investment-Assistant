@@ -1,4 +1,7 @@
-"""Verify 39 bounded paths and the reported outcomes."""
+"""Symbolic execution. Tool: unittest.
+
+Verify 39 bounded paths and the reported outcomes.
+"""
 
 import unittest
 

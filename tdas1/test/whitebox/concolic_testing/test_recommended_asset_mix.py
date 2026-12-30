@@ -1,4 +1,7 @@
-"""Start with one concrete path and verify 38 prefix flips."""
+"""Concolic testing. Tool: unittest.
+
+Start with one concrete path and verify 38 prefix flips.
+"""
 
 import unittest
 

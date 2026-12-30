@@ -1,4 +1,7 @@
-"""Group by match source, product class and rejected input class."""
+"""Equivalence partitioning. Tool: unittest.
+
+Group by match source, product class and rejected input class.
+"""
 
 import unittest
 from decimal import Decimal

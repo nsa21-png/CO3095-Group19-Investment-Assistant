@@ -5,6 +5,7 @@ from decimal import Decimal
 
 from investment_assistant import menu, profile_menu
 from investment_assistant.products import catalogue_search, price_alerts
+from investment_assistant.products import product_recommendations
 from investment_assistant.products import recommended_asset_mix, watchlist
 
 
@@ -58,6 +59,7 @@ class ProductMenu:
             ("Remove", lambda: self.change_saved("remove")),
             ("Clear", lambda: self.change_saved("clear")),
             ("Recommended asset mix", self.show_mix),
+            ("Product recommendations", self.show_picks),
         ])
 
     def show_mix(self):
@@ -73,6 +75,24 @@ class ProductMenu:
                 pounds, pennies = divmod(mix["pence"][kind], 100)
                 amount = f"  £{pounds:,}.{pennies:02d}"
             print(f"{kind.title()}s  {percent}%{amount}")
+
+    def show_picks(self):
+        """Display example products for a funded mix."""
+        print("Demo products chosen by budget fit. Whole units only.")
+        level = profile_menu.PROFILE_MENU.final_risk()["level"]
+        amount = read_price("Budget in pounds: ")
+        mix = recommended_asset_mix(level, amount)
+        picks = product_recommendations(self.catalogue, mix)
+        for kind, choice in picks.items():
+            code = choice["code"]
+            if code is None:
+                description = "No whole unit fits"
+            else:
+                name = self.catalogue[code]["name"]
+                description = f"{name} ({code}) x {choice['units']}"
+            pounds, pennies = divmod(choice["left_pence"], 100)
+            print(f"{kind.title()}  {description}  "
+                  f"£{pounds:,}.{pennies:02d} left")
 
     def change_saved(self, action):
         code = None

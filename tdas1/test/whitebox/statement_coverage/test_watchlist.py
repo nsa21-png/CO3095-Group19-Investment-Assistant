@@ -1,4 +1,7 @@
-"""Execute every update and distinguish all watchlist error statements."""
+"""Statement coverage. Tool: unittest.
+
+Execute every update and distinguish all watchlist error statements.
+"""
 
 import unittest
 

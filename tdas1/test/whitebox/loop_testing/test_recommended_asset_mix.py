@@ -1,4 +1,7 @@
-"""Vary the lengths of the two loops independently."""
+"""Loop testing. Tool: unittest.
+
+Vary the lengths of the two loops independently.
+"""
 
 import unittest
 

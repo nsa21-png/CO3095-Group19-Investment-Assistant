@@ -1,4 +1,7 @@
-"""Probe a penny below, exactly on and a penny above the trigger."""
+"""Boundary value analysis. Tool: unittest.
+
+Probe a penny below, exactly on and a penny above the trigger.
+"""
 
 import unittest
 from decimal import Decimal

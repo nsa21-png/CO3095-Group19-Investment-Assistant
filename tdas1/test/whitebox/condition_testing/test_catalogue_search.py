@@ -1,4 +1,7 @@
-"""Isolate the terms of each AND / OR decision used to filter products."""
+"""Condition testing. Tool: unittest.
+
+Isolate the terms of each AND / OR decision used to filter products.
+"""
 
 import unittest
 

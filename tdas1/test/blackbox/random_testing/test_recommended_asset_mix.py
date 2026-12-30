@@ -1,4 +1,7 @@
-"""Seeded checks of the exact quotas and remainder priorities."""
+"""Random testing. Tool: unittest.
+
+Seeded checks of the exact quotas and remainder priorities.
+"""
 
 import unittest
 from decimal import Decimal

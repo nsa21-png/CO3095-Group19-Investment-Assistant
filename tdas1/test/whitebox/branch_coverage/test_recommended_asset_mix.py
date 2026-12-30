@@ -1,4 +1,7 @@
-"""Cover both exits of each guard and both loops."""
+"""Branch coverage. Tool: unittest.
+
+Cover both exits of each guard and both loops.
+"""
 
 import unittest
 

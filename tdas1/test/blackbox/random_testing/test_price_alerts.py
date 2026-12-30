@@ -1,4 +1,7 @@
-"""Generate mixed rule batches and compare against signed differences."""
+"""Random testing. Tool: unittest.
+
+Generate mixed rule batches and compare against signed differences.
+"""
 
 import unittest
 from random import Random

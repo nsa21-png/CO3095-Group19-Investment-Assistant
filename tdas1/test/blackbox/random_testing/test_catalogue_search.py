@@ -1,4 +1,7 @@
-"""Use a fixed seed and an independent model based on integer pennies."""
+"""Random testing. Tool: unittest.
+
+Use a fixed seed and an independent model based on integer pennies.
+"""
 
 import unittest
 from random import Random
