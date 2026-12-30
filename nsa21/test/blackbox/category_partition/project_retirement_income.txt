@@ -1,0 +1,41 @@
+# TSL specification for project_retirement_income (NED-07)
+
+Parameters:
+
+  Age:
+    below 18.                          [error]
+    at or above the retirement age.    [error]
+    below the retirement age.
+
+  Retirement age:
+    above 75.                          [error]
+    before 67.                         [property early]
+    from 67 to 75.
+
+  Savings and contributions:
+    negative.                          [error]
+    both zero.                         [error]
+    contributions only.                [single]
+    savings only.
+    both.
+
+  Yearly growth:
+    at or below -100.                  [error]
+    negative.                          [single]
+    zero.                              [single]
+    positive.
+
+  Target income:
+    zero or less.                      [error]
+    above the State Pension.           [property above]
+    at or below the State Pension.
+
+  State Pension:
+    negative.                          [error]
+    zero.                              [single]
+    positive.
+
+  Savings last:
+    until 90.
+    until before 67.                   [if early]
+    until after 67.                    [if above]
