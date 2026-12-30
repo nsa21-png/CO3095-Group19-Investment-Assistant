@@ -623,8 +623,87 @@ def load_prices_csv(portfolio, path):
     return update_prices(portfolio, prices, True)
 
 
-def portfolio_performance(portfolio, prices):
-    """Value a portfolio and show unrealised gain or loss (user story #15)."""
+def value_holding(holding, price):
+    """Value one holding at a price per unit (user story #15).
+
+    price is the latest price per unit, or None when none is known. Cash
+    is always worth 1 per unit. A holding with no usable price is valued
+    at what it cost, so it shows no gain or loss, and its row says it is
+    not priced. Money is rounded to 2 decimal places.
+    Returns a dict: symbol, asset_type, quantity, price, priced, cost,
+    value, gain and gain_percent (None when the cost is 0).
+    """
+    cost = holding.quantity * holding.average_cost
+    priced = True
+    if holding.asset_type == "cash":
+        price = 1.0
+    elif (not is_finite_number(price) or price <= 0
+            or not math.isfinite(holding.quantity * price)):
+        price = holding.average_cost
+        priced = False
+    value = holding.quantity * price
+    gain = value - cost
+    return {
+        "symbol": holding.symbol,
+        "asset_type": holding.asset_type,
+        "quantity": holding.quantity,
+        "price": price,
+        "priced": priced,
+        "cost": round(cost, 2),
+        "value": round(value, 2),
+        "gain": round(gain, 2),
+        "gain_percent": round(gain / cost * 100, 2) if cost > 0 else None,
+    }
+
+
+def portfolio_performance(portfolio):
+    """Value a portfolio and show unrealised gain or loss (user story #15).
+
+    Each holding is valued at its latest price (portfolio.prices), and the
+    gain is the value minus what it cost. Returns (code, report): code is
+    "OK", NO_PORTFOLIO or EMPTY_PORTFOLIO, and report is None unless the
+    code is "OK". The report is a dict:
+      currency, cost, value, gain, gain_percent (None when the cost is 0),
+      rows (the rows of value_holding, largest value first, each with a
+      weight: its percentage of the total value), best and worst (the
+      symbols with the highest and lowest gain_percent among the priced
+      holdings that are not cash, or None), and unpriced (symbols valued
+      at cost, in alphabetical order).
+    """
+    if portfolio is None:
+        return "NO_PORTFOLIO", None
+    if not portfolio.holdings:
+        return "EMPTY_PORTFOLIO", None
+    rows = [
+        value_holding(holding, portfolio.prices.get(holding.symbol))
+        for holding in portfolio.holdings.values()]
+    rows.sort(key=lambda row: (-row["value"], row["symbol"]))
+    cost = round(sum(row["cost"] for row in rows), 2)
+    value = round(sum(row["value"] for row in rows), 2)
+    best = worst = None
+    unpriced = []
+    for row in rows:
+        row["weight"] = (
+            round(row["value"] / value * 100, 2) if value > 0 else 0.0)
+        if not row["priced"]:
+            unpriced.append(row["symbol"])
+        elif row["asset_type"] != "cash" and row["gain_percent"] is not None:
+            if best is None or row["gain_percent"] > best["gain_percent"]:
+                best = row
+            if worst is None or row["gain_percent"] < worst["gain_percent"]:
+                worst = row
+    gain = round(value - cost, 2)
+    return OK, {
+        "currency": portfolio.base_currency,
+        "cost": cost,
+        "value": value,
+        "gain": gain,
+        "gain_percent": round(gain / cost * 100, 2) if cost > 0 else None,
+        "rows": rows,
+        "best": best["symbol"] if best else None,
+        "worst": worst["symbol"] if worst else None,
+        "unpriced": sorted(unpriced),
+    }
 
 
 def tax_year_report(portfolio, tax_year):
