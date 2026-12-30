@@ -1,0 +1,27 @@
+# TSL specification for parse_prices_csv (PIERCY-05)
+
+Parameters:
+
+  Text:
+    not text.                    [error]
+    empty.                       [error]
+    header wrong.                [error]
+    header only.                 [error]
+    has rows.                    [property rows]
+
+  Row:
+    wrong number of cells.       [error]  [if rows]
+    symbol not valid.            [error]  [if rows]
+    same symbol twice.           [error]  [if rows]
+    price not in digits.         [error]  [if rows]
+    price zero.                  [error]  [if rows]
+    price too big.               [error]  [if rows]
+    more than 1000 rows.         [error]  [if rows]
+    cell too large.              [error]  [if rows]
+    valid.                       [if rows]
+
+  Layout:
+    plain.                       [if rows]
+    blank lines.                 [if rows]
+    capitals and spaces.         [if rows]
+    quoted cells.                [if rows]

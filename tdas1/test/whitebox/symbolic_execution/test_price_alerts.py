@@ -1,4 +1,7 @@
-"""Check each bounded path constraint and its expected outcome."""
+"""Symbolic execution. Tool: unittest.
+
+Check each bounded path constraint and its expected outcome.
+"""
 
 import unittest
 

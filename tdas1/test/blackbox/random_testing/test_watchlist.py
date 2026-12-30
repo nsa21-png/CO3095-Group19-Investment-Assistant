@@ -1,4 +1,7 @@
-"""Compare a repeatable stream of requests with an ordered dictionary."""
+"""Random testing. Tool: unittest.
+
+Compare a repeatable stream of requests with an ordered dictionary.
+"""
 
 import unittest
 from random import Random

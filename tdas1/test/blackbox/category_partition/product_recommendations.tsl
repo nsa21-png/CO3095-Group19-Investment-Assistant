@@ -1,0 +1,232 @@
+
+Test Case 1  		<error>
+   Scenario :  Wrong catalogue type
+
+
+Test Case 2  		<error>
+   Scenario :  Missing mix
+
+
+Test Case 3  		<error>
+   Scenario :  Missing pence
+
+
+Test Case 4  		<error>
+   Scenario :  Extra category
+
+
+Test Case 5  		<error>
+   Scenario :  Fractional penny budget
+
+
+Test Case 6  		<error>
+   Scenario :  Negative budget
+
+
+Test Case 7  		<error>
+   Scenario :  Empty allocation
+
+
+Test Case 8  		<error>
+   Scenario :  Invalid code type
+
+
+Test Case 9  		<error>
+   Scenario :  Blank code
+
+
+Test Case 10 		<error>
+   Scenario :  Missing record
+
+
+Test Case 11 		<error>
+   Scenario :  Invalid price
+
+
+Test Case 12 		(Key = 1.1.1.1.)
+   Category   :  Bond
+   Budget     :  No allocation
+   Offer      :  Missing
+   Scenario   :  Ordinary
+
+
+Test Case 13 		(Key = 1.1.2.1.)
+   Category   :  Bond
+   Budget     :  No allocation
+   Offer      :  Unpriced
+   Scenario   :  Ordinary
+
+
+Test Case 14 		(Key = 1.1.3.1.)
+   Category   :  Bond
+   Budget     :  No allocation
+   Offer      :  Two options
+   Scenario   :  Ordinary
+
+
+Test Case 15 		(Key = 1.2.1.1.)
+   Category   :  Bond
+   Budget     :  One pound
+   Offer      :  Missing
+   Scenario   :  Ordinary
+
+
+Test Case 16 		(Key = 1.2.2.1.)
+   Category   :  Bond
+   Budget     :  One pound
+   Offer      :  Unpriced
+   Scenario   :  Ordinary
+
+
+Test Case 17 		(Key = 1.2.3.1.)
+   Category   :  Bond
+   Budget     :  One pound
+   Offer      :  Two options
+   Scenario   :  Ordinary
+
+
+Test Case 18 		(Key = 1.3.1.1.)
+   Category   :  Bond
+   Budget     :  Three pounds
+   Offer      :  Missing
+   Scenario   :  Ordinary
+
+
+Test Case 19 		(Key = 1.3.2.1.)
+   Category   :  Bond
+   Budget     :  Three pounds
+   Offer      :  Unpriced
+   Scenario   :  Ordinary
+
+
+Test Case 20 		(Key = 1.3.3.1.)
+   Category   :  Bond
+   Budget     :  Three pounds
+   Offer      :  Two options
+   Scenario   :  Ordinary
+
+
+Test Case 21 		(Key = 2.1.1.1.)
+   Category   :  Fund
+   Budget     :  No allocation
+   Offer      :  Missing
+   Scenario   :  Ordinary
+
+
+Test Case 22 		(Key = 2.1.2.1.)
+   Category   :  Fund
+   Budget     :  No allocation
+   Offer      :  Unpriced
+   Scenario   :  Ordinary
+
+
+Test Case 23 		(Key = 2.1.3.1.)
+   Category   :  Fund
+   Budget     :  No allocation
+   Offer      :  Two options
+   Scenario   :  Ordinary
+
+
+Test Case 24 		(Key = 2.2.1.1.)
+   Category   :  Fund
+   Budget     :  One pound
+   Offer      :  Missing
+   Scenario   :  Ordinary
+
+
+Test Case 25 		(Key = 2.2.2.1.)
+   Category   :  Fund
+   Budget     :  One pound
+   Offer      :  Unpriced
+   Scenario   :  Ordinary
+
+
+Test Case 26 		(Key = 2.2.3.1.)
+   Category   :  Fund
+   Budget     :  One pound
+   Offer      :  Two options
+   Scenario   :  Ordinary
+
+
+Test Case 27 		(Key = 2.3.1.1.)
+   Category   :  Fund
+   Budget     :  Three pounds
+   Offer      :  Missing
+   Scenario   :  Ordinary
+
+
+Test Case 28 		(Key = 2.3.2.1.)
+   Category   :  Fund
+   Budget     :  Three pounds
+   Offer      :  Unpriced
+   Scenario   :  Ordinary
+
+
+Test Case 29 		(Key = 2.3.3.1.)
+   Category   :  Fund
+   Budget     :  Three pounds
+   Offer      :  Two options
+   Scenario   :  Ordinary
+
+
+Test Case 30 		(Key = 3.1.1.1.)
+   Category   :  Share
+   Budget     :  No allocation
+   Offer      :  Missing
+   Scenario   :  Ordinary
+
+
+Test Case 31 		(Key = 3.1.2.1.)
+   Category   :  Share
+   Budget     :  No allocation
+   Offer      :  Unpriced
+   Scenario   :  Ordinary
+
+
+Test Case 32 		(Key = 3.1.3.1.)
+   Category   :  Share
+   Budget     :  No allocation
+   Offer      :  Two options
+   Scenario   :  Ordinary
+
+
+Test Case 33 		(Key = 3.2.1.1.)
+   Category   :  Share
+   Budget     :  One pound
+   Offer      :  Missing
+   Scenario   :  Ordinary
+
+
+Test Case 34 		(Key = 3.2.2.1.)
+   Category   :  Share
+   Budget     :  One pound
+   Offer      :  Unpriced
+   Scenario   :  Ordinary
+
+
+Test Case 35 		(Key = 3.2.3.1.)
+   Category   :  Share
+   Budget     :  One pound
+   Offer      :  Two options
+   Scenario   :  Ordinary
+
+
+Test Case 36 		(Key = 3.3.1.1.)
+   Category   :  Share
+   Budget     :  Three pounds
+   Offer      :  Missing
+   Scenario   :  Ordinary
+
+
+Test Case 37 		(Key = 3.3.2.1.)
+   Category   :  Share
+   Budget     :  Three pounds
+   Offer      :  Unpriced
+   Scenario   :  Ordinary
+
+
+Test Case 38 		(Key = 3.3.3.1.)
+   Category   :  Share
+   Budget     :  Three pounds
+   Offer      :  Two options
+   Scenario   :  Ordinary

@@ -1,4 +1,7 @@
-"""Use adjacent pennies around a closed interval and the price floor."""
+"""Boundary value analysis. Tool: unittest.
+
+Use adjacent pennies around a closed interval and the price floor.
+"""
 
 import unittest
 from decimal import Decimal

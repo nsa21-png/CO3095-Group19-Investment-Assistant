@@ -1,4 +1,7 @@
-"""Test the operands of both validation ORs and the removal AND."""
+"""Condition testing. Tool: unittest.
+
+Test the operands of both validation ORs and the removal AND.
+"""
 
 import unittest
 

@@ -81,6 +81,13 @@ class TestMenu(unittest.TestCase):
         self.assertIn("Taxed at 18%: £17,700.00", output)
         self.assertIn("Estimated tax: £10,842.00", output)
 
+    def test_dividend_tax(self):
+        """EP1 and EP7: expected £268.75, as in GOV.UK's example."""
+        _, output = run_with(
+            ["1", "6", "2", "1000", "2000", "29570", "0", "0"], main.main)
+        self.assertIn("Taxed at 10.75%: £2,500.00", output)
+        self.assertIn("Estimated tax: £268.75", output)
+
     def test_refused_value(self):
         """EP8: expected a message, then the menu again."""
         _, output = run_with(

@@ -104,6 +104,62 @@ class ProfileMenuBranches(unittest.TestCase):
         self.assertEqual(set(profile_menu.RISK_REASONS), {
             "tolerance", "capacity", "both", "experience", "answers"})
 
+    def test_pin_option(self):
+        """RHEMA-05: The menu opens the PIN prompts."""
+        with patch.object(profile_menu.pin_menu, "set_pin") as set_pin:
+            self.run_with(self.menu.open, "6", "0")
+        set_pin.assert_called_once_with()
+
+    # RHEMA-06: updating the profile
+
+    def test_update_each_detail(self):
+        self.create_profile()
+        for choice, value in enumerate(
+                ("Sam", "31", "40000", "1900", "9000", "advanced"), start=1):
+            text = self.run_with(self.menu.update, str(choice), value)
+            self.assertIn("Investor profile updated.", text)
+        text = self.run_with(self.menu.view)
+        for detail in ("Sam", "31", "£40,000.00", "£1,900.00", "£9,000.00",
+                       "advanced"):
+            self.assertIn(detail, text)
+
+    def test_update_says_which_advice_to_check(self):
+        self.create_profile()
+        text = self.run_with(self.menu.update, "2", "31")
+        self.assertNotIn("Check your capacity", text)
+        self.assertNotIn("See your final risk", text)
+        text = self.run_with(self.menu.update, "5", "9000")
+        self.assertIn("Check your capacity", text)
+        text = self.run_with(self.menu.update, "6", "advanced")
+        self.assertIn("See your final risk", text)
+
+    def test_final_risk_never_uses_old_money(self):
+        self.create_profile()
+        self.run_with(self.menu.answer_questions, *"22222")
+        self.run_with(self.menu.show_capacity, "0", "10")
+        self.run_with(self.menu.update, "2", "31")
+        self.assertEqual(self.menu.final_risk()["level"], "medium")
+        self.run_with(self.menu.update, "5", "100")
+        with self.assertRaisesRegex(ValueError, "capacity for loss first"):
+            self.menu.final_risk()
+
+    def test_update_choice_not_listed(self):
+        self.create_profile()
+        for choice in ("0", "7"):
+            with self.assertRaisesRegex(ValueError, "number from the list"):
+                self.run_with(self.menu.update, choice)
+
+    def test_failed_update_keeps_the_profile(self):
+        self.create_profile()
+        before = self.menu.profile()
+        with self.assertRaisesRegex(ValueError, "Age must be between"):
+            self.run_with(self.menu.update, "2", "12")
+        self.assertIs(self.menu.profile(), before)
+
+    def test_update_without_profile(self):
+        with self.assertRaisesRegex(ValueError, "Create an investor"):
+            self.menu.update()
+
 
 if __name__ == "__main__":
     unittest.main()

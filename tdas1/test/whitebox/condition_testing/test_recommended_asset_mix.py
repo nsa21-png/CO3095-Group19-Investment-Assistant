@@ -1,4 +1,7 @@
-"""Separate the predicates and check short circuit evaluation."""
+"""Condition testing. Tool: unittest.
+
+Separate the predicates and check short circuit evaluation.
+"""
 
 import unittest
 from decimal import Decimal

@@ -1,4 +1,7 @@
-"""Reach each filter statement in one scan and each raise in isolation."""
+"""Statement coverage. Tool: unittest.
+
+Reach each filter statement in one scan and each raise in isolation.
+"""
 
 import unittest
 

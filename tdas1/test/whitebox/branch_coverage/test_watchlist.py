@@ -1,4 +1,7 @@
-"""Follow both exits at each decision about saved codes and actions."""
+"""Branch coverage. Tool: unittest.
+
+Follow both exits at each decision about saved codes and actions.
+"""
 
 import unittest
 

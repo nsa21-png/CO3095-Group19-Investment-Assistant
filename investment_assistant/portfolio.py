@@ -4,6 +4,8 @@ The account rules here are simplified project rules for the assignment.
 They are not tax or investment advice.
 """
 
+import csv
+import io
 import json
 import math
 import os
@@ -19,6 +21,7 @@ ASSET_TYPES = ("stock", "etf", "fund", "bond", "cash", "crypto")
 TRANSACTION_TYPES = ("buy", "sell", "dividend", "deposit", "withdrawal")
 CASH_SYMBOL = "CASH"
 MAX_AMOUNT = 10 ** 12
+MAX_PRICE_ROWS = 1000
 
 MAX_PORTFOLIOS = 10
 MAX_NAME_LENGTH = 30
@@ -29,6 +32,7 @@ SCHEMA_VERSION = 1
 MAX_FILE_BYTES = 1_000_000
 
 SYMBOL_PATTERN = re.compile(r"[A-Z0-9.\-]{1,12}")
+PRICE_PATTERN = re.compile(r"[0-9]+(?:\.[0-9]+)?")
 
 
 @dataclass
@@ -52,6 +56,7 @@ class Portfolio:
     account_type: str
     base_currency: str
     holdings: dict = field(default_factory=dict)
+    prices: dict = field(default_factory=dict)
 
 
 def is_positive_number(value):
@@ -496,8 +501,126 @@ def apply_transaction(portfolio, transaction):
     return change_cash(portfolio, amount)
 
 
-def update_prices(portfolio, prices):
-    """Update prices by hand or from a CSV file (user story #14)."""
+def update_prices(portfolio, prices, skip_unknown=False):
+    """Set the latest price of some holdings (user story #14).
+
+    prices maps symbols to prices per unit in the portfolio currency. The
+    symbols are trimmed and put in capitals. The new prices are kept in
+    portfolio.prices. They are not saved with the portfolio, because they
+    go out of date. All of the prices are checked first, so one bad price
+    changes nothing. With skip_unknown, a symbol that the portfolio does not
+    hold is skipped instead of being an error (a CSV file often lists more
+    symbols than one portfolio holds).
+    Returns (code, count): code is "OK" or an error code, and count is the
+    number of prices set.
+    """
+    if portfolio is None:
+        return "NO_PORTFOLIO", 0
+    if not isinstance(prices, dict) or not prices:
+        return "PRICES_INVALID", 0
+    clean = {}
+    for raw_symbol, price in prices.items():
+        code, holding = find_holding(portfolio, raw_symbol)
+        if code == "NOT_HELD" and skip_unknown:
+            continue
+        if code != OK:
+            return code, 0
+        if holding.asset_type == "cash":
+            return "CASH_PRICE_FIXED", 0
+        if not is_finite_number(price) or price <= 0:
+            return "PRICE_INVALID", 0
+        if holding.symbol in clean:
+            return "DUPLICATE_SYMBOL", 0
+        clean[holding.symbol] = price
+    portfolio.prices.update(clean)
+    return OK, len(clean)
+
+
+def parse_prices_csv(text):
+    """Read prices from the text of a CSV file (user story #14).
+
+    The first row must be the header "symbol,price". Blank rows are
+    skipped. Symbols are put in capitals. A price is plain digits with an
+    optional decimal part, above 0.
+    Returns (code, prices): code is "OK" or an error code, and prices maps
+    each symbol to its price. A code for a row ends in a colon and the line
+    number in the file, such as PRICE_INVALID:3.
+    """
+    if not isinstance(text, str):
+        return "CSV_NOT_TEXT", {}
+    reader = csv.reader(io.StringIO(text.lstrip("\ufeff")))
+    prices = {}
+    header_seen = False
+    try:
+        for row in reader:
+            line = reader.line_num
+            if not any(cell.strip() for cell in row):
+                continue
+            if not header_seen:
+                if [cell.strip().lower() for cell in row] != [
+                        "symbol", "price"]:
+                    return "CSV_HEADER_INVALID", {}
+                header_seen = True
+                continue
+            if len(row) != 2:
+                return "CSV_ROW_INVALID:" + str(line), {}
+            symbol = row[0].strip().upper()
+            if SYMBOL_PATTERN.fullmatch(symbol) is None:
+                return "SYMBOL_INVALID:" + str(line), {}
+            if symbol in prices:
+                return "DUPLICATE_SYMBOL:" + str(line), {}
+            text_price = row[1].strip()
+            if PRICE_PATTERN.fullmatch(text_price) is None:
+                return "PRICE_INVALID:" + str(line), {}
+            price = float(text_price)
+            if not is_positive_number(price):
+                return "PRICE_INVALID:" + str(line), {}
+            if len(prices) >= MAX_PRICE_ROWS:
+                return "TOO_MANY_ROWS", {}
+            prices[symbol] = price
+    except csv.Error:
+        return "CSV_INVALID", {}
+    if not header_seen:
+        return "CSV_EMPTY", {}
+    if not prices:
+        return "CSV_NO_PRICES", {}
+    return OK, prices
+
+
+def load_prices_csv(portfolio, path):
+    """Set prices from a local CSV file (user story #14).
+
+    The file needs the header "symbol,price". Symbols that the portfolio
+    does not hold are skipped. Nothing is set if the file has an error.
+    Returns (code, count): code is "OK" or an error code, and count is the
+    number of prices set.
+    """
+    if portfolio is None:
+        return "NO_PORTFOLIO", 0
+    if not isinstance(path, str) or path.strip() == "":
+        return "PATH_INVALID", 0
+    if not path.lower().endswith(".csv"):
+        return "NOT_CSV_FILE", 0
+    if not os.path.exists(path):
+        return "NO_FILE", 0
+    if os.path.isdir(path):
+        return "PATH_IS_DIRECTORY", 0
+    size = os.path.getsize(path)
+    if size == 0:
+        return "EMPTY_FILE", 0
+    if size > MAX_FILE_BYTES:
+        return "FILE_TOO_LARGE", 0
+    try:
+        with open(path, "r", encoding="utf-8-sig", newline="") as handle:
+            text = handle.read()
+    except UnicodeDecodeError:
+        return "NOT_TEXT", 0
+    except OSError:
+        return "READ_FAILED", 0
+    code, prices = parse_prices_csv(text)
+    if code != OK:
+        return code, 0
+    return update_prices(portfolio, prices, True)
 
 
 def portfolio_performance(portfolio, prices):

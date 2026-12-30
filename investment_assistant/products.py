@@ -161,8 +161,56 @@ def recommended_asset_mix(risk_profile, contributions=()):
     return {"level": level, "percentages": weights, "pence": pence}
 
 
-def product_recommendations():
-    """Reserved for product recommendations."""
+def product_recommendations(catalogue, asset_mix):
+        """Pick one product per category, keeping the first on a tie."""
+        if not isinstance(catalogue, dict):
+            raise ValueError("Expected a product catalogue.")
+        if not isinstance(asset_mix, dict):
+            raise ValueError("Expected an asset mix.")
+
+        budgets = asset_mix.get("pence")
+        kinds = {"bond", "fund", "share"}
+        if not isinstance(budgets, dict) or budgets.keys() != kinds:
+            raise ValueError("Include budgets for bonds, funds and shares.")
+        if not all(type(value) is int for value in budgets.values()):
+            raise ValueError("Use whole pennies for each budget.")
+        if min(budgets.values()) < 0:
+            raise ValueError("Budgets cannot be negative.")
+        if not any(budgets.values()):
+            raise ValueError("Supply an amount when creating the mix.")
+
+        picks = {
+            kind: {"code": None, "units": 0, "left_pence": budget}
+            for kind, budget in budgets.items()
+        }
+
+        for code, product in catalogue.items():
+            if not isinstance(code, str) or not code.strip():
+                raise ValueError("Invalid product code.")
+            if not isinstance(product, dict):
+                raise ValueError("Invalid catalogue entry.")
+
+            kind = product.get("kind")
+            if kind not in ("bond", "fund", "share"):
+                continue
+
+            price = _pounds(product.get("price"))
+            if price is None:
+                raise ValueError("Invalid product price.")
+            if price == 0:
+                continue
+
+            numerator, denominator = price.as_integer_ratio()
+            price_pence = numerator * 100 // denominator
+            units, change = divmod(budgets[kind], price_pence)
+
+            if units == 0:
+                continue
+            if change < picks[kind]["left_pence"]:
+                picks[kind] = {"code": code, "units": units, "left_pence": change}
+
+        return picks
+
 
 
 def risk_measures(values):

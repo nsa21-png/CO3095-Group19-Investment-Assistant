@@ -1,4 +1,7 @@
-"""Pair accepted and rejected inputs at the search decisions."""
+"""Branch coverage. Tool: unittest.
+
+Pair accepted and rejected inputs at the search decisions.
+"""
 
 import unittest
 

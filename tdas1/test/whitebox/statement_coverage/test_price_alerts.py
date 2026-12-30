@@ -1,4 +1,7 @@
-"""Walk the two continue statements, accumulation and all four raises."""
+"""Statement coverage. Tool: unittest.
+
+Walk the two continue statements, accumulation and all four raises.
+"""
 
 import unittest
 

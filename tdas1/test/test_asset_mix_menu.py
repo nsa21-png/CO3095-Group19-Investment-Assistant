@@ -1,4 +1,7 @@
-"""Check the final risk profile through the main menu."""
+"""Integration testing. Tool: unittest.
+
+Check the final risk profile through the main menu.
+"""
 
 import unittest
 from unittest.mock import patch

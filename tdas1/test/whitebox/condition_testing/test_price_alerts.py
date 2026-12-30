@@ -1,4 +1,7 @@
-"""Vary one condition at a time while fixing the price or the target."""
+"""Condition testing. Tool: unittest.
+
+Vary one condition at a time while fixing the price or the target.
+"""
 
 import unittest
 from decimal import Decimal

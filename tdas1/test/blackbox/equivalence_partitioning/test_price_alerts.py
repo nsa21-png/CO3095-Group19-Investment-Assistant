@@ -1,4 +1,7 @@
-"""Classify rule outcomes and the accepted representations of money."""
+"""Equivalence partitioning. Tool: unittest.
+
+Classify rule outcomes and the accepted representations of money.
+"""
 
 import unittest
 from decimal import Decimal

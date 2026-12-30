@@ -1,10 +1,21 @@
 """Text menu for the investor profile and risk."""
 
-from investment_assistant import menu
+from investment_assistant import menu, pin_menu
 from investment_assistant.loss_capacity import assess_capacity
+from investment_assistant.profile_updates import update_profile
 from investment_assistant.profiles import create_profile
 from investment_assistant.risk_profile import final_risk_profile
 from investment_assistant.risk_tolerance import QUESTIONS, score_tolerance
+
+# The details that can be updated, in the order they are listed.
+DETAILS = [
+    ("Name", "name"),
+    ("Age", "age"),
+    ("Yearly income after tax (£)", "annual_income"),
+    ("Monthly expenses (£)", "monthly_expenses"),
+    ("Savings (£)", "savings"),
+    ("Experience (beginner/intermediate/advanced)", "experience"),
+]
 
 # Why the final risk level was chosen.
 RISK_REASONS = {
@@ -30,6 +41,8 @@ class ProfileMenu:
             ("Answer the risk questionnaire", self.answer_questions),
             ("Check my capacity for loss", self.show_capacity),
             ("See my final risk profile", self.show_risk),
+            ("Set or change my PIN", pin_menu.set_pin),
+            ("Update investor profile", self.update),
         ])
 
     def profile(self):
@@ -60,6 +73,32 @@ class ProfileMenu:
         print(f"Monthly expenses: £{profile.monthly_expenses:,.2f}")
         print(f"Savings: £{profile.savings:,.2f}")
         print(f"Experience: {profile.experience}")
+
+    def update(self):
+        """RHEMA-06: Change one detail and say which advice it affects."""
+        profile = self.profile()
+        for number, (label, field) in enumerate(DETAILS, start=1):
+            print(f"{number}. {label}: {getattr(profile, field)}")
+        choice = menu.read_number("Detail to change: ", int)
+        if choice < 1 or choice > len(DETAILS):
+            raise ValueError("Choose a number from the list.")
+
+        label, field = DETAILS[choice - 1]
+        if field in ("name", "experience"):
+            value = input(f"New value for {label}: ")
+        elif field == "age":
+            value = menu.read_number(f"New value for {label}: ", int)
+        else:
+            value = menu.read_number(f"New value for {label}: ")
+
+        result = update_profile(profile, {field: value})
+        self.user["profile"] = result["profile"]
+        print("Investor profile updated.")
+        if result["check_capacity"]:
+            self.user["capacity"] = None
+            print("Check your capacity for loss, as your money changed.")
+        if result["check_risk"]:
+            print("See your final risk profile, as it may have changed.")
 
     def answer_questions(self):
         """RHEMA-02: Ask the questionnaire and show the tolerance."""

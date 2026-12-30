@@ -1,11 +1,11 @@
 """Text menu for portfolios: create, add holdings, record transactions,
-view, save and load."""
+set prices, view, save and load."""
 
 from investment_assistant import menu
 from investment_assistant.portfolio import (
     ACCOUNT_TYPES, ASSET_TYPES, MAX_NAME_LENGTH, OK, SUPPORTED_CURRENCIES,
     TRANSACTION_TYPES, add_holding, apply_transaction, create_portfolio,
-    load_portfolios, save_portfolios)
+    load_portfolios, load_prices_csv, save_portfolios, update_prices)
 
 DEFAULT_FILE = "portfolios.json"
 
@@ -74,19 +74,33 @@ MESSAGES = {
     "AMOUNT_INVALID": "The amount must be a number above zero, "
                       "and at most 1,000,000,000,000.",
     "INSUFFICIENT_CASH": "There is not enough cash for that.",
+    "PRICES_INVALID": "No prices were given.",
+    "CASH_PRICE_FIXED": "Cash is always worth 1 per unit, so it has no "
+                        "price to set.",
+    "NOT_CSV_FILE": "The file name must end in .csv.",
+    "CSV_NOT_TEXT": "The file could not be read as text.",
+    "CSV_EMPTY": "The file has no rows.",
+    "CSV_HEADER_INVALID": "The first row must be: symbol,price",
+    "CSV_ROW_INVALID": "Each row must be a symbol, a comma and a price.",
+    "CSV_NO_PRICES": "The file has a header row but no prices.",
+    "TOO_MANY_ROWS": "The file has more than 1,000 prices.",
+    "CSV_INVALID": "The file is not valid CSV.",
 }
 
 
-def describe(code):
+def describe(code, counted="portfolio"):
     """Return plain words for a result code.
 
-    Codes from reading a file can end in a colon and the position of the
-    portfolio in the file, such as NAME_EMPTY:2.
+    Codes from reading a file can end in a colon and a number, such as
+    NAME_EMPTY:2. For a portfolio file the number is the position of the
+    portfolio. For a price file (counted="line") it is the line number.
     """
-    base, _, position = code.partition(":")
+    base, _, number = code.partition(":")
     text = MESSAGES.get(base, f"Something went wrong ({base}).")
-    if position:
-        text += f" This is portfolio {int(position) + 1} in the file."
+    if number and counted == "line":
+        text += f" This is on line {number} of the file."
+    elif number:
+        text += f" This is portfolio {int(number) + 1} in the file."
     return text
 
 
@@ -112,6 +126,8 @@ class PortfolioMenu:
             ("Save portfolios to a file", self.save),
             ("Load portfolios from a file", self.load),
             ("Record a transaction", self.record),
+            ("Set prices by hand", self.set_prices),
+            ("Load prices from a CSV file", self.load_prices),
         ])
 
     def find(self, name):
@@ -205,6 +221,49 @@ class PortfolioMenu:
         print(f"Recorded the {kind} in {portfolio.name}:")
         print(holding_line(holding))
 
+    def choose(self):
+        """Show the portfolio names and return the one the user types."""
+        if not self.portfolios:
+            raise ValueError("Create a portfolio first.")
+        print("Your portfolios: " + ", ".join(self.portfolios))
+        return self.find(input("Portfolio name: "))
+
+    def set_prices(self):
+        """PIERCY-05: Ask for the latest prices and set them."""
+        portfolio = self.choose()
+        print(f"Latest price per unit, in {portfolio.base_currency}.")
+        prices = {}
+        while True:
+            symbol = input("Symbol (Enter to finish): ")
+            if symbol.strip() == "":
+                break
+            prices[symbol] = menu.read_number(
+                f"Latest price of {symbol.strip().upper()}: ")
+        if not prices:
+            print("No prices were entered.")
+            return
+        code, count = update_prices(portfolio, prices)
+        if code != OK:
+            print(describe(code))
+            return
+        print(f"Set {count} price(s) in {portfolio.name}.")
+
+    def load_prices(self):
+        """PIERCY-05: Set prices from a CSV file."""
+        portfolio = self.choose()
+        print("The file needs the first row 'symbol,price', then one row "
+              "for each symbol, such as VUSA,82.50.")
+        print("Prices are plain numbers, with no currency sign.")
+        path = input("CSV file to load: ").strip()
+        code, count = load_prices_csv(portfolio, path)
+        if code != OK:
+            print(describe(code, "line"))
+            return
+        if count == 0:
+            print(f"The file has no prices for what {portfolio.name} holds.")
+            return
+        print(f"Set {count} price(s) in {portfolio.name} from {path}.")
+
     def view(self):
         """Show every portfolio and its holdings."""
         if not self.portfolios:
@@ -217,6 +276,9 @@ class PortfolioMenu:
                 print("  No holdings yet.")
             for holding in portfolio.holdings.values():
                 print(holding_line(holding))
+                if holding.symbol in portfolio.prices:
+                    print(f"    latest price "
+                          f"{portfolio.prices[holding.symbol]:,.2f}")
 
     def save(self):
         """PIERCY-03: Save every portfolio to a file."""

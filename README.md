@@ -31,6 +31,12 @@ Python does not need a separate compile step. Either:
 
 Type the number of an option and press Enter. Type `0` to go back or exit.
 
+### PIN login
+
+There is no PIN at first. To set one, choose **Investor profile**, then **Set or change my PIN**. The program then asks for it each time it starts, and three wrong PINs lock it for five minutes.
+
+If you forget your PIN, delete `pin.json` from the project folder and set a new one.
+
 ### Check risk over time
 
 Choose **Price alerts** (4), then **Risk measures for a product or portfolio** (5).
@@ -92,12 +98,15 @@ To measure one technique, use its folder in the second command.
 | `investment_assistant/calculators.py` | Investment calculators |
 | `investment_assistant/calculator_menu.py` | Text menu for the calculators |
 | `investment_assistant/profile_menu.py` | Text menu for the investor profile and risk |
-| `investment_assistant/portfolio.py` | PIERCY-01 to PIERCY-04: portfolios, holdings and saved files |
+| `investment_assistant/portfolio.py` | PIERCY-01 to PIERCY-05: portfolios, holdings and saved files |
 | `investment_assistant/portfolio_menu.py` | Text menu for portfolios |
 | `investment_assistant/profiles.py` | RHEMA-01: create a profile |
 | `investment_assistant/risk_tolerance.py` | RHEMA-02: risk questionnaire |
 | `investment_assistant/loss_capacity.py` | RHEMA-03: capacity for loss |
 | `investment_assistant/risk_profile.py` | RHEMA-04: final risk profile |
+| `investment_assistant/pin_login.py` | RHEMA-05: PIN checks, login and the saved PIN file |
+| `investment_assistant/pin_menu.py` | Prompts for setting a PIN and logging in |
+| `investment_assistant/profile_updates.py` | RHEMA-06: update a profile |
 | `investment_assistant/validation.py` | Number checks shared by these files |
 
 To add a section, write a function that opens it, then add its title and function to `SECTIONS` in `main.py`.

@@ -15,6 +15,8 @@ B8  outcome is "same cost"     test_b8         test_b8
 B9  outcome is "joint"         test_b8         test_b8
 B10 number of sales wrong      test_b10        test_b11
 B11 no tax to pay              test_b11        test_b11
+B12 number of dividends wrong  test_b12        test_b13
+B13 a band is taxed            test_b13        loop exit, same test
 """
 
 import io
@@ -104,6 +106,20 @@ class TestMenuBranches(unittest.TestCase):
             with self.subTest(received=received):
                 output = output_for(["5", "1", received, "1000", "0", "0"])
                 self.assertIn(expected, output)
+
+    def test_b12_true(self):
+        """Expected: 0 and 51 dividends are refused before any amounts."""
+        for number in ("0", "51"):
+            with self.subTest(number=number):
+                output = output_for(["6", number, "0"])
+                self.assertIn("Enter from 1 to 50 dividends.", output)
+
+    def test_b13(self):
+        """Expected: no band is shown for 500, and one for 2500."""
+        output = output_for(["6", "1", "500", "20000", "0"])
+        self.assertNotIn("Taxed at", output)
+        output = output_for(["6", "1", "2500", "20000", "0"])
+        self.assertIn("Taxed at 10.75%: £2,000.00", output)
 
 
 if __name__ == "__main__":
