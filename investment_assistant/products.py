@@ -1,6 +1,7 @@
 """Investment product management. All monetary inputs are in pounds."""
 
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
+from statistics import pstdev
 
 
 def _pounds(value):
@@ -164,8 +165,57 @@ def product_recommendations():
     """Reserved for product recommendations."""
 
 
-def risk_measures():
-    """Reserved for risk measures."""
+def risk_measures(values):
+    """Describe changes between equally spaced product or portfolio values.
+
+    Supply consecutive GBP prices or portfolio totals with no deposits or
+    withdrawals. Volatility is the population standard deviation of the
+    observed percentage returns. Drawdown measures the greatest percentage
+    drop from a previous peak. A final zero represents a complete loss.
+    """
+    if not isinstance(values, (list, tuple)):
+        raise ValueError("Supply a list or tuple of values.")
+    if len(values) < 2:
+        raise ValueError("At least two values are needed.")
+    previous = _pounds(values[0])
+    if previous is None or previous == 0:
+        raise ValueError("Start with a positive amount in whole pennies.")
+
+    def percentage(rate):
+        """Round in decimal before converting to a display value."""
+        try:
+            return float(round(rate * 100, 2))
+        except InvalidOperation as error:
+            raise ValueError("Percentage too large to display.") from error
+
+    peak = previous
+    max_drop = Decimal(0)
+    losses = 0
+    returns = []
+    for value in values[1:]:
+        if previous == 0:
+            raise ValueError("A zero can only be the last value.")
+        current = _pounds(value)
+        if current is None:
+            raise ValueError("Invalid price or portfolio total.")
+        change = (current - previous) / previous
+        returns.append(change)
+        if change < 0:
+            losses += 1
+        if current > peak:
+            peak = current
+        drop = (peak - current) / peak
+        if drop > max_drop:
+            max_drop = drop
+        previous = current
+
+    return {
+        "periods": len(returns),
+        "down_periods": losses,
+        "volatility_pct": percentage(pstdev(returns)),
+        "max_drawdown_pct": percentage(max_drop),
+        "worst_return_pct": percentage(min(returns)),
+    }
 
 
 def diversification_score():
