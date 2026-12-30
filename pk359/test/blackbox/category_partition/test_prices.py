@@ -119,7 +119,7 @@ LOAD_PRICES_CSV_FRAMES = [
     (1, True, {"Portfolio": "missing"}),
     (2, True, {"Path": "not text"}),
     (3, True, {"Path": "blank"}),
-    (4, True, {"Path": "not .csv"}),
+    (4, True, {"Path": "not csv"}),
     (5, True, {"Path": "missing file"}),
     (6, True, {"Path": "directory"}),
     (7, True, {"File": "empty"}),
@@ -128,22 +128,22 @@ LOAD_PRICES_CSV_FRAMES = [
     (10, True, {"File": "cannot be read"}),
     (11, True, {"Content": "has an error"}),
     (12, False,
-     {"Portfolio": "present", "Path": ".csv file", "File": "normal",
+     {"Portfolio": "present", "Path": "csv file", "File": "normal",
       "Content": "held symbols only"}),
     (13, False,
-     {"Portfolio": "present", "Path": ".csv file", "File": "normal",
+     {"Portfolio": "present", "Path": "csv file", "File": "normal",
       "Content": "unheld symbols only"}),
     (14, False,
-     {"Portfolio": "present", "Path": ".csv file", "File": "normal",
+     {"Portfolio": "present", "Path": "csv file", "File": "normal",
       "Content": "held and unheld symbols"}),
     (15, False,
-     {"Portfolio": "present", "Path": ".CSV file", "File": "normal",
+     {"Portfolio": "present", "Path": "CSV file", "File": "normal",
       "Content": "held symbols only"}),
     (16, False,
-     {"Portfolio": "present", "Path": ".CSV file", "File": "normal",
+     {"Portfolio": "present", "Path": "CSV file", "File": "normal",
       "Content": "unheld symbols only"}),
     (17, False,
-     {"Portfolio": "present", "Path": ".CSV file", "File": "normal",
+     {"Portfolio": "present", "Path": "CSV file", "File": "normal",
       "Content": "held and unheld symbols"}),
 ]
 # LOAD_PRICES_CSV-END
@@ -270,7 +270,7 @@ class TestCategoryPartition(unittest.TestCase):
                                     exist_ok=True)
                         path = {
                             "not text": None, "blank": "  ",
-                            "not .csv": write("a.txt", b"x"),
+                            "not csv": write("a.txt", b"x"),
                             "missing file": os.path.join(folder, "no.csv"),
                             "directory": os.path.join(folder, "d.csv"),
                         }[value]
@@ -278,7 +278,7 @@ class TestCategoryPartition(unittest.TestCase):
                         code = {
                             "not text": "PATH_INVALID",
                             "blank": "PATH_INVALID",
-                            "not .csv": "NOT_CSV_FILE",
+                            "not csv": "NOT_CSV_FILE",
                             "missing file": "NO_FILE",
                             "directory": "PATH_IS_DIRECTORY"}[value]
                     elif key == "File":
@@ -308,7 +308,7 @@ class TestCategoryPartition(unittest.TestCase):
                     self.assertEqual({}, portfolio.prices)
                 else:
                     name = "v.csv"
-                    if choices["Path"] == ".CSV file":
+                    if choices["Path"] == "CSV file":
                         name = "v.CSV"
                     data, count = content[choices["Content"]]
                     path = write(name, data)

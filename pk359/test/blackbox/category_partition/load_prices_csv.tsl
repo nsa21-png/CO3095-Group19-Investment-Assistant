@@ -12,7 +12,7 @@ Test Case 3  		<error>
 
 
 Test Case 4  		<error>
-   Path :  not .csv
+   Path :  not csv
 
 
 Test Case 5  		<error>
@@ -47,7 +47,7 @@ Test Case 12 		(Key = 2.6.5.2.)
 
    Portfolio   :  present
 
-   Path        :  .csv file
+   Path        :  csv file
 
    File        :  normal
 
@@ -59,7 +59,7 @@ Test Case 13 		(Key = 2.6.5.3.)
 
    Portfolio   :  present
 
-   Path        :  .csv file
+   Path        :  csv file
 
    File        :  normal
 
@@ -71,7 +71,7 @@ Test Case 14 		(Key = 2.6.5.4.)
 
    Portfolio   :  present
 
-   Path        :  .csv file
+   Path        :  csv file
 
    File        :  normal
 
@@ -83,7 +83,7 @@ Test Case 15 		(Key = 2.7.5.2.)
 
    Portfolio   :  present
 
-   Path        :  .CSV file
+   Path        :  CSV file
 
    File        :  normal
 
@@ -95,7 +95,7 @@ Test Case 16 		(Key = 2.7.5.3.)
 
    Portfolio   :  present
 
-   Path        :  .CSV file
+   Path        :  CSV file
 
    File        :  normal
 
@@ -107,7 +107,7 @@ Test Case 17 		(Key = 2.7.5.4.)
 
    Portfolio   :  present
 
-   Path        :  .CSV file
+   Path        :  CSV file
 
    File        :  normal
 
