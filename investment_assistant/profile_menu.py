@@ -1,6 +1,6 @@
 """Text menu for the investor profile and risk."""
 
-from investment_assistant import menu
+from investment_assistant import menu, pin_menu
 from investment_assistant.loss_capacity import assess_capacity
 from investment_assistant.profiles import create_profile
 from investment_assistant.risk_profile import final_risk_profile
@@ -30,6 +30,7 @@ class ProfileMenu:
             ("Answer the risk questionnaire", self.answer_questions),
             ("Check my capacity for loss", self.show_capacity),
             ("See my final risk profile", self.show_risk),
+            ("Set or change my PIN", pin_menu.set_pin),
         ])
 
     def profile(self):

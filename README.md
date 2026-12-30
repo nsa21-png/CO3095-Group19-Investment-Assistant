@@ -31,6 +31,12 @@ Python does not need a separate compile step. Either:
 
 Type the number of an option and press Enter. Type `0` to go back or exit.
 
+### PIN login
+
+There is no PIN at first. To set one, choose **Investor profile**, then **Set or change my PIN**. The program then asks for it each time it starts, and three wrong PINs lock it for five minutes.
+
+If you forget your PIN, delete `pin.json` from the project folder and set a new one.
+
 ## Run the tests
 
 Run these in the PyCharm Terminal, from the folder that contains `main.py`. Each member's tests are in a package named after their student ID.
@@ -88,6 +94,8 @@ To measure one technique, use its folder in the second command.
 | `investment_assistant/risk_tolerance.py` | RHEMA-02: risk questionnaire |
 | `investment_assistant/loss_capacity.py` | RHEMA-03: capacity for loss |
 | `investment_assistant/risk_profile.py` | RHEMA-04: final risk profile |
+| `investment_assistant/pin_login.py` | RHEMA-05: PIN checks, login and the saved PIN file |
+| `investment_assistant/pin_menu.py` | Prompts for setting a PIN and logging in |
 | `investment_assistant/validation.py` | Number checks shared by these files |
 
 To add a section, write a function that opens it, then add its title and function to `SECTIONS` in `main.py`.

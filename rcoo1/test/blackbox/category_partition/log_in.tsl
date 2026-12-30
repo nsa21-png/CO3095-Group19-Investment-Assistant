@@ -1,0 +1,15 @@
+# RHEMA-05 log_in: category partition specification
+
+PIN:
+    Right.
+    Wrong. [single]
+    Not text. [error]
+
+Earlier failures:
+    None.
+    Fewer than 3. [single]
+
+Lock:
+    Not locked.
+    Active. [single]
+    Finished. [single]

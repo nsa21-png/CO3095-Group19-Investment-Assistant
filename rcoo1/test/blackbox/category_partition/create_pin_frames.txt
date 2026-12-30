@@ -1,0 +1,42 @@
+
+Test Case 1  		<error>
+   PIN type :  Number
+
+
+Test Case 2  		<error>
+   PIN type :  Contains a letter
+
+
+Test Case 3  		<error>
+   PIN type :  Digits of another script
+
+
+Test Case 4  		<error>
+   PIN length :  Under 4
+
+
+Test Case 5  		<error>
+   PIN length :  Over 8
+
+
+Test Case 6  		<error>
+   PIN pattern :  Digit 3 times in a row
+
+
+Test Case 7  		<error>
+   PIN pattern :  Rising run
+
+
+Test Case 8  		<error>
+   PIN pattern :  Falling run
+
+
+Test Case 9  		<error>
+   Confirmation :  Different
+
+
+Test Case 10 		(Key = 1.1.1.1.)
+   PIN type     :  Digits as text
+   PIN length   :  4 to 8
+   PIN pattern  :  Mixed
+   Confirmation :  Same
