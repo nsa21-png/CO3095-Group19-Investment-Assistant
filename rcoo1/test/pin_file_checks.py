@@ -1,11 +1,13 @@
-"""Checks for load_pin shared by the test packages."""
+"""Checks for load_pin and unlock shared by the test packages."""
 
 import json
 import os
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from investment_assistant.pin_login import create_pin, load_pin
+from investment_assistant.pin_menu import unlock
 
 RECORD = create_pin("2580", "2580")
 
@@ -34,3 +36,10 @@ class PinFileTestCase(unittest.TestCase):
         self.write(data)
         with self.assertRaisesRegex(ValueError, "damaged"):
             load_pin(self.path)
+
+    def unlock(self, *pins):
+        """Type the PINs. Return the result and how many were asked for."""
+        with (patch("builtins.input", side_effect=pins) as typed,
+              patch("builtins.print")):
+            result = unlock(self.path)
+        return result, typed.call_count
