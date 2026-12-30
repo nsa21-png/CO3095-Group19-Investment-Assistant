@@ -1,11 +1,12 @@
 """Text menu for portfolios: create, add holdings, record transactions,
-set prices, view, save and load."""
+set prices, show performance, view, save and load."""
 
 from investment_assistant import menu
 from investment_assistant.portfolio import (
     ACCOUNT_TYPES, ASSET_TYPES, MAX_NAME_LENGTH, OK, SUPPORTED_CURRENCIES,
     TRANSACTION_TYPES, add_holding, apply_transaction, create_portfolio,
-    load_portfolios, load_prices_csv, save_portfolios, update_prices)
+    load_portfolios, load_prices_csv, portfolio_performance, save_portfolios,
+    update_prices)
 
 DEFAULT_FILE = "portfolios.json"
 
@@ -85,6 +86,7 @@ MESSAGES = {
     "CSV_NO_PRICES": "The file has a header row but no prices.",
     "TOO_MANY_ROWS": "The file has more than 1,000 prices.",
     "CSV_INVALID": "The file is not valid CSV.",
+    "EMPTY_PORTFOLIO": "This portfolio has no holdings yet.",
 }
 
 
@@ -111,6 +113,35 @@ def holding_line(holding):
             f"{holding.average_cost:,.2f}")
 
 
+def percent_text(value):
+    """Return a percentage with 2 decimal places, or n/a for None."""
+    return "n/a" if value is None else f"{value:,.2f}%"
+
+
+def performance_lines(name, report):
+    """Return the lines of text that show a performance report."""
+    lines = [f"{name} performance ({report['currency']})",
+             f"  {'Symbol':<13}{'Units':>10}{'Price':>11}{'Value':>13}"
+             f"{'Gain':>12}{'Gain %':>11}{'Weight':>8}"]
+    for row in report["rows"]:
+        mark = "" if row["priced"] else "*"
+        lines.append(
+            f"  {row['symbol'] + mark:<13}{row['quantity']:>10,.10g}"
+            f"{row['price']:>11,.2f}{row['value']:>13,.2f}"
+            f"{row['gain']:>12,.2f}{percent_text(row['gain_percent']):>11}"
+            f"{row['weight']:>7.1f}%")
+    lines.append(
+        f"Total cost {report['cost']:,.2f}, value {report['value']:,.2f}, "
+        f"gain {report['gain']:,.2f} ({percent_text(report['gain_percent'])})")
+    if report["best"]:
+        lines.append(
+            f"Best: {report['best']}. Worst: {report['worst']}.")
+    if report["unpriced"]:
+        lines.append("* No price set, so valued at cost: "
+                     + ", ".join(report["unpriced"]))
+    return lines
+
+
 class PortfolioMenu:
     """Menu actions, keeping the portfolios until the program closes."""
 
@@ -128,6 +159,7 @@ class PortfolioMenu:
             ("Record a transaction", self.record),
             ("Set prices by hand", self.set_prices),
             ("Load prices from a CSV file", self.load_prices),
+            ("Show performance", self.performance),
         ])
 
     def find(self, name):
@@ -263,6 +295,15 @@ class PortfolioMenu:
             print(f"The file has no prices for what {portfolio.name} holds.")
             return
         print(f"Set {count} price(s) in {portfolio.name} from {path}.")
+
+    def performance(self):
+        """PIERCY-06: Show the value and the gain or loss of a portfolio."""
+        portfolio = self.choose()
+        code, report = portfolio_performance(portfolio)
+        if code != OK:
+            print(describe(code))
+            return
+        print("\n".join(performance_lines(portfolio.name, report)))
 
     def view(self):
         """Show every portfolio and its holdings."""
