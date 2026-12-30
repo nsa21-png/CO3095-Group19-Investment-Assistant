@@ -69,6 +69,10 @@ def check_tree(test, function, count, concolic):
             if (function.__name__ == 'price_alerts'
                     and isinstance(expected, list)):
                 expected = [tuple(rule) for rule in expected]
+            # Store catalogue pairs so JSON keeps invalid numeric keys.
+            if (function.__name__ == 'product_recommendations'
+                    and args[0] is not None):
+                args[0] = dict(args[0])
             events.clear()
             for call in (function, traced):
                 if isinstance(expected, str):
