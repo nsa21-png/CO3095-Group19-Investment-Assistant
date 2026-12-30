@@ -24,7 +24,7 @@ The seed passes every check, so each new run negates one of them, from last to f
 | 2 | run 1 | C9 becomes true | `pin = "2580", confirmation = "2581"` | P9 | ValueError |
 | 3 | run 1 | C8 becomes true | `pin = "6543", confirmation = "6543"` | P8 | ValueError |
 | 4 | run 1 | C7 becomes true | `pin = "3456", confirmation = "3456"` | P7 | ValueError |
-| 5 | run 1 | C6 becomes true | `pin = "7777", confirmation = "7777"` | P6 | ValueError |
+| 5 | run 1 | C6 becomes true | `pin = "2888", confirmation = "2888"` | P6 | ValueError |
 | 6 | run 1 | C5 becomes true | `pin = "258025802", confirmation = "258025802"` | P5 | ValueError |
 | 7 | run 1 | C4 becomes true | `pin = "258", confirmation = "258"` | P4 | ValueError |
 | 8 | run 1 | C3 becomes true | `pin = "25a0", confirmation = "25a0"` | P3 | ValueError |
@@ -37,8 +37,8 @@ Run 1 followed P10, whose path condition is:
 
 ¬C1 ∧ … ∧ ¬C9
 
-Keep the constraints before C6 and negate C6, which is `len(set(pin)) == 1`:
+Keep the constraints before C6 and negate C6, which is true when a digit appears three times in a row:
 
 ¬C1 ∧ … ∧ ¬C5 ∧ C6
 
-So the PIN must be 4 to 8 digits that are all the same. The input `pin = "7777", confirmation = "7777"` satisfies this. It follows P6, and the function should raise ValueError.
+So the PIN must be 4 to 8 digits with one of them three times in a row. The input `pin = "2888", confirmation = "2888"` satisfies this. It follows P6, and the function should raise ValueError.

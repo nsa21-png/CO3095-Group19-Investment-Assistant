@@ -39,9 +39,9 @@ class CreatePinSymbolicPaths(FunctionTestCase):
             "4 to 8 digits", pin="258025802", confirmation="258025802"
         )
 
-    # P6: len(set(pin)) == 1
-    def test_06_one_repeated_digit(self):
-        self.check_error("repeat one digit", pin="7777", confirmation="7777")
+    # P6: a digit appears 3 times in a row
+    def test_06_digit_three_times_in_a_row(self):
+        self.check_error("3 times in a row", pin="2888", confirmation="2888")
 
     # P7: pin in "0123456789"
     def test_07_rising_run(self):
@@ -58,6 +58,44 @@ class CreatePinSymbolicPaths(FunctionTestCase):
     # P10: all nine decisions false
     def test_10_allowed_pin(self):
         self.check({"failed": 0, "locked_until": 0})
+
+    # L1: d1 == d2 and d2 == d3
+    def test_11_loop_path_l1(self):
+        self.check_error("3 times in a row", pin="5552", confirmation="5552")
+
+    # L2: d1 == d2 and d2 != d3 and d3 == d4
+    def test_12_loop_path_l2(self):
+        self.check(
+            {"failed": 0, "locked_until": 0}, pin="5522", confirmation="5522"
+        )
+
+    # L3: d1 == d2 and d2 != d3 and d3 != d4
+    def test_13_loop_path_l3(self):
+        self.check(
+            {"failed": 0, "locked_until": 0}, pin="5528", confirmation="5528"
+        )
+
+    # L4: d1 != d2 and d2 == d3 and d3 == d4
+    def test_14_loop_path_l4(self):
+        self.check_error("3 times in a row", pin="2555", confirmation="2555")
+
+    # L5: d1 != d2 and d2 == d3 and d3 != d4
+    def test_15_loop_path_l5(self):
+        self.check(
+            {"failed": 0, "locked_until": 0}, pin="2558", confirmation="2558"
+        )
+
+    # L6: d1 != d2 and d2 != d3 and d3 == d4
+    def test_16_loop_path_l6(self):
+        self.check(
+            {"failed": 0, "locked_until": 0}, pin="2855", confirmation="2855"
+        )
+
+    # L7: d1 != d2 and d2 != d3 and d3 != d4
+    def test_17_loop_path_l7(self):
+        self.check(
+            {"failed": 0, "locked_until": 0}, pin="2580", confirmation="2580"
+        )
 
 
 if __name__ == "__main__":

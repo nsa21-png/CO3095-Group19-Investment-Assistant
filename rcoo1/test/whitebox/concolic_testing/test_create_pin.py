@@ -34,8 +34,8 @@ class CreatePinConcolic(FunctionTestCase):
         self.check_error("run of digits", pin="3456", confirmation="3456")
 
     # Run 1 with C6 made true: path P6
-    def test_05_one_repeated_digit(self):
-        self.check_error("repeat one digit", pin="7777", confirmation="7777")
+    def test_05_digit_three_times_in_a_row(self):
+        self.check_error("3 times in a row", pin="2888", confirmation="2888")
 
     # Run 1 with C5 made true: path P5
     def test_06_pin_too_long(self):
