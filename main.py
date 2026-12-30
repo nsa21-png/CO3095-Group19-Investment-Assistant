@@ -1,7 +1,7 @@
 """Start the Financial Investment Assistant."""
 
 from investment_assistant import (
-    calculator_menu, menu, portfolio_menu, profile_menu)
+    calculator_menu, menu, pin_menu, portfolio_menu, profile_menu)
 from investment_assistant.product_menu import ProductMenu
 
 # Each section is a title and the function that opens it.
@@ -23,4 +23,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if pin_menu.unlock():
+        main()

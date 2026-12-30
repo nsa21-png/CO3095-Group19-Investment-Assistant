@@ -104,6 +104,12 @@ class ProfileMenuBranches(unittest.TestCase):
         self.assertEqual(set(profile_menu.RISK_REASONS), {
             "tolerance", "capacity", "both", "experience", "answers"})
 
+    def test_pin_option(self):
+        """RHEMA-05: The menu opens the PIN prompts."""
+        with patch.object(profile_menu.pin_menu, "set_pin") as set_pin:
+            self.run_with(self.menu.open, "6", "0")
+        set_pin.assert_called_once_with()
+
 
 if __name__ == "__main__":
     unittest.main()
