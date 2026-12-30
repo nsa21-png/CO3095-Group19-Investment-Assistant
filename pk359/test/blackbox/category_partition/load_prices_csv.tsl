@@ -1,0 +1,116 @@
+
+Test Case 1  		<error>
+   Portfolio :  missing
+
+
+Test Case 2  		<error>
+   Path :  not text
+
+
+Test Case 3  		<error>
+   Path :  blank
+
+
+Test Case 4  		<error>
+   Path :  not .csv
+
+
+Test Case 5  		<error>
+   Path :  missing file
+
+
+Test Case 6  		<error>
+   Path :  directory
+
+
+Test Case 7  		<error>
+   File :  empty
+
+
+Test Case 8  		<error>
+   File :  too large
+
+
+Test Case 9  		<error>
+   File :  not UTF-8
+
+
+Test Case 10  		<error>
+   File :  cannot be read
+
+
+Test Case 11  		<error>
+   Content :  has an error
+
+
+Test Case 12 		(Key = 2.6.5.2.)
+
+   Portfolio   :  present
+
+   Path        :  .csv file
+
+   File        :  normal
+
+   Content     :  held symbols only
+
+
+
+Test Case 13 		(Key = 2.6.5.3.)
+
+   Portfolio   :  present
+
+   Path        :  .csv file
+
+   File        :  normal
+
+   Content     :  unheld symbols only
+
+
+
+Test Case 14 		(Key = 2.6.5.4.)
+
+   Portfolio   :  present
+
+   Path        :  .csv file
+
+   File        :  normal
+
+   Content     :  held and unheld symbols
+
+
+
+Test Case 15 		(Key = 2.7.5.2.)
+
+   Portfolio   :  present
+
+   Path        :  .CSV file
+
+   File        :  normal
+
+   Content     :  held symbols only
+
+
+
+Test Case 16 		(Key = 2.7.5.3.)
+
+   Portfolio   :  present
+
+   Path        :  .CSV file
+
+   File        :  normal
+
+   Content     :  unheld symbols only
+
+
+
+Test Case 17 		(Key = 2.7.5.4.)
+
+   Portfolio   :  present
+
+   Path        :  .CSV file
+
+   File        :  normal
+
+   Content     :  held and unheld symbols
+
+
