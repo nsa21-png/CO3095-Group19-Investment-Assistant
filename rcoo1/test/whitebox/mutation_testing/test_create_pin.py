@@ -7,7 +7,7 @@ ROR relational, COR conditional and AOR arithmetic operator replacement,
 UOI unary operator insertion, SVR scalar variable replacement and
 ABS absolute value insertion or removal.
 
-Mutation score for these mutants = 8 killed / 8 = 100%.
+Mutation score for these mutants = 10 killed / 10 = 100%.
 
 Tool: unittest.
 """
@@ -50,11 +50,11 @@ class CreatePinMutants(FunctionTestCase):
 
     def test_04_ror(self):
         self.check_killed(
-            "len(set(pin)) == 1",
-            "len(set(pin)) == 2",
-            "repeat one digit",
-            pin="7777",
-            confirmation="7777",
+            "repeats > MAX_REPEATS",
+            "repeats >= MAX_REPEATS",
+            {"failed": 0, "locked_until": 0},
+            pin="1122",
+            confirmation="1122",
         )
 
     def test_05_cor(self):
@@ -83,6 +83,22 @@ class CreatePinMutants(FunctionTestCase):
     def test_08_svr(self):
         self.check_killed(
             '"failed": 0', '"failed": 1', {"failed": 0, "locked_until": 0}
+        )
+
+    def test_09_ror(self):
+        self.check_killed(
+            "digit == previous",
+            "digit != previous",
+            {"failed": 0, "locked_until": 0},
+        )
+
+    def test_10_aor(self):
+        self.check_killed(
+            "repeats + 1",
+            "repeats - 1",
+            "3 times in a row",
+            pin="1112",
+            confirmation="1112",
         )
 
 

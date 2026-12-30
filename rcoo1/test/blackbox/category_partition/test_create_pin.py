@@ -39,9 +39,9 @@ class CreatePinCategories(FunctionTestCase):
             "4 to 8 digits", pin="1470369258", confirmation="1470369258"
         )
 
-    # Frame 6 <error>. PIN pattern: One repeated digit
-    def test_06_pin_pattern_one_repeated_digit(self):
-        self.check_error("repeat one digit", pin="5555", confirmation="5555")
+    # Frame 6 <error>. PIN pattern: Digit 3 times in a row
+    def test_06_pin_pattern_digit_3_times_in_a_row(self):
+        self.check_error("3 times in a row", pin="5558", confirmation="5558")
 
     # Frame 7 <error>. PIN pattern: Rising run
     def test_07_pin_pattern_rising_run(self):

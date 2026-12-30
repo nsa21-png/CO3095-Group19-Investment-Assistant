@@ -54,18 +54,24 @@ class CreatePinBoundaries(FunctionTestCase):
             {"failed": 0, "locked_until": 0}, pin="1235", confirmation="1235"
         )
 
-    def test_08_repeat_broken_at_the_end(self):
-        self.check(
-            {"failed": 0, "locked_until": 0}, pin="1112", confirmation="1112"
-        )
-
-    def test_09_run_past_nine(self):
+    def test_08_run_past_nine(self):
         self.check(
             {"failed": 0, "locked_until": 0}, pin="7890", confirmation="7890"
         )
 
-    def test_10_last_run_before_nine(self):
+    def test_09_last_run_before_nine(self):
         self.check_error("run of digits", pin="6789", confirmation="6789")
+
+    def test_10_digit_twice_in_a_row(self):
+        self.check(
+            {"failed": 0, "locked_until": 0}, pin="1122", confirmation="1122"
+        )
+
+    def test_11_digit_three_times_in_a_row(self):
+        self.check_error("3 times in a row", pin="1112", confirmation="1112")
+
+    def test_12_digit_four_times_in_a_row(self):
+        self.check_error("3 times in a row", pin="1111", confirmation="1111")
 
 
 if __name__ == "__main__":

@@ -29,9 +29,9 @@ class CreatePinBranches(FunctionTestCase):
     def test_03_pin_too_short(self):
         self.check_error("4 to 8 digits", pin="258", confirmation="258")
 
-    # Condition: len(set(pin)) == 1
-    def test_04_one_repeated_digit(self):
-        self.check_error("repeat one digit", pin="7777", confirmation="7777")
+    # Condition: any(a == b == c for a, b, c in zip(pin, pin[1:], pin[2:]))
+    def test_04_digit_three_times_in_a_row(self):
+        self.check_error("3 times in a row", pin="2888", confirmation="2888")
 
     # Condition: pin in "0123456789"
     def test_05_rising_run(self):

@@ -56,7 +56,7 @@ class CreatePinPartitions(FunctionTestCase):
 
     def test_10_invalid_repeated_digit(self):
         self.check_error(
-            "repeat one digit", pin="000000", confirmation="000000"
+            "3 times in a row", pin="000000", confirmation="000000"
         )
 
     def test_11_invalid_rising_run(self):

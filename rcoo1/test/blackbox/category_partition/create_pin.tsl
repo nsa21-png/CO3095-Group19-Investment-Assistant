@@ -13,7 +13,7 @@ PIN length:
 
 PIN pattern:
     Mixed.
-    One repeated digit. [error]
+    Digit 3 times in a row. [error]
     Rising run. [error]
     Falling run. [error]
 

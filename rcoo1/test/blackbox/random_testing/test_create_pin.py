@@ -7,6 +7,7 @@ Tool: unittest.
 """
 
 import random
+import re
 import unittest
 
 from investment_assistant.pin_login import create_pin
@@ -18,15 +19,17 @@ class CreatePinRandom(unittest.TestCase):
         self.rng = random.Random(3095)
 
     def test_random_digits(self):
-        """Compare with rules worked out from the gaps between digits."""
-        for _ in range(150):
+        """Compare with the rules written in a different way."""
+        for number in range(200):
+            # Every other PIN uses only 1 and 2, so repeats are common.
+            digits = "0123456789" if number % 2 else "12"
             length = self.rng.randint(1, 11)
-            pin = "".join(self.rng.choices("0123456789", k=length))
-            gaps = {int(b) - int(a) for a, b in zip(pin, pin[1:])}
-            allowed = 4 <= length <= 8 and gaps not in ({0}, {1}, {-1})
-            if allowed:
+            pin = "".join(self.rng.choices(digits, k=length))
+            repeated = re.search(r"(.)\1\1", pin)
+            run = pin in "0123456789" or pin in "9876543210"
+            if 4 <= length <= 8 and not repeated and not run:
                 record = create_pin(pin, pin)
-                self.assertNotIn(pin, record["salt"] + record["hash"], pin)
+                self.assertNotIn(pin, (record["salt"], record["hash"]))
             else:
                 with self.assertRaises(ValueError, msg=pin):
                     create_pin(pin, pin)

@@ -11,6 +11,7 @@ import os
 
 MIN_LENGTH = 4
 MAX_LENGTH = 8
+MAX_REPEATS = 2
 MAX_ATTEMPTS = 3
 LOCK_SECONDS = 300
 HASH_ROUNDS = 100_000
@@ -28,8 +29,8 @@ def create_pin(pin, confirmation):
     """Check a new PIN and return the record to save.
 
     Args:
-        pin: 4 to 8 digits as text. It cannot be one repeated digit, such
-            as 1111, or a run, such as 1234 or 4321.
+        pin: 4 to 8 digits as text. It cannot have the same digit three
+            times in a row, such as 1112, or be a run, such as 1234 or 4321.
         confirmation: The same PIN typed again.
 
     Returns:
@@ -44,8 +45,11 @@ def create_pin(pin, confirmation):
         raise ValueError("PIN must contain only digits.")
     if len(pin) < MIN_LENGTH or len(pin) > MAX_LENGTH:
         raise ValueError("PIN must have 4 to 8 digits.")
-    if len(set(pin)) == 1:
-        raise ValueError("PIN cannot repeat one digit.")
+    repeats = 1
+    for previous, digit in zip(pin, pin[1:]):
+        repeats = repeats + 1 if digit == previous else 1
+        if repeats > MAX_REPEATS:
+            raise ValueError("PIN cannot have a digit 3 times in a row.")
     if pin in DIGITS or pin in DIGITS[::-1]:
         raise ValueError("PIN cannot be a run of digits.")
     if pin != confirmation:

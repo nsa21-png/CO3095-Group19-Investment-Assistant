@@ -20,7 +20,7 @@ Test Case 5  		<error>
 
 
 Test Case 6  		<error>
-   PIN pattern :  One repeated digit
+   PIN pattern :  Digit 3 times in a row
 
 
 Test Case 7  		<error>
