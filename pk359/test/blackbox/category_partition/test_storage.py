@@ -114,7 +114,7 @@ SAVE_PORTFOLIOS_FRAMES = [
 LOAD_PORTFOLIOS_FRAMES = [
     (1, True, {"Path": "not text"}),
     (2, True, {"Path": "blank"}),
-    (3, True, {"Path": "not .json"}),
+    (3, True, {"Path": "not json"}),
     (4, True, {"Path": "missing file"}),
     (5, True, {"Path": "directory"}),
     (6, True, {"File": "empty"}),
@@ -124,14 +124,14 @@ LOAD_PORTFOLIOS_FRAMES = [
     (10, True, {"Content": "whitespace only"}),
     (11, True, {"Content": "not JSON"}),
     (12, True, {"Content": "newer version"}),
-    (13, False, {"Path": ".json file", "File": "normal", "Content": "none"}),
-    (14, False, {"Path": ".json file", "File": "normal", "Content": "one"}),
+    (13, False, {"Path": "json file", "File": "normal", "Content": "none"}),
+    (14, False, {"Path": "json file", "File": "normal", "Content": "one"}),
     (15, False,
-     {"Path": ".json file", "File": "normal", "Content": "several"}),
-    (16, False, {"Path": ".JSON file", "File": "normal", "Content": "none"}),
-    (17, False, {"Path": ".JSON file", "File": "normal", "Content": "one"}),
+     {"Path": "json file", "File": "normal", "Content": "several"}),
+    (16, False, {"Path": "JSON file", "File": "normal", "Content": "none"}),
+    (17, False, {"Path": "JSON file", "File": "normal", "Content": "one"}),
     (18, False,
-     {"Path": ".JSON file", "File": "normal", "Content": "several"}),
+     {"Path": "JSON file", "File": "normal", "Content": "several"}),
 ]
 # LOAD_PORTFOLIOS-END
 
@@ -188,11 +188,11 @@ SAVE_ERRORS = {
 }
 HOLDING_COUNTS = {"none": 0, "one": 1, "fifty": 50}
 
-LOAD_DEFAULT = {"Path": ".json file", "File": "normal", "Content": "one"}
+LOAD_DEFAULT = {"Path": "json file", "File": "normal", "Content": "one"}
 LOAD_ERRORS = {
     ("Path", "not text"): "PATH_INVALID",
     ("Path", "blank"): "PATH_INVALID",
-    ("Path", "not .json"): "NOT_JSON_FILE",
+    ("Path", "not json"): "NOT_JSON_FILE",
     ("Path", "missing file"): "NO_FILE",
     ("Path", "directory"): "PATH_IS_DIRECTORY",
     ("File", "empty"): "EMPTY_FILE",
@@ -407,8 +407,8 @@ class TestLoadFrames(unittest.TestCase):
             elif path_choice == "missing file":
                 path = os.path.join(folder, "saved.json")
             elif path_choice != "not text":
-                name = {"not .json": "saved.txt", ".json file": "saved.json",
-                        ".JSON file": "SAVED.JSON"}[path_choice]
+                name = {"not json": "saved.txt", "json file": "saved.json",
+                        "JSON file": "SAVED.JSON"}[path_choice]
                 path = os.path.join(folder, name)
                 with open(path, "wb") as handle:
                     handle.write(data)
