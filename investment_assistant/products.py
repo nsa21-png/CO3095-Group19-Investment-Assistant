@@ -270,8 +270,46 @@ def diversification_score():
     """Reserved for diversification score."""
 
 
-def portfolio_risk_sustainability():
-    """Reserved for portfolio risk sustainability."""
+def portfolio_risk_sustainability(holdings, risk_profile):
+    """Compare current holding values with the classroom risk allocation.
+
+    Holdings are (asset type, current value) pairs. Cash and bonds score 0,
+    funds and ETFs 1, stocks/shares 2 and crypto 3. The profile's example
+    mix defines the maximum weighted score. This is an allocation proxy,
+    not a prediction of losses or a measure of individual security risk.
+    """
+    mix = recommended_asset_mix(risk_profile)
+    if not isinstance(holdings, (list, tuple)):
+        raise ValueError("Supply a list or tuple of holdings.")
+    weights = {"cash": 0, "bond": 0, "fund": 1, "etf": 1,
+               "stock": 2, "share": 2, "crypto": 3}
+    total = Decimal(0)
+    weighted = Decimal(0)
+    for holding in holdings:
+        if not isinstance(holding, (list, tuple)) or len(holding) != 2:
+            raise ValueError("Supply asset type and current value.")
+        kind, value = holding
+        if not isinstance(kind, str) or kind not in weights:
+            raise ValueError("Unknown asset type.")
+        amount = _pounds(value)
+        if amount is None:
+            raise ValueError("Invalid holding value.")
+        if amount == 0:
+            continue
+        total += amount
+        weighted += amount * weights[kind]
+    if total == 0:
+        raise ValueError("Portfolio must have a positive value.")
+    target = sum(weights[kind] * percent
+                 for kind, percent in mix["percentages"].items())
+    score = weighted * 100 / total
+    suitable = score <= target
+    if suitable:
+        status = "within_profile"
+    else:
+        status = "above_profile"
+    return {"level": mix["level"], "score": float(round(score, 2)),
+            "limit": target, "suitable": suitable, "status": status}
 
 
 def portfolio_text_report():
