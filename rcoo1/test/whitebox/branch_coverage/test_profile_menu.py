@@ -226,6 +226,33 @@ class ProfileMenuBranches(unittest.TestCase):
         self.run_with(
             self.menu.add_goal, "House", target, "0", years, "high")
 
+    # RHEMA-09: investment readiness
+
+    def test_ready_to_invest(self):
+        self.create_profile()
+        text = self.run_with(self.menu.show_readiness, "0", "5000", "10")
+        self.assertIn("Investment readiness: ready", text)
+        self.assertIn("Savings above a 6 month safety net: £8,000.00", text)
+        self.assertNotIn("Fix first", text)
+
+    def test_not_ready_to_invest(self):
+        self.create_profile()
+        text = self.run_with(self.menu.show_readiness, "500", "10000", "10")
+        self.assertIn("Investment readiness: not ready", text)
+        self.assertIn("Fix first: Pay off your high-interest debt", text)
+        self.assertIn("Think about: Keeping 6 months", text)
+
+    def test_readiness_counts_the_goals(self):
+        self.create_profile()
+        self.run_with(self.menu.add_goal, "Car", "9000", "8000", "2", "high")
+        text = self.run_with(self.menu.show_readiness, "0", "1000", "10")
+        self.assertIn("Investment readiness: nearly ready", text)
+        self.assertIn("Savings above a 6 month safety net: £0.00", text)
+
+    def test_readiness_without_profile(self):
+        with self.assertRaisesRegex(ValueError, "Create an investor"):
+            self.menu.show_readiness()
+
 
 if __name__ == "__main__":
     unittest.main()
