@@ -5,6 +5,7 @@ They are not tax or investment advice.
 """
 
 import csv
+import datetime
 import io
 import json
 import math
@@ -33,6 +34,11 @@ MAX_FILE_BYTES = 1_000_000
 
 SYMBOL_PATTERN = re.compile(r"[A-Z0-9.\-]{1,12}")
 PRICE_PATTERN = re.compile(r"[0-9]+(?:\.[0-9]+)?")
+DATE_PATTERN = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+TAX_YEAR_PATTERN = re.compile(r"([0-9]{4})(?:[/-]([0-9]{2}))?")
+TAX_EVENT_TYPES = ("sell", "dividend")
+MIN_YEAR = 2000
+MAX_YEAR = 2100
 
 
 @dataclass
@@ -57,6 +63,7 @@ class Portfolio:
     base_currency: str
     holdings: dict = field(default_factory=dict)
     prices: dict = field(default_factory=dict)
+    transactions: list = field(default_factory=list)
 
 
 def is_positive_number(value):
@@ -706,8 +713,168 @@ def portfolio_performance(portfolio):
     }
 
 
+def parse_date(text):
+    """Check a date written as YYYY-MM-DD (user story #16).
+
+    Spaces around the date are ignored. The date must be a real date in the
+    years 2000 to 2100.
+    Returns (code, date): code is "OK" or "DATE_INVALID", and date is the
+    trimmed text, or None when there is an error.
+    """
+    if not isinstance(text, str):
+        return "DATE_INVALID", None
+    text = text.strip()
+    if not DATE_PATTERN.fullmatch(text):
+        return "DATE_INVALID", None
+    year, month, day = int(text[:4]), int(text[5:7]), int(text[8:])
+    if year < MIN_YEAR or year > MAX_YEAR:
+        return "DATE_INVALID", None
+    try:
+        datetime.date(year, month, day)
+    except ValueError:
+        return "DATE_INVALID", None
+    return OK, text
+
+
+def parse_tax_year(value):
+    """Work out the dates of a UK tax year (user story #16).
+
+    A tax year runs from 6 April to 5 April. It is given as the year that it
+    starts in, as a whole number (2026) or as text: "2026", "2026/27" or
+    "2026-27". When the second year is written it must be the next one. The
+    starting year must be from 2000 to 2100.
+    Returns (code, span): code is "OK" or "TAX_YEAR_INVALID". The span is
+    (label, start, end), such as ("2026/27", "2026-04-06", "2027-04-05"),
+    or None when there is an error.
+    """
+    if isinstance(value, bool):
+        return "TAX_YEAR_INVALID", None
+    if isinstance(value, str):
+        match = TAX_YEAR_PATTERN.fullmatch(value.strip())
+        if match is None:
+            return "TAX_YEAR_INVALID", None
+        year = int(match.group(1))
+        if (match.group(2) is not None
+                and int(match.group(2)) != (year + 1) % 100):
+            return "TAX_YEAR_INVALID", None
+    elif isinstance(value, int):
+        year = value
+    else:
+        return "TAX_YEAR_INVALID", None
+    if year < MIN_YEAR or year > MAX_YEAR:
+        return "TAX_YEAR_INVALID", None
+    label = f"{year}/{(year + 1) % 100:02d}"
+    return OK, (label, f"{year}-04-06", f"{year + 1}-04-05")
+
+
+def record_dated_transaction(portfolio, transaction):
+    """Record a sale or a dividend with its date (user story #16).
+
+    The tax-year report needs to know when a sale or a dividend happened, so
+    these two are recorded here. transaction is a dict like the one that
+    apply_transaction takes, with these fields as well:
+      type   "sell" or "dividend" only (other types have no date to keep)
+      date   YYYY-MM-DD, a real date in the years 2000 to 2100
+      price  for a sale: the price per unit that it sold for, in the
+             portfolio currency, above 0
+    The sale or dividend is applied to the portfolio by apply_transaction.
+    Only when that works is a record added to portfolio.transactions. The
+    record of a sale keeps the quantity, the price and the average cost per
+    unit at the time. The record of a dividend keeps the amount. When there
+    is an error nothing changes. The records are not saved in the file.
+    Returns (code, holding): code is "OK" or an error code, and holding is
+    the holding that changed, or None when there is an error.
+    """
+    if portfolio is None:
+        return "NO_PORTFOLIO", None
+    if not isinstance(transaction, dict):
+        return "TRANSACTION_INVALID", None
+    kind = transaction.get("type")
+    if isinstance(kind, str):
+        kind = kind.strip().lower()
+    if kind not in TAX_EVENT_TYPES:
+        return "TYPE_NOT_DATED", None
+    code, date = parse_date(transaction.get("date"))
+    if code != OK:
+        return code, None
+    price = transaction.get("price")
+    if kind == "sell" and (not is_finite_number(price) or price <= 0):
+        return "PRICE_INVALID", None
+    code, asset = find_holding(portfolio, transaction.get("symbol"))
+    if code != OK:
+        return code, None
+    code, holding = apply_transaction(portfolio, transaction)
+    if code != OK:
+        return code, None
+    record = {"date": date, "type": kind, "symbol": asset.symbol}
+    if kind == "sell":
+        record["quantity"] = round(transaction["quantity"], 8)
+        record["price"] = price
+        record["cost"] = asset.average_cost
+    else:
+        record["amount"] = round(transaction["amount"], 8)
+    portfolio.transactions.append(record)
+    return OK, holding
+
+
 def tax_year_report(portfolio, tax_year):
-    """Report realised gains and dividends for a tax year (user story #16)."""
+    """Report realised gains and dividends for a tax year (user story #16).
+
+    Uses the sales and dividends that record_dated_transaction kept, whose
+    date falls from 6 April to 5 April of the tax year (see
+    parse_tax_year for how the year is given). For each sale the gain is
+    the proceeds minus the cost, which is the quantity sold times the
+    average cost per unit at the time. Money is rounded to 2 decimal places.
+    The totals add up the rounded rows. Sales are listed by date and then
+    symbol, and so are dividends.
+    Returns (code, report). The code is "NO_PORTFOLIO", "TAX_YEAR_INVALID"
+    or "NO_ACTIVITY" (no sale and no dividend in that year), with None as the
+    report, or "OK". The report has the tax_year label, start and end dates,
+    currency, account_type, taxable (False for ISA, SIPP and JISA accounts),
+    sales, dividends, gains, losses (as a positive number), net_gain and
+    dividend_total.
+    """
+    if portfolio is None:
+        return "NO_PORTFOLIO", None
+    code, span = parse_tax_year(tax_year)
+    if code != OK:
+        return code, None
+    label, start, end = span
+    sales, dividends = [], []
+    gains = losses = 0.0
+    for event in portfolio.transactions:
+        if event["date"] < start or event["date"] > end:
+            continue
+        if event["type"] == "sell":
+            proceeds = round(event["price"] * event["quantity"], 2)
+            cost = round(event["cost"] * event["quantity"], 2)
+            gain = round(proceeds - cost, 2)
+            sales.append({
+                "date": event["date"], "symbol": event["symbol"],
+                "quantity": event["quantity"], "price": event["price"],
+                "proceeds": proceeds, "cost": cost, "gain": gain})
+            if gain > 0:
+                gains += gain
+            elif gain < 0:
+                losses -= gain
+        elif event["type"] == "dividend":
+            dividends.append({
+                "date": event["date"], "symbol": event["symbol"],
+                "amount": round(event["amount"], 2)})
+    if not sales and not dividends:
+        return "NO_ACTIVITY", None
+    sales.sort(key=lambda row: (row["date"], row["symbol"]))
+    dividends.sort(key=lambda row: (row["date"], row["symbol"]))
+    return OK, {
+        "tax_year": label, "start": start, "end": end,
+        "currency": portfolio.base_currency,
+        "account_type": portfolio.account_type,
+        "taxable": portfolio.account_type not in WRAPPER_ACCOUNTS,
+        "sales": sales, "dividends": dividends,
+        "gains": round(gains, 2), "losses": round(losses, 2),
+        "net_gain": round(gains - losses, 2),
+        "dividend_total": round(sum(row["amount"] for row in dividends), 2),
+    }
 
 
 def detect_imbalance(portfolio, targets):

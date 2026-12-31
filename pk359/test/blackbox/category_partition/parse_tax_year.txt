@@ -1,0 +1,24 @@
+# TSL specification for parse_tax_year (PIERCY-07)
+
+Parameters:
+
+  Value:
+    not text or a number.        [error]
+    true or false.               [error]
+    whole number.
+    year as text.                [property text]
+    pair with slash.             [property text]  [property pair]
+    pair with dash.              [property text]  [property pair]
+
+  Spaces:
+    none.                        [if text]
+    around it.                   [if text]
+
+  Second year:
+    the next year.               [if pair]
+    another year.                [if pair]
+
+  Start year:
+    too early.
+    in range.
+    too late.

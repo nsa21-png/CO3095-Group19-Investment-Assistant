@@ -1,0 +1,636 @@
+
+Test Case 1  		<error>
+   Portfolio :  missing
+
+
+Test Case 2  		<error>
+   Transaction :  not a dict
+
+
+Test Case 3  		<error>
+   Type :  another type
+
+
+Test Case 4 		(Key = 2.2.2.1.1.1.1.)
+
+   Portfolio   :  present
+
+   Transaction :  a dict
+
+   Type        :  sell
+
+   Date        :  a real date
+
+   Price       :  above 0
+
+   Symbol      :  held
+
+   Quantity    :  within the units held
+
+
+
+Test Case 5 		(Key = 2.2.2.1.1.1.2.)
+
+   Portfolio   :  present
+
+   Transaction :  a dict
+
+   Type        :  sell
+
+   Date        :  a real date
+
+   Price       :  above 0
+
+   Symbol      :  held
+
+   Quantity    :  more than the units held
+
+
+
+Test Case 6 		(Key = 2.2.2.1.1.2.1.)
+
+   Portfolio   :  present
+
+   Transaction :  a dict
+
+   Type        :  sell
+
+   Date        :  a real date
+
+   Price       :  above 0
+
+   Symbol      :  not held
+
+   Quantity    :  within the units held
+
+
+
+Test Case 7 		(Key = 2.2.2.1.1.2.2.)
+
+   Portfolio   :  present
+
+   Transaction :  a dict
+
+   Type        :  sell
+
+   Date        :  a real date
+
+   Price       :  above 0
+
+   Symbol      :  not held
+
+   Quantity    :  more than the units held
+
+
+
+Test Case 8 		(Key = 2.2.2.1.2.1.1.)
+
+   Portfolio   :  present
+
+   Transaction :  a dict
+
+   Type        :  sell
+
+   Date        :  a real date
+
+   Price       :  0 or less
+
+   Symbol      :  held
+
+   Quantity    :  within the units held
+
+
+
+Test Case 9 		(Key = 2.2.2.1.2.1.2.)
+
+   Portfolio   :  present
+
+   Transaction :  a dict
+
+   Type        :  sell
+
+   Date        :  a real date
+
+   Price       :  0 or less
+
+   Symbol      :  held
+
+   Quantity    :  more than the units held
+
+
+
+Test Case 10 		(Key = 2.2.2.1.2.2.1.)
+
+   Portfolio   :  present
+
+   Transaction :  a dict
+
+   Type        :  sell
+
+   Date        :  a real date
+
+   Price       :  0 or less
+
+   Symbol      :  not held
+
+   Quantity    :  within the units held
+
+
+
+Test Case 11 		(Key = 2.2.2.1.2.2.2.)
+
+   Portfolio   :  present
+
+   Transaction :  a dict
+
+   Type        :  sell
+
+   Date        :  a real date
+
+   Price       :  0 or less
+
+   Symbol      :  not held
+
+   Quantity    :  more than the units held
+
+
+
+Test Case 12 		(Key = 2.2.2.1.3.1.1.)
+
+   Portfolio   :  present
+
+   Transaction :  a dict
+
+   Type        :  sell
+
+   Date        :  a real date
+
+   Price       :  not a number
+
+   Symbol      :  held
+
+   Quantity    :  within the units held
+
+
+
+Test Case 13 		(Key = 2.2.2.1.3.1.2.)
+
+   Portfolio   :  present
+
+   Transaction :  a dict
+
+   Type        :  sell
+
+   Date        :  a real date
+
+   Price       :  not a number
+
+   Symbol      :  held
+
+   Quantity    :  more than the units held
+
+
+
+Test Case 14 		(Key = 2.2.2.1.3.2.1.)
+
+   Portfolio   :  present
+
+   Transaction :  a dict
+
+   Type        :  sell
+
+   Date        :  a real date
+
+   Price       :  not a number
+
+   Symbol      :  not held
+
+   Quantity    :  within the units held
+
+
+
+Test Case 15 		(Key = 2.2.2.1.3.2.2.)
+
+   Portfolio   :  present
+
+   Transaction :  a dict
+
+   Type        :  sell
+
+   Date        :  a real date
+
+   Price       :  not a number
+
+   Symbol      :  not held
+
+   Quantity    :  more than the units held
+
+
+
+Test Case 16 		(Key = 2.2.2.2.1.1.1.)
+
+   Portfolio   :  present
+
+   Transaction :  a dict
+
+   Type        :  sell
+
+   Date        :  not a real date
+
+   Price       :  above 0
+
+   Symbol      :  held
+
+   Quantity    :  within the units held
+
+
+
+Test Case 17 		(Key = 2.2.2.2.1.1.2.)
+
+   Portfolio   :  present
+
+   Transaction :  a dict
+
+   Type        :  sell
+
+   Date        :  not a real date
+
+   Price       :  above 0
+
+   Symbol      :  held
+
+   Quantity    :  more than the units held
+
+
+
+Test Case 18 		(Key = 2.2.2.2.1.2.1.)
+
+   Portfolio   :  present
+
+   Transaction :  a dict
+
+   Type        :  sell
+
+   Date        :  not a real date
+
+   Price       :  above 0
+
+   Symbol      :  not held
+
+   Quantity    :  within the units held
+
+
+
+Test Case 19 		(Key = 2.2.2.2.1.2.2.)
+
+   Portfolio   :  present
+
+   Transaction :  a dict
+
+   Type        :  sell
+
+   Date        :  not a real date
+
+   Price       :  above 0
+
+   Symbol      :  not held
+
+   Quantity    :  more than the units held
+
+
+
+Test Case 20 		(Key = 2.2.2.2.2.1.1.)
+
+   Portfolio   :  present
+
+   Transaction :  a dict
+
+   Type        :  sell
+
+   Date        :  not a real date
+
+   Price       :  0 or less
+
+   Symbol      :  held
+
+   Quantity    :  within the units held
+
+
+
+Test Case 21 		(Key = 2.2.2.2.2.1.2.)
+
+   Portfolio   :  present
+
+   Transaction :  a dict
+
+   Type        :  sell
+
+   Date        :  not a real date
+
+   Price       :  0 or less
+
+   Symbol      :  held
+
+   Quantity    :  more than the units held
+
+
+
+Test Case 22 		(Key = 2.2.2.2.2.2.1.)
+
+   Portfolio   :  present
+
+   Transaction :  a dict
+
+   Type        :  sell
+
+   Date        :  not a real date
+
+   Price       :  0 or less
+
+   Symbol      :  not held
+
+   Quantity    :  within the units held
+
+
+
+Test Case 23 		(Key = 2.2.2.2.2.2.2.)
+
+   Portfolio   :  present
+
+   Transaction :  a dict
+
+   Type        :  sell
+
+   Date        :  not a real date
+
+   Price       :  0 or less
+
+   Symbol      :  not held
+
+   Quantity    :  more than the units held
+
+
+
+Test Case 24 		(Key = 2.2.2.2.3.1.1.)
+
+   Portfolio   :  present
+
+   Transaction :  a dict
+
+   Type        :  sell
+
+   Date        :  not a real date
+
+   Price       :  not a number
+
+   Symbol      :  held
+
+   Quantity    :  within the units held
+
+
+
+Test Case 25 		(Key = 2.2.2.2.3.1.2.)
+
+   Portfolio   :  present
+
+   Transaction :  a dict
+
+   Type        :  sell
+
+   Date        :  not a real date
+
+   Price       :  not a number
+
+   Symbol      :  held
+
+   Quantity    :  more than the units held
+
+
+
+Test Case 26 		(Key = 2.2.2.2.3.2.1.)
+
+   Portfolio   :  present
+
+   Transaction :  a dict
+
+   Type        :  sell
+
+   Date        :  not a real date
+
+   Price       :  not a number
+
+   Symbol      :  not held
+
+   Quantity    :  within the units held
+
+
+
+Test Case 27 		(Key = 2.2.2.2.3.2.2.)
+
+   Portfolio   :  present
+
+   Transaction :  a dict
+
+   Type        :  sell
+
+   Date        :  not a real date
+
+   Price       :  not a number
+
+   Symbol      :  not held
+
+   Quantity    :  more than the units held
+
+
+
+Test Case 28 		(Key = 2.2.3.1.1.1.)
+
+   Portfolio   :  present
+
+   Transaction :  a dict
+
+   Type        :  dividend
+
+   Date        :  a real date
+
+   Symbol      :  held
+
+   Amount      :  above 0
+
+
+
+Test Case 29 		(Key = 2.2.3.1.1.2.)
+
+   Portfolio   :  present
+
+   Transaction :  a dict
+
+   Type        :  dividend
+
+   Date        :  a real date
+
+   Symbol      :  held
+
+   Amount      :  0
+
+
+
+Test Case 30 		(Key = 2.2.3.1.2.1.)
+
+   Portfolio   :  present
+
+   Transaction :  a dict
+
+   Type        :  dividend
+
+   Date        :  a real date
+
+   Symbol      :  not held
+
+   Amount      :  above 0
+
+
+
+Test Case 31 		(Key = 2.2.3.1.2.2.)
+
+   Portfolio   :  present
+
+   Transaction :  a dict
+
+   Type        :  dividend
+
+   Date        :  a real date
+
+   Symbol      :  not held
+
+   Amount      :  0
+
+
+
+Test Case 32 		(Key = 2.2.3.1.3.1.)
+
+   Portfolio   :  present
+
+   Transaction :  a dict
+
+   Type        :  dividend
+
+   Date        :  a real date
+
+   Symbol      :  the cash holding
+
+   Amount      :  above 0
+
+
+
+Test Case 33 		(Key = 2.2.3.1.3.2.)
+
+   Portfolio   :  present
+
+   Transaction :  a dict
+
+   Type        :  dividend
+
+   Date        :  a real date
+
+   Symbol      :  the cash holding
+
+   Amount      :  0
+
+
+
+Test Case 34 		(Key = 2.2.3.2.1.1.)
+
+   Portfolio   :  present
+
+   Transaction :  a dict
+
+   Type        :  dividend
+
+   Date        :  not a real date
+
+   Symbol      :  held
+
+   Amount      :  above 0
+
+
+
+Test Case 35 		(Key = 2.2.3.2.1.2.)
+
+   Portfolio   :  present
+
+   Transaction :  a dict
+
+   Type        :  dividend
+
+   Date        :  not a real date
+
+   Symbol      :  held
+
+   Amount      :  0
+
+
+
+Test Case 36 		(Key = 2.2.3.2.2.1.)
+
+   Portfolio   :  present
+
+   Transaction :  a dict
+
+   Type        :  dividend
+
+   Date        :  not a real date
+
+   Symbol      :  not held
+
+   Amount      :  above 0
+
+
+
+Test Case 37 		(Key = 2.2.3.2.2.2.)
+
+   Portfolio   :  present
+
+   Transaction :  a dict
+
+   Type        :  dividend
+
+   Date        :  not a real date
+
+   Symbol      :  not held
+
+   Amount      :  0
+
+
+
+Test Case 38 		(Key = 2.2.3.2.3.1.)
+
+   Portfolio   :  present
+
+   Transaction :  a dict
+
+   Type        :  dividend
+
+   Date        :  not a real date
+
+   Symbol      :  the cash holding
+
+   Amount      :  above 0
+
+
+
+Test Case 39 		(Key = 2.2.3.2.3.2.)
+
+   Portfolio   :  present
+
+   Transaction :  a dict
+
+   Type        :  dividend
+
+   Date        :  not a real date
+
+   Symbol      :  the cash holding
+
+   Amount      :  0
+
+

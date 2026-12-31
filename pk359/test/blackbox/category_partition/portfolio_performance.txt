@@ -13,7 +13,7 @@ Parameters:
 
   Prices:
     set for all.                 [property priced]
-    set for some.                [property priced]  [if several]
+    set for some.                [if several]  [property priced]
     not set.
 
   Market:
