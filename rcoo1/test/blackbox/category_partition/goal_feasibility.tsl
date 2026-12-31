@@ -1,0 +1,30 @@
+# RHEMA-08 goal_feasibility: category partition specification
+
+Amount saved:
+    None.
+    Some. [single]
+
+Deadline:
+    5 years or more.
+    Under 5 years. [single]
+
+Planned saving:
+    Enough.
+    Too little. [single]
+    None. [single]
+    More than affordable. [error]
+    Negative. [error]
+    Not a number. [error]
+
+Affordable saving:
+    Reaches target in time.
+    Reaches target later. [single]
+    Never reaches target. [single]
+    Not a number. [error]
+
+Growth:
+    0.
+    Above 0 with 5 years or more. [single]
+    Above 0 with under 5 years. [single]
+    Above 20. [error]
+    Negative. [error]

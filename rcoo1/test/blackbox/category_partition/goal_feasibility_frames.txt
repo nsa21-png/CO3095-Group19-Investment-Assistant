@@ -1,0 +1,63 @@
+
+Test Case 1  		<single>
+   Amount saved :  Some
+
+
+Test Case 2  		<single>
+   Deadline :  Under 5 years
+
+
+Test Case 3  		<single>
+   Planned saving :  Too little
+
+
+Test Case 4  		<single>
+   Planned saving :  None
+
+
+Test Case 5  		<error>
+   Planned saving :  More than affordable
+
+
+Test Case 6  		<error>
+   Planned saving :  Negative
+
+
+Test Case 7  		<error>
+   Planned saving :  Not a number
+
+
+Test Case 8  		<single>
+   Affordable saving :  Reaches target later
+
+
+Test Case 9  		<single>
+   Affordable saving :  Never reaches target
+
+
+Test Case 10 		<error>
+   Affordable saving :  Not a number
+
+
+Test Case 11 		<single>
+   Growth :  Above 0 with 5 years or more
+
+
+Test Case 12 		<single>
+   Growth :  Above 0 with under 5 years
+
+
+Test Case 13 		<error>
+   Growth :  Above 20
+
+
+Test Case 14 		<error>
+   Growth :  Negative
+
+
+Test Case 15 		(Key = 1.1.1.1.1.)
+   Amount saved      :  None
+   Deadline          :  5 years or more
+   Planned saving    :  Enough
+   Affordable saving :  Reaches target in time
+   Growth            :  0
