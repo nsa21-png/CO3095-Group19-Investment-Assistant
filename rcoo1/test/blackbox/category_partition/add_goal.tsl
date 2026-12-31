@@ -1,0 +1,34 @@
+# RHEMA-07 add_goal: category partition specification
+
+Existing goals:
+    1 to 9.
+    None. [single]
+    10. [error]
+
+Name:
+    New name.
+    Already used. [error]
+    Blank. [error]
+    Over 40 characters. [error]
+
+Target:
+    Above zero.
+    Zero. [error]
+    Negative. [error]
+    Not a number. [error]
+
+Saved:
+    Below target.
+    Zero. [single]
+    Target or more. [error]
+
+Years:
+    1 to 50.
+    Outside 1 to 50. [error]
+    Not whole. [error]
+
+Priority:
+    Medium.
+    High. [single]
+    Low. [single]
+    Unknown. [error]

@@ -1,0 +1,68 @@
+
+Test Case 1  		<single>
+   Existing goals :  None
+
+
+Test Case 2  		<error>
+   Existing goals :  10
+
+
+Test Case 3  		<error>
+   Name :  Already used
+
+
+Test Case 4  		<error>
+   Name :  Blank
+
+
+Test Case 5  		<error>
+   Name :  Over 40 characters
+
+
+Test Case 6  		<error>
+   Target :  Zero
+
+
+Test Case 7  		<error>
+   Target :  Negative
+
+
+Test Case 8  		<error>
+   Target :  Not a number
+
+
+Test Case 9  		<single>
+   Saved :  Zero
+
+
+Test Case 10 		<error>
+   Saved :  Target or more
+
+
+Test Case 11 		<error>
+   Years :  Outside 1 to 50
+
+
+Test Case 12 		<error>
+   Years :  Not whole
+
+
+Test Case 13 		<single>
+   Priority :  High
+
+
+Test Case 14 		<single>
+   Priority :  Low
+
+
+Test Case 15 		<error>
+   Priority :  Unknown
+
+
+Test Case 16 		(Key = 1.1.1.1.1.1.)
+   Existing goals :  1 to 9
+   Name           :  New name
+   Target         :  Above zero
+   Saved          :  Below target
+   Years          :  1 to 50
+   Priority       :  Medium
