@@ -2,6 +2,7 @@
 set prices, show performance, view, save and load."""
 
 from investment_assistant import menu
+from investment_assistant.products import diversification_score
 from investment_assistant.portfolio import (
     ACCOUNT_TYPES, ASSET_TYPES, MAX_NAME_LENGTH, OK, SUPPORTED_CURRENCIES,
     TRANSACTION_TYPES, add_holding, apply_transaction, create_portfolio,
@@ -160,6 +161,7 @@ class PortfolioMenu:
             ("Set prices by hand", self.set_prices),
             ("Load prices from a CSV file", self.load_prices),
             ("Show performance", self.performance),
+            ("Diversification score", self.diversification),
         ])
 
     def find(self, name):
@@ -304,6 +306,27 @@ class PortfolioMenu:
             print(describe(code))
             return
         print("\n".join(performance_lines(portfolio.name, report)))
+
+    def diversification(self):
+        """Score the same holdings and prices used on the performance screen."""
+        portfolio = self.choose()
+        code, report = portfolio_performance(portfolio)
+        if code != OK:
+            raise ValueError(describe(code))
+        result = diversification_score(report["rows"])
+        print(f"Diversification score for {portfolio.name}  "
+              f"{result['score']:.2f}/100")
+        print(f"Symbols with positive value  {result['symbols']}")
+        print(f"Largest holding  {result['largest_symbol']}  "
+              f"{result['largest_pct']:.2f}%")
+        if result["concentrated"]:
+            print("Concentration warning. One symbol exceeds half the value "
+                  "before rounding.")
+        else:
+            print("No single symbol holds more than half the value.")
+        if report["unpriced"]:
+            print("Valued at cost: " + ", ".join(report["unpriced"]))
+        print("Higher scores mean a wider spread of value across symbols.")
 
     def view(self):
         """Show every portfolio and its holdings."""
