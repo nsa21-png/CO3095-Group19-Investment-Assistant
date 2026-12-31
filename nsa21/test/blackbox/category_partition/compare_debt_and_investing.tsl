@@ -1,0 +1,148 @@
+
+----------------------------------------
+  TSLgenerator
+
+  (C) University of California Irvine,
+      and Oregon State University, 2001
+----------------------------------------
+
+Test Case 1  		<error>
+   Debt :  zero or less
+
+
+Test Case 2  		<error>
+   Debt interest :  below 0
+
+
+Test Case 3  		<error>
+   Debt interest :  above 100
+
+
+Test Case 4  		<single>
+   Debt interest :  zero
+
+
+Test Case 5  		<error>
+   Normal payment :  negative
+
+
+Test Case 6  		<single>
+   Normal payment :  zero
+
+
+Test Case 7  		<error>
+   Spare money :  zero or less
+
+
+Test Case 8  		<error>
+   Growth :  at or below -100
+
+
+Test Case 9  		<error>
+   Growth :  above 100
+
+
+Test Case 10 		<single>
+   Growth :  negative
+
+
+Test Case 11 		<error>
+   Years :  below 1
+
+
+Test Case 12 		<error>
+   Years :  above 60
+
+
+Test Case 13 		(Key = 2.4.3.2.4.3.1.)
+   Debt           :  above zero
+   Debt interest  :  lower than the growth
+   Normal payment :  positive
+   Spare money    :  above zero
+   Growth         :  zero or more
+   Years          :  from 1 to 60
+   Debt cleared   :  by both options
+
+
+Test Case 14 		(Key = 2.4.3.2.4.3.2.)
+   Debt           :  above zero
+   Debt interest  :  lower than the growth
+   Normal payment :  positive
+   Spare money    :  above zero
+   Growth         :  zero or more
+   Years          :  from 1 to 60
+   Debt cleared   :  only when it is paid first
+
+
+Test Case 15 		(Key = 2.4.3.2.4.3.3.)
+   Debt           :  above zero
+   Debt interest  :  lower than the growth
+   Normal payment :  positive
+   Spare money    :  above zero
+   Growth         :  zero or more
+   Years          :  from 1 to 60
+   Debt cleared   :  by neither option
+
+
+Test Case 16 		(Key = 2.5.3.2.4.3.1.)
+   Debt           :  above zero
+   Debt interest  :  same as the growth
+   Normal payment :  positive
+   Spare money    :  above zero
+   Growth         :  zero or more
+   Years          :  from 1 to 60
+   Debt cleared   :  by both options
+
+
+Test Case 17 		(Key = 2.5.3.2.4.3.2.)
+   Debt           :  above zero
+   Debt interest  :  same as the growth
+   Normal payment :  positive
+   Spare money    :  above zero
+   Growth         :  zero or more
+   Years          :  from 1 to 60
+   Debt cleared   :  only when it is paid first
+
+
+Test Case 18 		(Key = 2.5.3.2.4.3.3.)
+   Debt           :  above zero
+   Debt interest  :  same as the growth
+   Normal payment :  positive
+   Spare money    :  above zero
+   Growth         :  zero or more
+   Years          :  from 1 to 60
+   Debt cleared   :  by neither option
+
+
+Test Case 19 		(Key = 2.6.3.2.4.3.1.)
+   Debt           :  above zero
+   Debt interest  :  higher than the growth
+   Normal payment :  positive
+   Spare money    :  above zero
+   Growth         :  zero or more
+   Years          :  from 1 to 60
+   Debt cleared   :  by both options
+
+
+Test Case 20 		(Key = 2.6.3.2.4.3.2.)
+   Debt           :  above zero
+   Debt interest  :  higher than the growth
+   Normal payment :  positive
+   Spare money    :  above zero
+   Growth         :  zero or more
+   Years          :  from 1 to 60
+   Debt cleared   :  only when it is paid first
+
+
+Test Case 21 		(Key = 2.6.3.2.4.3.3.)
+   Debt           :  above zero
+   Debt interest  :  higher than the growth
+   Normal payment :  positive
+   Spare money    :  above zero
+   Growth         :  zero or more
+   Years          :  from 1 to 60
+   Debt cleared   :  by neither option
+
+
+	21 test frames generated and written to the standard output
+

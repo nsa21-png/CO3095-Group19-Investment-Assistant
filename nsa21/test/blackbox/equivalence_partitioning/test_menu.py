@@ -97,6 +97,15 @@ class TestMenu(unittest.TestCase):
         self.assertIn("falls below £22,000.00 at age 77.", output)
         self.assertIn("lowest yearly income would be £12,000.00.", output)
 
+    def test_debt_or_invest(self):
+        """EP1 and EP7: expected £874.05 better to pay off the debt."""
+        _, output = run_with(
+            ["1", "8", "5000", "20", "150", "100", "5", "5", "0", "0"],
+            main.main)
+        self.assertIn("Pay off debt first: £9,654.85 "
+                      "(debt cleared in month 25)", output)
+        self.assertIn("Better option: pay off debt, by £874.05.", output)
+
     def test_refused_value(self):
         """EP8: expected a message, then the menu again."""
         _, output = run_with(

@@ -18,6 +18,7 @@ B11 no tax to pay              test_b11        test_b11
 B12 number of dividends wrong  test_b12        test_b13
 B13 a band is taxed            test_b13        loop exit, same test
 B14 income is never short      test_b14        test_b14
+B15 advice is no difference    test_b15        test_b15
 """
 
 import io
@@ -130,6 +131,16 @@ class TestMenuBranches(unittest.TestCase):
             with self.subTest(savings=savings):
                 output = output_for(["7", "66", "67", savings, "0", "0",
                                      "22000", "12000", "0"])
+                self.assertIn(expected, output)
+
+    def test_b15(self):
+        """Expected: a clear winner, then no difference, still in debt."""
+        cases = [("30", "Better option: pay off debt"),
+                 ("0", "still in debt)\nBoth options come out about the")]
+        for debt_rate, expected in cases:
+            with self.subTest(debt_rate=debt_rate):
+                output = output_for(["8", "9000", debt_rate, "100", "100",
+                                     "0", "1", "0"])
                 self.assertIn(expected, output)
 
 
