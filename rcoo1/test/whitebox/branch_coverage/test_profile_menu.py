@@ -160,6 +160,28 @@ class ProfileMenuBranches(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Create an investor"):
             self.menu.update()
 
+    # RHEMA-07: financial goals
+
+    def test_goals_are_added_and_shown_in_order(self):
+        text = self.run_with(self.menu.add_goal, "Car", "3000", "500", "2",
+                             " LOW ")
+        self.assertEqual(text, "Goal added. Still to save: £2,500.00")
+        self.run_with(self.menu.add_goal, "House", "20000", "0", "5", "high")
+        text = self.run_with(self.menu.view_goals)
+        self.assertIn("1. House (high priority)", text)
+        self.assertIn("2. Car (low priority)", text)
+        self.assertIn("Saved £500.00 of £3,000.00", text)
+        self.assertIn("Years left: 2", text)
+
+    def test_rejected_goal_is_not_added(self):
+        with self.assertRaisesRegex(ValueError, "Priority must be"):
+            self.run_with(self.menu.add_goal, "Car", "3000", "0", "2", "top")
+        self.assertEqual(self.menu.user["goals"], [])
+
+    def test_view_without_goals(self):
+        with self.assertRaisesRegex(ValueError, "Add a financial goal"):
+            self.menu.view_goals()
+
 
 if __name__ == "__main__":
     unittest.main()

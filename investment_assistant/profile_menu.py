@@ -1,6 +1,7 @@
-"""Text menu for the investor profile and risk."""
+"""Text menu for the investor profile, risk and goals."""
 
 from investment_assistant import menu, pin_menu
+from investment_assistant.goals import add_goal
 from investment_assistant.loss_capacity import assess_capacity
 from investment_assistant.profile_updates import update_profile
 from investment_assistant.profiles import create_profile
@@ -31,7 +32,8 @@ class ProfileMenu:
     """Menu actions, keeping the answers until the program closes."""
 
     def __init__(self):
-        self.user = {"profile": None, "tolerance": None, "capacity": None}
+        self.user = {"profile": None, "tolerance": None, "capacity": None,
+                     "goals": []}
 
     def open(self):
         """Show the investor profile menu."""
@@ -43,6 +45,8 @@ class ProfileMenu:
             ("See my final risk profile", self.show_risk),
             ("Set or change my PIN", pin_menu.set_pin),
             ("Update investor profile", self.update),
+            ("Add a financial goal", self.add_goal),
+            ("View my goals", self.view_goals),
         ])
 
     def profile(self):
@@ -146,6 +150,28 @@ class ProfileMenu:
         risk = self.final_risk()
         print(f"\nFinal risk profile: {risk['level']}")
         print(RISK_REASONS[risk["limited_by"]])
+
+    def add_goal(self):
+        """RHEMA-07: Ask for a goal and add it to the list."""
+        result = add_goal(
+            self.user["goals"],
+            input("Goal name: "),
+            menu.read_number("Amount needed (£): "),
+            menu.read_number("Already saved (£): "),
+            menu.read_number("Years until the deadline: ", int),
+            input("Priority (high/medium/low): ").strip().lower())
+        self.user["goals"] = result["goals"]
+        print(f"Goal added. Still to save: £{result['remaining']:,.2f}")
+
+    def view_goals(self):
+        """RHEMA-07: Show the goals, most important first."""
+        if not self.user["goals"]:
+            raise ValueError("Add a financial goal first.")
+        for number, goal in enumerate(self.user["goals"], start=1):
+            print(f"\n{number}. {goal['name']} ({goal['priority']} priority)")
+            print(f"   Saved £{goal['saved']:,.2f} of "
+                  f"£{goal['target']:,.2f}")
+            print(f"   Years left: {goal['years']}")
 
 
 PROFILE_MENU = ProfileMenu()
