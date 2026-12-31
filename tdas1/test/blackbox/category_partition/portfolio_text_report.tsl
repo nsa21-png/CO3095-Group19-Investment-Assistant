@@ -1,0 +1,195 @@
+Test Case 1 (Key = 1.1.)
+   Portfolio state    : Invalid
+   Export destination : No export
+
+Test Case 2 (Key = 1.2.)
+   Portfolio state    : Invalid
+   Export destination : Valid text file
+
+Test Case 3 (Key = 1.3.)
+   Portfolio state    : Invalid
+   Export destination : Non-string path
+
+Test Case 4 (Key = 1.4.)
+   Portfolio state    : Invalid
+   Export destination : Blank path
+
+Test Case 5 (Key = 1.5.)
+   Portfolio state    : Invalid
+   Export destination : Invalid extension
+
+Test Case 6 (Key = 1.6.)
+   Portfolio state    : Invalid
+   Export destination : Existing file
+
+Test Case 7 (Key = 1.7.)
+   Portfolio state    : Invalid
+   Export destination : Missing directory
+
+Test Case 8 (Key = 2.1.)
+   Portfolio state    : Empty
+   Export destination : No export
+
+Test Case 9 (Key = 2.2.)
+   Portfolio state    : Empty
+   Export destination : Valid text file
+
+Test Case 10 (Key = 2.3.)
+   Portfolio state    : Empty
+   Export destination : Non-string path
+
+Test Case 11 (Key = 2.4.)
+   Portfolio state    : Empty
+   Export destination : Blank path
+
+Test Case 12 (Key = 2.5.)
+   Portfolio state    : Empty
+   Export destination : Invalid extension
+
+Test Case 13 (Key = 2.6.)
+   Portfolio state    : Empty
+   Export destination : Existing file
+
+Test Case 14 (Key = 2.7.)
+   Portfolio state    : Empty
+   Export destination : Missing directory
+
+Test Case 15 (Key = 3.1.)
+   Portfolio state    : Priced
+   Export destination : No export
+
+Test Case 16 (Key = 3.2.)
+   Portfolio state    : Priced
+   Export destination : Valid text file
+
+Test Case 17 (Key = 3.3.)
+   Portfolio state    : Priced
+   Export destination : Non-string path
+
+Test Case 18 (Key = 3.4.)
+   Portfolio state    : Priced
+   Export destination : Blank path
+
+Test Case 19 (Key = 3.5.)
+   Portfolio state    : Priced
+   Export destination : Invalid extension
+
+Test Case 20 (Key = 3.6.)
+   Portfolio state    : Priced
+   Export destination : Existing file
+
+Test Case 21 (Key = 3.7.)
+   Portfolio state    : Priced
+   Export destination : Missing directory
+
+Test Case 22 (Key = 4.1.)
+   Portfolio state    : Unpriced
+   Export destination : No export
+
+Test Case 23 (Key = 4.2.)
+   Portfolio state    : Unpriced
+   Export destination : Valid text file
+
+Test Case 24 (Key = 4.3.)
+   Portfolio state    : Unpriced
+   Export destination : Non-string path
+
+Test Case 25 (Key = 4.4.)
+   Portfolio state    : Unpriced
+   Export destination : Blank path
+
+Test Case 26 (Key = 4.5.)
+   Portfolio state    : Unpriced
+   Export destination : Invalid extension
+
+Test Case 27 (Key = 4.6.)
+   Portfolio state    : Unpriced
+   Export destination : Existing file
+
+Test Case 28 (Key = 4.7.)
+   Portfolio state    : Unpriced
+   Export destination : Missing directory
+
+Test Case 29 (Key = 5.1.)
+   Portfolio state    : Zero value
+   Export destination : No export
+
+Test Case 30 (Key = 5.2.)
+   Portfolio state    : Zero value
+   Export destination : Valid text file
+
+Test Case 31 (Key = 5.3.)
+   Portfolio state    : Zero value
+   Export destination : Non-string path
+
+Test Case 32 (Key = 5.4.)
+   Portfolio state    : Zero value
+   Export destination : Blank path
+
+Test Case 33 (Key = 5.5.)
+   Portfolio state    : Zero value
+   Export destination : Invalid extension
+
+Test Case 34 (Key = 5.6.)
+   Portfolio state    : Zero value
+   Export destination : Existing file
+
+Test Case 35 (Key = 5.7.)
+   Portfolio state    : Zero value
+   Export destination : Missing directory
+
+Test Case 36 (Key = 6.1.)
+   Portfolio state    : Mixed holdings
+   Export destination : No export
+
+Test Case 37 (Key = 6.2.)
+   Portfolio state    : Mixed holdings
+   Export destination : Valid text file
+
+Test Case 38 (Key = 6.3.)
+   Portfolio state    : Mixed holdings
+   Export destination : Non-string path
+
+Test Case 39 (Key = 6.4.)
+   Portfolio state    : Mixed holdings
+   Export destination : Blank path
+
+Test Case 40 (Key = 6.5.)
+   Portfolio state    : Mixed holdings
+   Export destination : Invalid extension
+
+Test Case 41 (Key = 6.6.)
+   Portfolio state    : Mixed holdings
+   Export destination : Existing file
+
+Test Case 42 (Key = 6.7.)
+   Portfolio state    : Mixed holdings
+   Export destination : Missing directory
+
+Test Case 43 (Key = 7.1.)
+   Portfolio state    : Two priced holdings
+   Export destination : No export
+
+Test Case 44 (Key = 7.2.)
+   Portfolio state    : Two priced holdings
+   Export destination : Valid text file
+
+Test Case 45 (Key = 7.3.)
+   Portfolio state    : Two priced holdings
+   Export destination : Non-string path
+
+Test Case 46 (Key = 7.4.)
+   Portfolio state    : Two priced holdings
+   Export destination : Blank path
+
+Test Case 47 (Key = 7.5.)
+   Portfolio state    : Two priced holdings
+   Export destination : Invalid extension
+
+Test Case 48 (Key = 7.6.)
+   Portfolio state    : Two priced holdings
+   Export destination : Existing file
+
+Test Case 49 (Key = 7.7.)
+   Portfolio state    : Two priced holdings
+   Export destination : Missing directory

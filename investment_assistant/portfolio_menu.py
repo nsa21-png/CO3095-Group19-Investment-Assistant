@@ -201,6 +201,7 @@ class PortfolioMenu:
             ("Show performance", self.performance),
             ("Record a sale or dividend with a date", self.record_dated),
             ("Show a tax-year report", self.tax_report),
+            ("Portfolio text report", self.text_report),
         ])
 
     def find(self, name):
@@ -379,6 +380,28 @@ class PortfolioMenu:
             print(describe(code))
             return
         print("\n".join(tax_report_lines(portfolio.name, report)))
+
+    def text_report(self):
+        """DAVID-09: Display and optionally save a portfolio report."""
+        from investment_assistant.products import portfolio_text_report
+
+        portfolio = self.choose()
+        print(portfolio_text_report(portfolio))
+
+        path = input(
+            "Save as .txt file (Enter to skip): "
+        ).strip()
+
+        if not path:
+            return
+
+        try:
+            portfolio_text_report(portfolio, path)
+        except ValueError as error:
+            print(error)
+            return
+
+        print(f"Report saved to {path}.")
 
     def view(self):
         """Show every portfolio and its holdings."""

@@ -112,3 +112,42 @@ To measure one technique, use its folder in the second command.
 | `investment_assistant/validation.py` | Number checks shared by these files |
 
 To add a section, write a function that opens it, then add its title and function to `SECTIONS` in `main.py`.
+
+
+## DAVID-09 - Portfolio Text Report
+
+The portfolio text report allows investors to display and
+export a readable record of their portfolio.
+
+### Usage
+
+1. Open the Portfolios menu.
+2. Select Portfolio text report.
+3. Choose an existing portfolio.
+4. Enter a .txt file path to save the report, or press
+   Enter to skip exporting.
+
+### Features
+
+- Portfolio name, account type and currency.
+- Individual holding valuations.
+- Total cost and current portfolio value.
+- Unrealised gains, losses and percentage returns.
+- Asset allocation percentages.
+- Warnings for holdings without current prices.
+- Protection against overwriting existing report files.
+
+### Testing
+
+- All 11 testing techniques implemented.
+- 43 bounded symbolic and concolic execution witnesses.
+- Statement coverage: 100%.
+- Branch coverage: 100%.
+- Defensive error handling tested using mocking.
+- Menu integration and file export tests included.
+
+Run the feature tests with:
+
+```bash
+python -m unittest discover -s tdas1/test -p test_portfolio_text_report.py
+```

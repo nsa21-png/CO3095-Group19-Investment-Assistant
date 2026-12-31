@@ -1,0 +1,21 @@
+# DAVID-09: Portfolio text report
+
+Parameters:
+
+Portfolio state:
+    Invalid.
+    Empty.
+    Priced.
+    Unpriced.
+    Zero value.
+    Mixed holdings.
+    Two priced holdings.
+
+Export destination:
+    No export.
+    Valid text file.
+    Non-string path.
+    Blank path.
+    Invalid extension.
+    Existing file.
+    Missing directory.
