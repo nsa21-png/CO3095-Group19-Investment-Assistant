@@ -1,0 +1,32 @@
+# TSL specification for tax_year_report (PIERCY-07)
+
+Parameters:
+
+  Portfolio:
+    missing.                     [error]
+    present.
+
+  Tax year:
+    not valid.                   [error]
+    valid.
+
+  Account:
+    GIA.
+    ISA.
+
+  Records:
+    none kept.
+    outside the year only.
+    some in the year.            [property active]
+
+  Sales:
+    none.                        [if active]
+    a gain.                      [if active]  [property sales]
+    a loss.                      [if active]  [property sales]
+    no gain or loss.             [if active]  [property sales]
+    a gain and a loss.           [if active]  [property sales]
+
+  Dividends:
+    none.                        [if sales]
+    one.                         [if active]
+    several.                     [if active]

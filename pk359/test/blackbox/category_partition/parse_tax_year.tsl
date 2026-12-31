@@ -1,0 +1,380 @@
+
+Test Case 1  		<error>
+   Value :  not text or a number
+
+
+Test Case 2  		<error>
+   Value :  true or false
+
+
+Test Case 3 		(Key = 3.1.)
+
+   Value       :  whole number
+
+   Start year  :  too early
+
+
+
+Test Case 4 		(Key = 3.2.)
+
+   Value       :  whole number
+
+   Start year  :  in range
+
+
+
+Test Case 5 		(Key = 3.3.)
+
+   Value       :  whole number
+
+   Start year  :  too late
+
+
+
+Test Case 6 		(Key = 4.1.1.)
+
+   Value       :  year as text
+
+   Spaces      :  none
+
+   Start year  :  too early
+
+
+
+Test Case 7 		(Key = 4.1.2.)
+
+   Value       :  year as text
+
+   Spaces      :  none
+
+   Start year  :  in range
+
+
+
+Test Case 8 		(Key = 4.1.3.)
+
+   Value       :  year as text
+
+   Spaces      :  none
+
+   Start year  :  too late
+
+
+
+Test Case 9 		(Key = 4.2.1.)
+
+   Value       :  year as text
+
+   Spaces      :  around it
+
+   Start year  :  too early
+
+
+
+Test Case 10 		(Key = 4.2.2.)
+
+   Value       :  year as text
+
+   Spaces      :  around it
+
+   Start year  :  in range
+
+
+
+Test Case 11 		(Key = 4.2.3.)
+
+   Value       :  year as text
+
+   Spaces      :  around it
+
+   Start year  :  too late
+
+
+
+Test Case 12 		(Key = 5.1.1.1.)
+
+   Value       :  pair with slash
+
+   Spaces      :  none
+
+   Second year :  the next year
+
+   Start year  :  too early
+
+
+
+Test Case 13 		(Key = 5.1.1.2.)
+
+   Value       :  pair with slash
+
+   Spaces      :  none
+
+   Second year :  the next year
+
+   Start year  :  in range
+
+
+
+Test Case 14 		(Key = 5.1.1.3.)
+
+   Value       :  pair with slash
+
+   Spaces      :  none
+
+   Second year :  the next year
+
+   Start year  :  too late
+
+
+
+Test Case 15 		(Key = 5.1.2.1.)
+
+   Value       :  pair with slash
+
+   Spaces      :  none
+
+   Second year :  another year
+
+   Start year  :  too early
+
+
+
+Test Case 16 		(Key = 5.1.2.2.)
+
+   Value       :  pair with slash
+
+   Spaces      :  none
+
+   Second year :  another year
+
+   Start year  :  in range
+
+
+
+Test Case 17 		(Key = 5.1.2.3.)
+
+   Value       :  pair with slash
+
+   Spaces      :  none
+
+   Second year :  another year
+
+   Start year  :  too late
+
+
+
+Test Case 18 		(Key = 5.2.1.1.)
+
+   Value       :  pair with slash
+
+   Spaces      :  around it
+
+   Second year :  the next year
+
+   Start year  :  too early
+
+
+
+Test Case 19 		(Key = 5.2.1.2.)
+
+   Value       :  pair with slash
+
+   Spaces      :  around it
+
+   Second year :  the next year
+
+   Start year  :  in range
+
+
+
+Test Case 20 		(Key = 5.2.1.3.)
+
+   Value       :  pair with slash
+
+   Spaces      :  around it
+
+   Second year :  the next year
+
+   Start year  :  too late
+
+
+
+Test Case 21 		(Key = 5.2.2.1.)
+
+   Value       :  pair with slash
+
+   Spaces      :  around it
+
+   Second year :  another year
+
+   Start year  :  too early
+
+
+
+Test Case 22 		(Key = 5.2.2.2.)
+
+   Value       :  pair with slash
+
+   Spaces      :  around it
+
+   Second year :  another year
+
+   Start year  :  in range
+
+
+
+Test Case 23 		(Key = 5.2.2.3.)
+
+   Value       :  pair with slash
+
+   Spaces      :  around it
+
+   Second year :  another year
+
+   Start year  :  too late
+
+
+
+Test Case 24 		(Key = 6.1.1.1.)
+
+   Value       :  pair with dash
+
+   Spaces      :  none
+
+   Second year :  the next year
+
+   Start year  :  too early
+
+
+
+Test Case 25 		(Key = 6.1.1.2.)
+
+   Value       :  pair with dash
+
+   Spaces      :  none
+
+   Second year :  the next year
+
+   Start year  :  in range
+
+
+
+Test Case 26 		(Key = 6.1.1.3.)
+
+   Value       :  pair with dash
+
+   Spaces      :  none
+
+   Second year :  the next year
+
+   Start year  :  too late
+
+
+
+Test Case 27 		(Key = 6.1.2.1.)
+
+   Value       :  pair with dash
+
+   Spaces      :  none
+
+   Second year :  another year
+
+   Start year  :  too early
+
+
+
+Test Case 28 		(Key = 6.1.2.2.)
+
+   Value       :  pair with dash
+
+   Spaces      :  none
+
+   Second year :  another year
+
+   Start year  :  in range
+
+
+
+Test Case 29 		(Key = 6.1.2.3.)
+
+   Value       :  pair with dash
+
+   Spaces      :  none
+
+   Second year :  another year
+
+   Start year  :  too late
+
+
+
+Test Case 30 		(Key = 6.2.1.1.)
+
+   Value       :  pair with dash
+
+   Spaces      :  around it
+
+   Second year :  the next year
+
+   Start year  :  too early
+
+
+
+Test Case 31 		(Key = 6.2.1.2.)
+
+   Value       :  pair with dash
+
+   Spaces      :  around it
+
+   Second year :  the next year
+
+   Start year  :  in range
+
+
+
+Test Case 32 		(Key = 6.2.1.3.)
+
+   Value       :  pair with dash
+
+   Spaces      :  around it
+
+   Second year :  the next year
+
+   Start year  :  too late
+
+
+
+Test Case 33 		(Key = 6.2.2.1.)
+
+   Value       :  pair with dash
+
+   Spaces      :  around it
+
+   Second year :  another year
+
+   Start year  :  too early
+
+
+
+Test Case 34 		(Key = 6.2.2.2.)
+
+   Value       :  pair with dash
+
+   Spaces      :  around it
+
+   Second year :  another year
+
+   Start year  :  in range
+
+
+
+Test Case 35 		(Key = 6.2.2.3.)
+
+   Value       :  pair with dash
+
+   Spaces      :  around it
+
+   Second year :  another year
+
+   Start year  :  too late
+
+

@@ -1,0 +1,504 @@
+
+Test Case 1  		<error>
+   Portfolio :  missing
+
+
+Test Case 2  		<error>
+   Tax year :  not valid
+
+
+Test Case 3 		(Key = 2.2.1.1.)
+
+   Portfolio   :  present
+
+   Tax year    :  valid
+
+   Account     :  GIA
+
+   Records     :  none kept
+
+
+
+Test Case 4 		(Key = 2.2.1.2.)
+
+   Portfolio   :  present
+
+   Tax year    :  valid
+
+   Account     :  GIA
+
+   Records     :  outside the year only
+
+
+
+Test Case 5 		(Key = 2.2.1.3.1.2.)
+
+   Portfolio   :  present
+
+   Tax year    :  valid
+
+   Account     :  GIA
+
+   Records     :  some in the year
+
+   Sales       :  none
+
+   Dividends   :  one
+
+
+
+Test Case 6 		(Key = 2.2.1.3.1.3.)
+
+   Portfolio   :  present
+
+   Tax year    :  valid
+
+   Account     :  GIA
+
+   Records     :  some in the year
+
+   Sales       :  none
+
+   Dividends   :  several
+
+
+
+Test Case 7 		(Key = 2.2.1.3.2.1.)
+
+   Portfolio   :  present
+
+   Tax year    :  valid
+
+   Account     :  GIA
+
+   Records     :  some in the year
+
+   Sales       :  a gain
+
+   Dividends   :  none
+
+
+
+Test Case 8 		(Key = 2.2.1.3.2.2.)
+
+   Portfolio   :  present
+
+   Tax year    :  valid
+
+   Account     :  GIA
+
+   Records     :  some in the year
+
+   Sales       :  a gain
+
+   Dividends   :  one
+
+
+
+Test Case 9 		(Key = 2.2.1.3.2.3.)
+
+   Portfolio   :  present
+
+   Tax year    :  valid
+
+   Account     :  GIA
+
+   Records     :  some in the year
+
+   Sales       :  a gain
+
+   Dividends   :  several
+
+
+
+Test Case 10 		(Key = 2.2.1.3.3.1.)
+
+   Portfolio   :  present
+
+   Tax year    :  valid
+
+   Account     :  GIA
+
+   Records     :  some in the year
+
+   Sales       :  a loss
+
+   Dividends   :  none
+
+
+
+Test Case 11 		(Key = 2.2.1.3.3.2.)
+
+   Portfolio   :  present
+
+   Tax year    :  valid
+
+   Account     :  GIA
+
+   Records     :  some in the year
+
+   Sales       :  a loss
+
+   Dividends   :  one
+
+
+
+Test Case 12 		(Key = 2.2.1.3.3.3.)
+
+   Portfolio   :  present
+
+   Tax year    :  valid
+
+   Account     :  GIA
+
+   Records     :  some in the year
+
+   Sales       :  a loss
+
+   Dividends   :  several
+
+
+
+Test Case 13 		(Key = 2.2.1.3.4.1.)
+
+   Portfolio   :  present
+
+   Tax year    :  valid
+
+   Account     :  GIA
+
+   Records     :  some in the year
+
+   Sales       :  no gain or loss
+
+   Dividends   :  none
+
+
+
+Test Case 14 		(Key = 2.2.1.3.4.2.)
+
+   Portfolio   :  present
+
+   Tax year    :  valid
+
+   Account     :  GIA
+
+   Records     :  some in the year
+
+   Sales       :  no gain or loss
+
+   Dividends   :  one
+
+
+
+Test Case 15 		(Key = 2.2.1.3.4.3.)
+
+   Portfolio   :  present
+
+   Tax year    :  valid
+
+   Account     :  GIA
+
+   Records     :  some in the year
+
+   Sales       :  no gain or loss
+
+   Dividends   :  several
+
+
+
+Test Case 16 		(Key = 2.2.1.3.5.1.)
+
+   Portfolio   :  present
+
+   Tax year    :  valid
+
+   Account     :  GIA
+
+   Records     :  some in the year
+
+   Sales       :  a gain and a loss
+
+   Dividends   :  none
+
+
+
+Test Case 17 		(Key = 2.2.1.3.5.2.)
+
+   Portfolio   :  present
+
+   Tax year    :  valid
+
+   Account     :  GIA
+
+   Records     :  some in the year
+
+   Sales       :  a gain and a loss
+
+   Dividends   :  one
+
+
+
+Test Case 18 		(Key = 2.2.1.3.5.3.)
+
+   Portfolio   :  present
+
+   Tax year    :  valid
+
+   Account     :  GIA
+
+   Records     :  some in the year
+
+   Sales       :  a gain and a loss
+
+   Dividends   :  several
+
+
+
+Test Case 19 		(Key = 2.2.2.1.)
+
+   Portfolio   :  present
+
+   Tax year    :  valid
+
+   Account     :  ISA
+
+   Records     :  none kept
+
+
+
+Test Case 20 		(Key = 2.2.2.2.)
+
+   Portfolio   :  present
+
+   Tax year    :  valid
+
+   Account     :  ISA
+
+   Records     :  outside the year only
+
+
+
+Test Case 21 		(Key = 2.2.2.3.1.2.)
+
+   Portfolio   :  present
+
+   Tax year    :  valid
+
+   Account     :  ISA
+
+   Records     :  some in the year
+
+   Sales       :  none
+
+   Dividends   :  one
+
+
+
+Test Case 22 		(Key = 2.2.2.3.1.3.)
+
+   Portfolio   :  present
+
+   Tax year    :  valid
+
+   Account     :  ISA
+
+   Records     :  some in the year
+
+   Sales       :  none
+
+   Dividends   :  several
+
+
+
+Test Case 23 		(Key = 2.2.2.3.2.1.)
+
+   Portfolio   :  present
+
+   Tax year    :  valid
+
+   Account     :  ISA
+
+   Records     :  some in the year
+
+   Sales       :  a gain
+
+   Dividends   :  none
+
+
+
+Test Case 24 		(Key = 2.2.2.3.2.2.)
+
+   Portfolio   :  present
+
+   Tax year    :  valid
+
+   Account     :  ISA
+
+   Records     :  some in the year
+
+   Sales       :  a gain
+
+   Dividends   :  one
+
+
+
+Test Case 25 		(Key = 2.2.2.3.2.3.)
+
+   Portfolio   :  present
+
+   Tax year    :  valid
+
+   Account     :  ISA
+
+   Records     :  some in the year
+
+   Sales       :  a gain
+
+   Dividends   :  several
+
+
+
+Test Case 26 		(Key = 2.2.2.3.3.1.)
+
+   Portfolio   :  present
+
+   Tax year    :  valid
+
+   Account     :  ISA
+
+   Records     :  some in the year
+
+   Sales       :  a loss
+
+   Dividends   :  none
+
+
+
+Test Case 27 		(Key = 2.2.2.3.3.2.)
+
+   Portfolio   :  present
+
+   Tax year    :  valid
+
+   Account     :  ISA
+
+   Records     :  some in the year
+
+   Sales       :  a loss
+
+   Dividends   :  one
+
+
+
+Test Case 28 		(Key = 2.2.2.3.3.3.)
+
+   Portfolio   :  present
+
+   Tax year    :  valid
+
+   Account     :  ISA
+
+   Records     :  some in the year
+
+   Sales       :  a loss
+
+   Dividends   :  several
+
+
+
+Test Case 29 		(Key = 2.2.2.3.4.1.)
+
+   Portfolio   :  present
+
+   Tax year    :  valid
+
+   Account     :  ISA
+
+   Records     :  some in the year
+
+   Sales       :  no gain or loss
+
+   Dividends   :  none
+
+
+
+Test Case 30 		(Key = 2.2.2.3.4.2.)
+
+   Portfolio   :  present
+
+   Tax year    :  valid
+
+   Account     :  ISA
+
+   Records     :  some in the year
+
+   Sales       :  no gain or loss
+
+   Dividends   :  one
+
+
+
+Test Case 31 		(Key = 2.2.2.3.4.3.)
+
+   Portfolio   :  present
+
+   Tax year    :  valid
+
+   Account     :  ISA
+
+   Records     :  some in the year
+
+   Sales       :  no gain or loss
+
+   Dividends   :  several
+
+
+
+Test Case 32 		(Key = 2.2.2.3.5.1.)
+
+   Portfolio   :  present
+
+   Tax year    :  valid
+
+   Account     :  ISA
+
+   Records     :  some in the year
+
+   Sales       :  a gain and a loss
+
+   Dividends   :  none
+
+
+
+Test Case 33 		(Key = 2.2.2.3.5.2.)
+
+   Portfolio   :  present
+
+   Tax year    :  valid
+
+   Account     :  ISA
+
+   Records     :  some in the year
+
+   Sales       :  a gain and a loss
+
+   Dividends   :  one
+
+
+
+Test Case 34 		(Key = 2.2.2.3.5.3.)
+
+   Portfolio   :  present
+
+   Tax year    :  valid
+
+   Account     :  ISA
+
+   Records     :  some in the year
+
+   Sales       :  a gain and a loss
+
+   Dividends   :  several
+
+
