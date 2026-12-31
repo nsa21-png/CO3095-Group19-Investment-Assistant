@@ -98,6 +98,7 @@ To measure one technique, use its folder in the second command.
 | `investment_assistant/pin_menu.py` | Prompts for setting a PIN and logging in |
 | `investment_assistant/profile_updates.py` | RHEMA-06: update a profile |
 | `investment_assistant/goals.py` | RHEMA-07: financial goals |
+| `investment_assistant/goal_feasibility.py` | RHEMA-08: financial goal feasibility |
 | `investment_assistant/validation.py` | Number checks shared by these files |
 
 To add a section, write a function that opens it, then add its title and function to `SECTIONS` in `main.py`.

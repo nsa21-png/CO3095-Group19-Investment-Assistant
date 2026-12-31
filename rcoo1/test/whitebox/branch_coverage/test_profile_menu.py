@@ -182,6 +182,50 @@ class ProfileMenuBranches(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Add a financial goal"):
             self.menu.view_goals()
 
+    # RHEMA-08: financial goal feasibility
+
+    def test_goal_on_track(self):
+        self.create_profile()
+        self.add_house("5")
+        text = self.run_with(self.menu.check_goal, "1", "200", "0")
+        self.assertIn("House: on track", text)
+        self.assertIn("Estimated value at the deadline: £12,000.00", text)
+        self.assertIn("Saving needed: £200.00 a month", text)
+
+    def test_goal_that_needs_a_later_deadline(self):
+        self.create_profile()
+        self.add_house("1", "24000")
+        text = self.run_with(self.menu.check_goal, "1", "200", "5")
+        self.assertIn("House: extend deadline", text)
+        self.assertIn("Saving all you can afford would take", text)
+        self.assertIn("safer in savings", text)
+
+    def test_goal_that_is_unrealistic(self):
+        self.run_with(self.menu.create, "Alex", "30", "12000", "1500",
+                      "5000", "beginner")
+        self.add_house("5")
+        text = self.run_with(self.menu.check_goal, "1", "0", "0")
+        self.assertIn("You can afford to save up to £0.00 a month.", text)
+        self.assertIn("House: unrealistic", text)
+        self.assertIn("Try a lower target", text)
+
+    def test_check_a_goal_that_is_not_listed(self):
+        self.create_profile()
+        self.add_house("5")
+        for choice in ("0", "2"):
+            with self.assertRaisesRegex(ValueError, "number from the list"):
+                self.run_with(self.menu.check_goal, choice)
+
+    def test_check_goal_without_goals(self):
+        self.create_profile()
+        with self.assertRaisesRegex(ValueError, "Add a financial goal"):
+            self.menu.check_goal()
+
+    def add_house(self, years, target="12000"):
+        """Add a goal with nothing saved."""
+        self.run_with(
+            self.menu.add_goal, "House", target, "0", years, "high")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,6 +1,7 @@
 """Text menu for the investor profile, risk and goals."""
 
 from investment_assistant import menu, pin_menu
+from investment_assistant.goal_feasibility import goal_feasibility
 from investment_assistant.goals import add_goal
 from investment_assistant.loss_capacity import assess_capacity
 from investment_assistant.profile_updates import update_profile
@@ -47,6 +48,7 @@ class ProfileMenu:
             ("Update investor profile", self.update),
             ("Add a financial goal", self.add_goal),
             ("View my goals", self.view_goals),
+            ("Check if a goal is realistic", self.check_goal),
         ])
 
     def profile(self):
@@ -172,6 +174,33 @@ class ProfileMenu:
             print(f"   Saved £{goal['saved']:,.2f} of "
                   f"£{goal['target']:,.2f}")
             print(f"   Years left: {goal['years']}")
+
+    def check_goal(self):
+        """RHEMA-08: Check one goal and suggest what to change."""
+        profile = self.profile()
+        self.view_goals()
+        choice = menu.read_number("Goal to check: ", int)
+        if choice < 1 or choice > len(self.user["goals"]):
+            raise ValueError("Choose a number from the list.")
+        goal = self.user["goals"][choice - 1]
+
+        spare = profile.annual_income / 12 - profile.monthly_expenses
+        affordable = max(0, round(spare, 2))
+        print(f"You can afford to save up to £{affordable:,.2f} a month.")
+        result = goal_feasibility(
+            goal, menu.read_number("Monthly saving (£): "), affordable,
+            menu.read_number("Expected yearly growth (%): "))
+
+        print(f"\n{goal['name']}: {result['status']}")
+        print(f"Estimated value at the deadline: £{result['projected']:,.2f}")
+        print(f"Saving needed: £{result['monthly_needed']:,.2f} a month")
+        if result["status"] == "extend deadline":
+            print(f"Saving all you can afford would take "
+                  f"{result['years_needed']} years.")
+        elif result["status"] == "unrealistic":
+            print("Try a lower target, as this would take over 50 years.")
+        if result["warning"]:
+            print(result["warning"])
 
 
 PROFILE_MENU = ProfileMenu()
