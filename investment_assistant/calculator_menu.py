@@ -3,9 +3,9 @@
 from investment_assistant import menu
 from investment_assistant.calculators import (
     MAX_DIVIDENDS, MAX_PLATFORMS, MAX_SALES, MAX_YEARS, MIN_PLATFORMS,
-    calculate_returns, compare_platform_costs, estimate_capital_gains_tax,
-    estimate_dividend_tax, fee_impact, project_growth,
-    project_retirement_income)
+    calculate_returns, compare_debt_and_investing, compare_platform_costs,
+    estimate_capital_gains_tax, estimate_dividend_tax, fee_impact,
+    project_growth, project_retirement_income)
 
 
 def open_menu():
@@ -18,6 +18,7 @@ def open_menu():
         ("Estimate Capital Gains Tax", show_capital_gains_tax),
         ("Estimate dividend tax", show_dividend_tax),
         ("Project retirement income", show_retirement_income),
+        ("Pay off debt or invest", show_debt_or_invest),
     ])
 
 
@@ -177,3 +178,26 @@ def show_retirement_income():
         print(f"Your lowest yearly income would be £{lowest:,.2f}.")
     print("Tax is not included. The State Pension starts at 67 here, but it "
           "starts at 68 if you were born after 5 April 1977.")
+
+
+def show_debt_or_invest():
+    """NED-08: Ask for the details and show the better option."""
+    result = compare_debt_and_investing(
+        menu.read_number("Amount you owe (£): "),
+        menu.read_number("Yearly interest on the debt (%): "),
+        menu.read_number("Normal monthly payment (£): "),
+        menu.read_number("Spare money each month (£): "),
+        menu.read_number("Expected yearly growth of investments (%): "),
+        menu.read_number("Number of years to compare: ", int))
+    print("\nInvestments less debt at the end:")
+    for name, option in [("Pay off debt first", "debt_first"),
+                         ("Invest first", "invest_first")]:
+        month = result[option + "_cleared"]
+        when = f"debt cleared in month {month}" if month else "still in debt"
+        print(f"{name}: £{result[option]:,.2f} ({when})")
+    if result["advice"] == "no difference":
+        print("Both options come out about the same.")
+    else:
+        print(f"Better option: {result['advice']}, "
+              f"by £{result['difference']:,.2f}.")
+    print("Debt interest is certain but investment growth is not.")
