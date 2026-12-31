@@ -1,0 +1,33 @@
+# RHEMA-09 check_readiness: category partition specification
+
+Spare income:
+    Zero or more.
+    Below zero. [single]
+
+Goals:
+    None.
+    All 5 years or more away. [single]
+    Some under 5 years away. [single]
+
+Debt:
+    None.
+    Some. [single]
+    Negative. [error]
+    Not a number. [error]
+
+Savings kept:
+    6 months or more.
+    3 up to 6 months. [single]
+    Under 3 months. [single]
+
+Amount:
+    Within savings.
+    Zero. [error]
+    Over savings. [error]
+    Not a number. [error]
+
+Years:
+    5 to 60.
+    Under 5. [single]
+    Outside 0 to 60. [error]
+    Not whole. [error]
