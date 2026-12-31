@@ -8,7 +8,7 @@ Test Case 2  		<error>
 
 
 Test Case 3  		<error>
-   Path :  not .json
+   Path :  not json
 
 
 Test Case 4  		<error>
@@ -49,7 +49,7 @@ Test Case 12  		<error>
 
 Test Case 13 		(Key = 6.5.4.)
 
-   Path        :  .json file
+   Path        :  json file
 
    File        :  normal
 
@@ -59,7 +59,7 @@ Test Case 13 		(Key = 6.5.4.)
 
 Test Case 14 		(Key = 6.5.5.)
 
-   Path        :  .json file
+   Path        :  json file
 
    File        :  normal
 
@@ -69,7 +69,7 @@ Test Case 14 		(Key = 6.5.5.)
 
 Test Case 15 		(Key = 6.5.6.)
 
-   Path        :  .json file
+   Path        :  json file
 
    File        :  normal
 
@@ -79,7 +79,7 @@ Test Case 15 		(Key = 6.5.6.)
 
 Test Case 16 		(Key = 7.5.4.)
 
-   Path        :  .JSON file
+   Path        :  JSON file
 
    File        :  normal
 
@@ -89,7 +89,7 @@ Test Case 16 		(Key = 7.5.4.)
 
 Test Case 17 		(Key = 7.5.5.)
 
-   Path        :  .JSON file
+   Path        :  JSON file
 
    File        :  normal
 
@@ -99,7 +99,7 @@ Test Case 17 		(Key = 7.5.5.)
 
 Test Case 18 		(Key = 7.5.6.)
 
-   Path        :  .JSON file
+   Path        :  JSON file
 
    File        :  normal
 

@@ -9,11 +9,11 @@ Parameters:
   Path:
     not text.                    [error]
     blank.                       [error]
-    not .csv.                    [error]
+    not csv.                     [error]
     missing file.                [error]
     directory.                   [error]
-    .csv file.                   [property file]
-    .CSV file.                   [property file]
+    csv file.                    [property file]
+    CSV file.                    [property file]
 
   File:
     empty.                       [error]

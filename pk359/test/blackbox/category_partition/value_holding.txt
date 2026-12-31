@@ -1,0 +1,20 @@
+# TSL specification for value_holding (PIERCY-06)
+
+Parameters:
+
+  Asset:
+    cash.
+    not cash.
+
+  Cost:
+    above 0.
+    0.
+
+  Price:
+    not given.
+    not a number.
+    zero or less.
+    too big to value.
+    above the average cost.
+    below the average cost.
+    equal to the average cost.

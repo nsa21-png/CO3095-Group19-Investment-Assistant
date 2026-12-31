@@ -6,7 +6,7 @@ text is checked. The menu is PIERCY-01 to PIERCY-03 reached from main.py.
 Class  Input             Range                     Value        Expected
 EP1    menu choice       on the list (valid)       1 to 5       action runs
 EP2    menu choice       0 (valid)                 0            menu closes
-EP3    menu choice       off the list (invalid)    9            message
+EP3    menu choice       off the list (invalid)    99           message
 EP4    create details    accepted (valid)          see test     created
 EP5    create details    refused (invalid)         blank name   message
 EP6    add, portfolios   none yet (invalid)        none         message
@@ -80,7 +80,7 @@ class PortfolioMenuClasses(unittest.TestCase):
 
     def test_choice_off_the_list(self):
         """EP3: expected the message, then the menu closes."""
-        _, output = run_with(["9", "0"], self.menu.open)
+        _, output = run_with(["99", "0"], self.menu.open)
         self.assertEqual(1, output.count("That option is not on the list."))
 
     def test_create_accepted(self):

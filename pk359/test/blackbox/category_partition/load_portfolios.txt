@@ -5,11 +5,11 @@ Parameters:
   Path:
     not text.                    [error]
     blank.                       [error]
-    not .json.                   [error]
+    not json.                    [error]
     missing file.                [error]
     directory.                   [error]
-    .json file.                  [property file]
-    .JSON file.                  [property file]
+    json file.                   [property file]
+    JSON file.                   [property file]
 
   File:
     empty.                       [error]
