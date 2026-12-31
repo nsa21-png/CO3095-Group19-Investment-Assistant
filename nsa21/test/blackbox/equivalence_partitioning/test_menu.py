@@ -88,6 +88,15 @@ class TestMenu(unittest.TestCase):
         self.assertIn("Taxed at 10.75%: £2,500.00", output)
         self.assertIn("Estimated tax: £268.75", output)
 
+    def test_retirement_income(self):
+        """EP1 and EP7: expected 22000 a year from 67 to 76, then short."""
+        _, output = run_with(
+            ["1", "7", "66", "67", "100000", "0", "0", "22000", "12000", "0",
+             "0"], main.main)
+        self.assertIn("Savings at 67: £100,000.00", output)
+        self.assertIn("falls below £22,000.00 at age 77.", output)
+        self.assertIn("lowest yearly income would be £12,000.00.", output)
+
     def test_refused_value(self):
         """EP8: expected a message, then the menu again."""
         _, output = run_with(

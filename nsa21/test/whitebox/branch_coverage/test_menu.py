@@ -17,6 +17,7 @@ B10 number of sales wrong      test_b10        test_b11
 B11 no tax to pay              test_b11        test_b11
 B12 number of dividends wrong  test_b12        test_b13
 B13 a band is taxed            test_b13        loop exit, same test
+B14 income is never short      test_b14        test_b14
 """
 
 import io
@@ -120,6 +121,16 @@ class TestMenuBranches(unittest.TestCase):
         self.assertNotIn("Taxed at", output)
         output = output_for(["6", "1", "2500", "20000", "0"])
         self.assertIn("Taxed at 10.75%: £2,000.00", output)
+
+    def test_b14(self):
+        """Expected: 20000 left at 90, then short from 77."""
+        cases = [("250000", "Savings left at 90: £20,000.00"),
+                 ("100000", "You are not saving enough.")]
+        for savings, expected in cases:
+            with self.subTest(savings=savings):
+                output = output_for(["7", "66", "67", savings, "0", "0",
+                                     "22000", "12000", "0"])
+                self.assertIn(expected, output)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,218 @@
+
+----------------------------------------
+  TSLgenerator
+
+  (C) University of California Irvine,
+      and Oregon State University, 2001
+----------------------------------------
+
+Test Case 1  		<error>
+   Age :  below 18
+
+
+Test Case 2  		<error>
+   Age :  at or above the retirement age
+
+
+Test Case 3  		<error>
+   Retirement age :  above 75
+
+
+Test Case 4  		<error>
+   Savings and contributions :  negative
+
+
+Test Case 5  		<error>
+   Savings and contributions :  both zero
+
+
+Test Case 6  		<single>
+   Savings and contributions :  contributions only
+
+
+Test Case 7  		<error>
+   Yearly growth :  at or below -100
+
+
+Test Case 8  		<single>
+   Yearly growth :  negative
+
+
+Test Case 9  		<single>
+   Yearly growth :  zero
+
+
+Test Case 10 		<error>
+   Target income :  zero or less
+
+
+Test Case 11 		<error>
+   State Pension :  negative
+
+
+Test Case 12 		<single>
+   State Pension :  zero
+
+
+Test Case 13 		(Key = 3.2.4.4.2.3.1.)
+   Age                       :  below the retirement age
+   Retirement age            :  before 67
+   Savings and contributions :  savings only
+   Yearly growth             :  positive
+   Target income             :  above the State Pension
+   State Pension             :  positive
+   Savings last              :  until 90
+
+
+Test Case 14 		(Key = 3.2.4.4.2.3.2.)
+   Age                       :  below the retirement age
+   Retirement age            :  before 67
+   Savings and contributions :  savings only
+   Yearly growth             :  positive
+   Target income             :  above the State Pension
+   State Pension             :  positive
+   Savings last              :  until before 67
+
+
+Test Case 15 		(Key = 3.2.4.4.2.3.3.)
+   Age                       :  below the retirement age
+   Retirement age            :  before 67
+   Savings and contributions :  savings only
+   Yearly growth             :  positive
+   Target income             :  above the State Pension
+   State Pension             :  positive
+   Savings last              :  until after 67
+
+
+Test Case 16 		(Key = 3.2.4.4.3.3.1.)
+   Age                       :  below the retirement age
+   Retirement age            :  before 67
+   Savings and contributions :  savings only
+   Yearly growth             :  positive
+   Target income             :  at or below the State Pension
+   State Pension             :  positive
+   Savings last              :  until 90
+
+
+Test Case 17 		(Key = 3.2.4.4.3.3.2.)
+   Age                       :  below the retirement age
+   Retirement age            :  before 67
+   Savings and contributions :  savings only
+   Yearly growth             :  positive
+   Target income             :  at or below the State Pension
+   State Pension             :  positive
+   Savings last              :  until before 67
+
+
+Test Case 18 		(Key = 3.2.5.4.2.3.1.)
+   Age                       :  below the retirement age
+   Retirement age            :  before 67
+   Savings and contributions :  both
+   Yearly growth             :  positive
+   Target income             :  above the State Pension
+   State Pension             :  positive
+   Savings last              :  until 90
+
+
+Test Case 19 		(Key = 3.2.5.4.2.3.2.)
+   Age                       :  below the retirement age
+   Retirement age            :  before 67
+   Savings and contributions :  both
+   Yearly growth             :  positive
+   Target income             :  above the State Pension
+   State Pension             :  positive
+   Savings last              :  until before 67
+
+
+Test Case 20 		(Key = 3.2.5.4.2.3.3.)
+   Age                       :  below the retirement age
+   Retirement age            :  before 67
+   Savings and contributions :  both
+   Yearly growth             :  positive
+   Target income             :  above the State Pension
+   State Pension             :  positive
+   Savings last              :  until after 67
+
+
+Test Case 21 		(Key = 3.2.5.4.3.3.1.)
+   Age                       :  below the retirement age
+   Retirement age            :  before 67
+   Savings and contributions :  both
+   Yearly growth             :  positive
+   Target income             :  at or below the State Pension
+   State Pension             :  positive
+   Savings last              :  until 90
+
+
+Test Case 22 		(Key = 3.2.5.4.3.3.2.)
+   Age                       :  below the retirement age
+   Retirement age            :  before 67
+   Savings and contributions :  both
+   Yearly growth             :  positive
+   Target income             :  at or below the State Pension
+   State Pension             :  positive
+   Savings last              :  until before 67
+
+
+Test Case 23 		(Key = 3.3.4.4.2.3.1.)
+   Age                       :  below the retirement age
+   Retirement age            :  from 67 to 75
+   Savings and contributions :  savings only
+   Yearly growth             :  positive
+   Target income             :  above the State Pension
+   State Pension             :  positive
+   Savings last              :  until 90
+
+
+Test Case 24 		(Key = 3.3.4.4.2.3.3.)
+   Age                       :  below the retirement age
+   Retirement age            :  from 67 to 75
+   Savings and contributions :  savings only
+   Yearly growth             :  positive
+   Target income             :  above the State Pension
+   State Pension             :  positive
+   Savings last              :  until after 67
+
+
+Test Case 25 		(Key = 3.3.4.4.3.3.1.)
+   Age                       :  below the retirement age
+   Retirement age            :  from 67 to 75
+   Savings and contributions :  savings only
+   Yearly growth             :  positive
+   Target income             :  at or below the State Pension
+   State Pension             :  positive
+   Savings last              :  until 90
+
+
+Test Case 26 		(Key = 3.3.5.4.2.3.1.)
+   Age                       :  below the retirement age
+   Retirement age            :  from 67 to 75
+   Savings and contributions :  both
+   Yearly growth             :  positive
+   Target income             :  above the State Pension
+   State Pension             :  positive
+   Savings last              :  until 90
+
+
+Test Case 27 		(Key = 3.3.5.4.2.3.3.)
+   Age                       :  below the retirement age
+   Retirement age            :  from 67 to 75
+   Savings and contributions :  both
+   Yearly growth             :  positive
+   Target income             :  above the State Pension
+   State Pension             :  positive
+   Savings last              :  until after 67
+
+
+Test Case 28 		(Key = 3.3.5.4.3.3.1.)
+   Age                       :  below the retirement age
+   Retirement age            :  from 67 to 75
+   Savings and contributions :  both
+   Yearly growth             :  positive
+   Target income             :  at or below the State Pension
+   State Pension             :  positive
+   Savings last              :  until 90
+
+
+	28 test frames generated and written to the standard output
+
