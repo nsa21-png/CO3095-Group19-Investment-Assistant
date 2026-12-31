@@ -1,0 +1,22 @@
+[
+[["A+"], [null], "ValueError", null, -1],
+[["A-", "B+"], [[]], "ValueError", 1, 0],
+[["A-", "B-", "*+", "D+"], [[5]], "ValueError", 2, 1],
+[["A-", "B-", "*+", "D-", "E+"], [[{"value": 6}]], "ValueError", 3, 3],
+[["A-", "B-", "*+", "D-", "E-", "F+"], [[{"symbol": "?", "value": 1}]], "ValueError", 4, 4],
+[["A-", "B-", "*+", "D-", "E-", "F-", "G+"], [[{"symbol": "Y", "value": -2}]], "ValueError", 5, 5],
+[["A-", "B-", "*+", "D-", "E-", "F-", "G-", "H+", "*-", "I+"], [[{"symbol": "Y", "value": 0}]], "ValueError", 6, 6],
+[["A-", "B-", "*+", "D-", "E-", "F-", "G-", "H-", "*-", "I-"], [[{"symbol": "Y", "value": 30}]], {"score": 0, "symbols": 1, "largest_symbol": "Y", "largest_pct": 100, "concentrated": true}, 7, 7],
+[["A-", "B-", "*+", "D-", "E-", "F-", "G-", "H+", "*+", "D+"], [[{"symbol": "X", "value": 0}, 5]], "ValueError", 7, 8],
+[["A-", "B-", "*+", "D-", "E-", "F-", "G-", "H+", "*+", "D-", "E+"], [[{"symbol": "X", "value": 0}, {"value": 6}]], "ValueError", 9, 9],
+[["A-", "B-", "*+", "D-", "E-", "F-", "G-", "H+", "*+", "D-", "E-", "F+"], [[{"symbol": "X", "value": 0}, {"symbol": "?", "value": 1}]], "ValueError", 10, 10],
+[["A-", "B-", "*+", "D-", "E-", "F-", "G-", "H+", "*+", "D-", "E-", "F-", "G+"], [[{"symbol": "X", "value": 0}, {"symbol": "Y", "value": -2}]], "ValueError", 11, 11],
+[["A-", "B-", "*+", "D-", "E-", "F-", "G-", "H+", "*+", "D-", "E-", "F-", "G-", "H+", "*-", "I+"], [[{"symbol": "X", "value": 0}, {"symbol": "Y", "value": 0}]], "ValueError", 12, 12],
+[["A-", "B-", "*+", "D-", "E-", "F-", "G-", "H+", "*+", "D-", "E-", "F-", "G-", "H-", "*-", "I-"], [[{"symbol": "X", "value": 0}, {"symbol": "Y", "value": 30}]], {"score": 0, "symbols": 1, "largest_symbol": "Y", "largest_pct": 100, "concentrated": true}, 13, 13],
+[["A-", "B-", "*+", "D-", "E-", "F-", "G-", "H-", "*+", "D+"], [[{"symbol": "X", "value": 10}, 5]], "ValueError", 8, 8],
+[["A-", "B-", "*+", "D-", "E-", "F-", "G-", "H-", "*+", "D-", "E+"], [[{"symbol": "X", "value": 10}, {"value": 6}]], "ValueError", 15, 9],
+[["A-", "B-", "*+", "D-", "E-", "F-", "G-", "H-", "*+", "D-", "E-", "F+"], [[{"symbol": "X", "value": 10}, {"symbol": "?", "value": 1}]], "ValueError", 16, 10],
+[["A-", "B-", "*+", "D-", "E-", "F-", "G-", "H-", "*+", "D-", "E-", "F-", "G+"], [[{"symbol": "X", "value": 10}, {"symbol": "Y", "value": -2}]], "ValueError", 17, 11],
+[["A-", "B-", "*+", "D-", "E-", "F-", "G-", "H-", "*+", "D-", "E-", "F-", "G-", "H+", "*-", "I-"], [[{"symbol": "X", "value": 10}, {"symbol": "Y", "value": 0}]], {"score": 0, "symbols": 1, "largest_symbol": "X", "largest_pct": 100, "concentrated": true}, 18, 12],
+[["A-", "B-", "*+", "D-", "E-", "F-", "G-", "H-", "*+", "D-", "E-", "F-", "G-", "H-", "*-", "I-"], [[{"symbol": "X", "value": 10}, {"symbol": "Y", "value": 30}]], {"score": 37.5, "symbols": 2, "largest_symbol": "Y", "largest_pct": 75, "concentrated": true}, 19, 13]
+]
