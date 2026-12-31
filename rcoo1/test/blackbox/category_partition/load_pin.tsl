@@ -1,0 +1,15 @@
+# RHEMA-05 load_pin: category partition specification
+
+File:
+    Exists.
+    Missing. [single]
+
+Contents:
+    JSON dictionary.
+    Not JSON. [error]
+    JSON but not a dictionary. [error]
+
+Parts:
+    All four.
+    One missing. [error]
+    One extra. [error]

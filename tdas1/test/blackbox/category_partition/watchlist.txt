@@ -1,0 +1,22 @@
+# DAVID-02
+Parameters:
+
+Saved:
+    Empty.
+    Existing.
+Action:
+    Add.
+    Remove.
+Code:
+    Fund.
+    Share.
+Scenario:
+    Ordinary.
+    Invalid action.  [error]
+    Bad saved list.  [error]
+    Unexpected code.  [error]
+    Empty code.  [error]
+    Invalid item.  [error]
+    Unknown product.  [error]
+    Repeated.  [single]
+    Clear saved.  [single]

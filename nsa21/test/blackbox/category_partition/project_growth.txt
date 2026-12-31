@@ -1,0 +1,31 @@
+# TSL specification for project_growth (NED-01)
+
+Parameters:
+
+  Lump sum:
+    negative.            [error]
+    zero.                [property ZeroLump]
+    positive.
+
+  Monthly contribution:
+    negative.            [error]
+    zero.                [if !ZeroLump] [property ZeroMonthly]
+    zero with no lump sum.    [if ZeroLump] [error]
+    positive.
+
+  Annual rate:
+    minus 100 or lower.  [error]
+    above 100.           [error]
+    negative.
+    zero.                [single]
+    positive.
+
+  Years:
+    below 1.             [error]
+    above 60.            [error]
+    one.
+    many.
+
+  Payment timing:
+    end of month.
+    start of month.      [if !ZeroMonthly]

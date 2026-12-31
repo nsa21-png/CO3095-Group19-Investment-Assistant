@@ -1,0 +1,22 @@
+# RHEMA-05 create_pin: category partition specification
+
+PIN type:
+    Digits as text.
+    Number. [error]
+    Contains a letter. [error]
+    Digits of another script. [error]
+
+PIN length:
+    4 to 8.
+    Under 4. [error]
+    Over 8. [error]
+
+PIN pattern:
+    Mixed.
+    Digit 3 times in a row. [error]
+    Rising run. [error]
+    Falling run. [error]
+
+Confirmation:
+    Same.
+    Different. [error]

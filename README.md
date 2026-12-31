@@ -1,2 +1,114 @@
-# CO3095-Group19-Investment-Assistant
-CO3095 Group 19 - Financial Investment Assistant
+# Financial Investment Assistant
+
+CO3095 Software Measurement and Quality Assurance, Group 19.
+
+A text-based Python program that helps an investor plan and compare investments. It gives estimates for learning purposes, not financial advice.
+
+- **Repository:** https://github.com/nsa21-png/CO3095-Group19-Investment-Assistant
+- **Scrum board:** https://github.com/users/nsa21-png/projects/1
+
+## What you need
+
+- Python 3 (developed with Python 3.13)
+- PyCharm
+- `coverage`, only for the test coverage reports
+
+The program itself uses only Python's standard library.
+
+## Open the project in PyCharm
+
+1. Right-click the zip file in File Explorer, choose **Extract All**, then **Extract**.
+2. Open PyCharm and choose **File > Open**.
+3. Select the extracted folder that contains `main.py`, then click **OK**. If asked, choose **Trust Project**.
+4. If PyCharm shows no interpreter at the bottom right, click there, choose **Add New Interpreter > Add Local Interpreter**, pick Python 3 and click **OK**.
+
+## Run the program
+
+Python does not need a separate compile step. Either:
+
+- right-click `main.py` in the Project window and choose **Run 'main'**, or
+- open the **Terminal** at the bottom left and run `python main.py`.
+
+Type the number of an option and press Enter. Type `0` to go back or exit.
+
+### PIN login
+
+There is no PIN at first. To set one, choose **Investor profile**, then **Set or change my PIN**. The program then asks for it each time it starts, and three wrong PINs lock it for five minutes.
+
+If you forget your PIN, delete `pin.json` from the project folder and set a new one.
+
+### Check risk over time
+
+Choose **Price alerts** (4), then **Risk measures for a product or portfolio** (5).
+Enter at least two prices or portfolio totals in pounds, oldest first, at equal
+intervals. For portfolios, choose a period without deposits or withdrawals.
+For example, `100 90 99` gives returns of −10% and +10%. The population
+standard deviation of those returns is 10% per period. The largest drop
+from a previous peak is 10%. With only two values there is one return,
+so its measured spread is always zero.
+
+## Run the tests
+
+Run these in the PyCharm Terminal, from the folder that contains `main.py`. Each member's tests are in a package named after their student ID.
+
+| Member | Package |
+| --- | --- |
+| Ned | `nsa21` |
+| Piercy | `pk359` |
+| Rhema | `rcoo1` |
+| David | `tdas1` |
+
+All of one member's tests:
+
+```
+python -m unittest discover -s nsa21/test -t .
+```
+
+One technique at a time:
+
+```
+python -m unittest discover -s nsa21/test/blackbox/equivalence_partitioning -t .
+```
+
+Change the last folder to run another technique:
+
+| Folder | Techniques |
+| --- | --- |
+| `nsa21/test/blackbox` | `equivalence_partitioning`, `boundary_value_analysis`, `category_partition`, `random_testing` |
+| `nsa21/test/whitebox` | `statement_coverage`, `branch_coverage`, `condition_testing`, `loop_testing`, `mutation_testing`, `symbolic_execution`, `concolic_testing` |
+
+A successful run ends with `OK`.
+
+## Measure test coverage
+
+```
+pip install coverage
+coverage run --branch -m unittest discover -s nsa21/test -t .
+coverage report -m --include="main.py,investment_assistant/*"
+```
+
+To measure one technique, use its folder in the second command.
+
+## Project structure
+
+| Path | Contents |
+| --- | --- |
+| `main.py` | Starts the program and lists the menu sections |
+| `investment_assistant/menu.py` | Menu and number input shared by every section |
+| `investment_assistant/calculators.py` | Investment calculators |
+| `investment_assistant/calculator_menu.py` | Text menu for the calculators |
+| `investment_assistant/profile_menu.py` | Text menu for the investor profile and risk |
+| `investment_assistant/portfolio.py` | PIERCY-01 to PIERCY-06: portfolios, holdings and saved files |
+| `investment_assistant/portfolio_menu.py` | Text menu for portfolios |
+| `investment_assistant/profiles.py` | RHEMA-01: create a profile |
+| `investment_assistant/risk_tolerance.py` | RHEMA-02: risk questionnaire |
+| `investment_assistant/loss_capacity.py` | RHEMA-03: capacity for loss |
+| `investment_assistant/risk_profile.py` | RHEMA-04: final risk profile |
+| `investment_assistant/pin_login.py` | RHEMA-05: PIN checks, login and the saved PIN file |
+| `investment_assistant/pin_menu.py` | Prompts for setting a PIN and logging in |
+| `investment_assistant/profile_updates.py` | RHEMA-06: update a profile |
+| `investment_assistant/goals.py` | RHEMA-07: financial goals |
+| `investment_assistant/goal_feasibility.py` | RHEMA-08: financial goal feasibility |
+| `investment_assistant/validation.py` | Number checks shared by these files |
+
+To add a section, write a function that opens it, then add its title and function to `SECTIONS` in `main.py`.

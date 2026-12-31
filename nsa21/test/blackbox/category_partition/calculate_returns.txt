@@ -1,0 +1,27 @@
+# TSL specification for calculate_returns (NED-03)
+
+Parameters:
+
+  Amount invested:
+    zero or lower.       [error]
+    positive.
+
+  Number of values:
+    none.                [error]
+    above 60.            [error]
+    one.
+    many.
+
+  Last value:
+    negative.            [error]
+    zero.                [single]
+    below amount.
+    same as amount.
+    above amount.
+
+  Inflation:
+    minus 100 or lower.  [error]
+    above 100.           [error]
+    negative.            [single]
+    zero.
+    positive.

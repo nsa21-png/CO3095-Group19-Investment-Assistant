@@ -1,0 +1,174 @@
+
+Test Case 1  		<error>
+   Portfolio :  missing
+
+
+Test Case 2  		<error>
+   Transaction :  not a dict
+
+
+Test Case 3  		<error>
+   Transaction :  type missing
+
+
+Test Case 4  		<error>
+   Transaction :  type unknown
+
+
+Test Case 5  		<error>
+   Detail :  buy, cash asset
+
+
+Test Case 6  		<error>
+   Detail :  buy, refused by add_holding
+
+
+Test Case 7  		<error>
+   Detail :  sell, symbol not text
+
+
+Test Case 8  		<error>
+   Detail :  sell, symbol not held
+
+
+Test Case 9  		<error>
+   Detail :  sell, quantity not valid
+
+
+Test Case 10  		<error>
+   Detail :  sell, cash
+
+
+Test Case 11  		<error>
+   Detail :  sell, part of a bond
+
+
+Test Case 12  		<error>
+   Detail :  sell, more than held
+
+
+Test Case 13  		<error>
+   Detail :  dividend, symbol not held
+
+
+Test Case 14  		<error>
+   Detail :  dividend, cash
+
+
+Test Case 15  		<error>
+   Detail :  dividend, amount not valid
+
+
+Test Case 16  		<error>
+   Detail :  deposit, CASH held as a stock
+
+
+Test Case 17  		<error>
+   Detail :  deposit, portfolio full
+
+
+Test Case 18  		<error>
+   Detail :  deposit, amount not valid
+
+
+Test Case 19  		<error>
+   Detail :  withdrawal, more than the cash
+
+
+Test Case 20  		<error>
+   Detail :  withdrawal, no cash held
+
+
+Test Case 21  		<error>
+   Detail :  withdrawal, amount not valid
+
+
+Test Case 22 		(Key = 2.4.1.)
+
+   Portfolio   :  present
+
+   Transaction :  buy
+
+   Detail      :  buy, new stock
+
+
+
+Test Case 23 		(Key = 2.4.2.)
+
+   Portfolio   :  present
+
+   Transaction :  buy
+
+   Detail      :  buy, more of a held stock
+
+
+
+Test Case 24 		(Key = 2.5.5.)
+
+   Portfolio   :  present
+
+   Transaction :  sell
+
+   Detail      :  sell, part of a holding
+
+
+
+Test Case 25 		(Key = 2.5.6.)
+
+   Portfolio   :  present
+
+   Transaction :  sell
+
+   Detail      :  sell, all of a holding
+
+
+
+Test Case 26 		(Key = 2.6.13.)
+
+   Portfolio   :  present
+
+   Transaction :  dividend
+
+   Detail      :  dividend, held symbol
+
+
+
+Test Case 27 		(Key = 2.7.17.)
+
+   Portfolio   :  present
+
+   Transaction :  deposit
+
+   Detail      :  deposit, no cash held
+
+
+
+Test Case 28 		(Key = 2.7.18.)
+
+   Portfolio   :  present
+
+   Transaction :  deposit
+
+   Detail      :  deposit, cash held
+
+
+
+Test Case 29 		(Key = 2.8.22.)
+
+   Portfolio   :  present
+
+   Transaction :  withdrawal
+
+   Detail      :  withdrawal, part of the cash
+
+
+
+Test Case 30 		(Key = 2.8.23.)
+
+   Portfolio   :  present
+
+   Transaction :  withdrawal
+
+   Detail      :  withdrawal, all of the cash
+
+

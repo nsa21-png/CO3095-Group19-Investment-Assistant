@@ -1,0 +1,26 @@
+# TSL specification for portfolio_performance (PIERCY-06)
+
+Parameters:
+
+  Portfolio:
+    missing.                     [error]
+    present.
+
+  Holdings:
+    none.                        [error]
+    one holding.
+    several holdings.            [property several]
+
+  Prices:
+    set for all.                 [property priced]
+    set for some.                [property priced]  [if several]
+    not set.
+
+  Market:
+    above cost.                  [if priced]
+    below cost.                  [if priced]
+    equal to cost.               [if priced]
+
+  Cash:
+    none held.
+    held.

@@ -1,0 +1,35 @@
+# TSL specification for update_prices (PIERCY-05)
+
+Parameters:
+
+  Portfolio:
+    missing.                     [error]
+    present.
+
+  Prices:
+    not a dict.                  [error]
+    empty.                       [error]
+    one entry.                   [property one]
+    several entries.             [property several]
+
+  Unknown symbols:
+    are errors.                  [property strict]
+    are skipped.                 [property skip]
+
+  Symbol:
+    not text.                    [error]
+    not held.                    [error]
+    cash.                        [error]
+    held.
+    held, other case and spaces.
+    not held, skipped.           [if skip]
+
+  Price:
+    not a number.                [error]
+    zero or less.                [error]
+    not finite.                  [error]
+    valid.
+
+  Repeats:
+    same symbol twice.           [error]  [if several]
+    different symbols.           [if several]
