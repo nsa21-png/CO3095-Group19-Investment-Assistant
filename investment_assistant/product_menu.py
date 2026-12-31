@@ -7,7 +7,9 @@ from investment_assistant import menu, profile_menu
 from investment_assistant.products import catalogue_search, price_alerts
 from investment_assistant.products import product_recommendations
 from investment_assistant.products import recommended_asset_mix, watchlist
-from investment_assistant.products import risk_measures
+from investment_assistant.products import risk_measures, portfolio_risk_sustainability
+from investment_assistant import portfolio_menu
+from investment_assistant.portfolio import portfolio_performance
 
 
 def read_price(prompt, default=None):
@@ -115,6 +117,7 @@ class ProductMenu:
             ("Change a demo price and check", self.update_price),
             ("Remove an alert", self.remove_rule),
             ("Risk measures for a product or portfolio", self.show_risk),
+            ("Portfolio risk suitability", self.show_suitability),
         ])
 
     def add_rule(self):
@@ -179,3 +182,20 @@ class ProductMenu:
         print("Volatility shows how much returns varied around their average.")
         print(f"Largest drop from a peak  {result['max_drawdown_pct']:.2f}%")
         print(f"Worst period return  {result['worst_return_pct']:.2f}%")
+
+    @staticmethod
+    def show_suitability():
+        """Compare a saved portfolio with the assessed investor profile."""
+        level = profile_menu.PROFILE_MENU.final_risk()["level"]
+        portfolio = portfolio_menu.PORTFOLIO_MENU.choose()
+        code, report = portfolio_performance(portfolio)
+        if code != "OK":
+            raise ValueError("Choose a portfolio with holdings.")
+        if report["unpriced"]:
+            raise ValueError("Set current prices for all holdings first.")
+        holdings = [(row["asset_type"], row["value"]) for row in report["rows"]]
+        result = portfolio_risk_sustainability(holdings, level)
+        print("Illustrative allocation risk score (not investment advice).")
+        print(f"Risk profile: {result['level']}")
+        print(f"Portfolio score: {result['score']:.2f}; limit: {result['limit']}")
+        print("Within profile" if result["suitable"] else "Above profile risk limit")

@@ -1,0 +1,16 @@
+# DAVID-08
+Parameters:
+
+Asset type:
+    Cash.
+    Bond.
+    Fund.
+    ETF.
+    Stock.
+    Share.
+    Crypto.
+
+Risk profile:
+    Low.
+    Medium.
+    High.

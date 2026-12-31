@@ -1,0 +1,104 @@
+Test Case 1             (Key = 1.1.)
+   Asset type   :  Cash
+   Risk profile :  Low
+
+
+Test Case 2             (Key = 1.2.)
+   Asset type   :  Cash
+   Risk profile :  Medium
+
+
+Test Case 3             (Key = 1.3.)
+   Asset type   :  Cash
+   Risk profile :  High
+
+
+Test Case 4             (Key = 2.1.)
+   Asset type   :  Bond
+   Risk profile :  Low
+
+
+Test Case 5             (Key = 2.2.)
+   Asset type   :  Bond
+   Risk profile :  Medium
+
+
+Test Case 6             (Key = 2.3.)
+   Asset type   :  Bond
+   Risk profile :  High
+
+
+Test Case 7             (Key = 3.1.)
+   Asset type   :  Fund
+   Risk profile :  Low
+
+
+Test Case 8             (Key = 3.2.)
+   Asset type   :  Fund
+   Risk profile :  Medium
+
+
+Test Case 9             (Key = 3.3.)
+   Asset type   :  Fund
+   Risk profile :  High
+
+
+Test Case 10            (Key = 4.1.)
+   Asset type   :  ETF
+   Risk profile :  Low
+
+
+Test Case 11            (Key = 4.2.)
+   Asset type   :  ETF
+   Risk profile :  Medium
+
+
+Test Case 12            (Key = 4.3.)
+   Asset type   :  ETF
+   Risk profile :  High
+
+
+Test Case 13            (Key = 5.1.)
+   Asset type   :  Stock
+   Risk profile :  Low
+
+
+Test Case 14            (Key = 5.2.)
+   Asset type   :  Stock
+   Risk profile :  Medium
+
+
+Test Case 15            (Key = 5.3.)
+   Asset type   :  Stock
+   Risk profile :  High
+
+
+Test Case 16            (Key = 6.1.)
+   Asset type   :  Share
+   Risk profile :  Low
+
+
+Test Case 17            (Key = 6.2.)
+   Asset type   :  Share
+   Risk profile :  Medium
+
+
+Test Case 18            (Key = 6.3.)
+   Asset type   :  Share
+   Risk profile :  High
+
+
+Test Case 19            (Key = 7.1.)
+   Asset type   :  Crypto
+   Risk profile :  Low
+
+
+Test Case 20            (Key = 7.2.)
+   Asset type   :  Crypto
+   Risk profile :  Medium
+
+
+Test Case 21            (Key = 7.3.)
+   Asset type   :  Crypto
+   Risk profile :  High
+
