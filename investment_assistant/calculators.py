@@ -35,6 +35,9 @@ PLAN_TO_AGE = 90
 STATE_PENSION_AGE = 67
 # Rounding to pennies each month can move a comparison by a few pence.
 SMALL_DIFFERENCE = 1
+MIN_DRIP_MONTHS = 2
+MAX_DRIP_MONTHS = 60
+MAX_FALL = 90
 
 
 def project_growth(lump_sum, monthly_contribution, annual_rate, years,
@@ -580,5 +583,74 @@ def compare_debt_and_investing(debt, debt_rate, payment, spare,
     }
 
 
-def compare_lump_sum_and_drip_feed():
-    """NED-09: Compare a lump sum with monthly drip-feeding."""
+def compare_lump_sum_and_drip_feed(amount, months, annual_rate, cash_rate,
+                                   fall, fall_month):
+    """NED-09: Compare a lump sum with monthly drip-feeding.
+
+    The lump sum is all invested at the start. Drip-feeding invests an
+    equal share of the cash left at the start of each month, and the rest
+    earns interest until it is used. The market grows each month, except
+    in fall_month, when it falls.
+
+    Args:
+        amount: Money to invest, in pounds.
+        months: Whole number of months to drip-feed over, from 2 to 60.
+        annual_rate: Expected yearly growth of the market, as a percentage.
+        cash_rate: Yearly interest on the cash waiting, as a percentage.
+        fall: Size of the market fall to test, from 0 to 90 percent. Use 0
+            for no fall.
+        fall_month: Month when the market falls, from 1 to months.
+
+    Returns:
+        A dictionary with the final value and the lowest value on the way
+        for each option, the difference and which option is ahead ("lump
+        sum", "drip-feeding" or "same").
+
+    Raises:
+        ValueError: If an input is outside its allowed range.
+    """
+    if amount <= 0:
+        raise ValueError("Amount to invest must be above 0.")
+    if months < MIN_DRIP_MONTHS or months > MAX_DRIP_MONTHS:
+        raise ValueError("Months must be from 2 to 60.")
+    if annual_rate <= MIN_RATE or annual_rate > MAX_RATE:
+        raise ValueError("Annual rate must be above -100 and up to 100.")
+    if cash_rate < 0 or cash_rate > MAX_RATE:
+        raise ValueError("Cash interest must be from 0 to 100.")
+    if fall < 0 or fall > MAX_FALL:
+        raise ValueError("Market fall must be from 0 to 90.")
+    if fall_month < 1 or fall_month > months:
+        raise ValueError("The fall must be in one of the months.")
+
+    monthly_growth = (1 + annual_rate / 100) ** (1 / MONTHS_PER_YEAR)
+    monthly_interest = (1 + cash_rate / 100) ** (1 / MONTHS_PER_YEAR)
+    lump_sum = lump_lowest = drip_lowest = cash = amount
+    invested = 0
+    for month in range(1, months + 1):
+        payment = cash / (months - month + 1)
+        invested += payment
+        cash = (cash - payment) * monthly_interest
+        change = monthly_growth
+        if fall > 0 and month == fall_month:
+            change = 1 - fall / 100
+        lump_sum *= change
+        invested *= change
+        lump_lowest = min(lump_lowest, lump_sum)
+        drip_lowest = min(drip_lowest, invested + cash)
+
+    difference = round(lump_sum - invested, 2)
+    if difference > 0:
+        ahead = "lump sum"
+    elif difference < 0:
+        ahead = "drip-feeding"
+    else:
+        ahead = "same"
+
+    return {
+        "lump_sum": round(lump_sum, 2),
+        "drip_feed": round(invested, 2),
+        "lump_sum_lowest": round(lump_lowest, 2),
+        "drip_feed_lowest": round(drip_lowest, 2),
+        "difference": abs(difference),
+        "ahead": ahead,
+    }

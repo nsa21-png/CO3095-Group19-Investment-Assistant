@@ -19,6 +19,8 @@ B12 number of dividends wrong  test_b12        test_b13
 B13 a band is taxed            test_b13        loop exit, same test
 B14 income is never short      test_b14        test_b14
 B15 advice is no difference    test_b15        test_b15
+B16 a market fall is tested    test_b16        test_b16
+B17 neither option is ahead    test_b17        test_b16
 """
 
 import io
@@ -43,7 +45,7 @@ class TestMenuBranches(unittest.TestCase):
 
     def test_b2_true(self):
         """Expected: a message, then the menu closes."""
-        self.assertIn("not on the list", output_for(["9", "0"]))
+        self.assertIn("not on the list", output_for(["99", "0"]))
 
     def test_b3_false(self):
         """Expected: asked again after text and after infinity."""
@@ -142,6 +144,21 @@ class TestMenuBranches(unittest.TestCase):
                 output = output_for(["8", "9000", debt_rate, "100", "100",
                                      "0", "1", "0"])
                 self.assertIn(expected, output)
+
+    def test_b16(self):
+        """Expected: the month is asked for only when there is a fall."""
+        cases = [(["10", "1"], "Ahead: drip-feeding"),
+                 (["0"], "Ahead: lump sum")]
+        for fall, expected in cases:
+            with self.subTest(expected=expected):
+                output = output_for(
+                    ["9", "2000", "2", "10", "0"] + fall + ["0"])
+                self.assertIn(expected, output)
+
+    def test_b17(self):
+        """Expected: the same, with no growth, interest or fall."""
+        output = output_for(["9", "2000", "2", "0", "0", "0", "0"])
+        self.assertIn("Both options come out the same.", output)
 
 
 if __name__ == "__main__":

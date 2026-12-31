@@ -3,7 +3,8 @@
 from investment_assistant import menu
 from investment_assistant.calculators import (
     MAX_DIVIDENDS, MAX_PLATFORMS, MAX_SALES, MAX_YEARS, MIN_PLATFORMS,
-    calculate_returns, compare_debt_and_investing, compare_platform_costs,
+    calculate_returns, compare_debt_and_investing,
+    compare_lump_sum_and_drip_feed, compare_platform_costs,
     estimate_capital_gains_tax, estimate_dividend_tax, fee_impact,
     project_growth, project_retirement_income)
 
@@ -19,6 +20,7 @@ def open_menu():
         ("Estimate dividend tax", show_dividend_tax),
         ("Project retirement income", show_retirement_income),
         ("Pay off debt or invest", show_debt_or_invest),
+        ("Compare a lump sum with drip-feeding", show_lump_sum_or_drip_feed),
     ])
 
 
@@ -201,3 +203,28 @@ def show_debt_or_invest():
         print(f"Better option: {result['advice']}, "
               f"by £{result['difference']:,.2f}.")
     print("Debt interest is certain but investment growth is not.")
+
+
+def show_lump_sum_or_drip_feed():
+    """NED-09: Ask for the details and show the trade-off."""
+    amount = menu.read_number("Amount to invest (£): ")
+    months = menu.read_number("Months to drip-feed over: ", int)
+    rate = menu.read_number("Expected yearly growth (%): ")
+    cash_rate = menu.read_number("Yearly interest on cash waiting (%): ")
+    fall = menu.read_number("Market fall to test (%, 0 for none): ")
+    fall_month = 1
+    if fall > 0:
+        fall_month = menu.read_number("Month of the fall: ", int)
+    result = compare_lump_sum_and_drip_feed(
+        amount, months, rate, cash_rate, fall, fall_month)
+    print(f"\nAfter {months} months:")
+    print(f"Lump sum: £{result['lump_sum']:,.2f} "
+          f"(lowest point £{result['lump_sum_lowest']:,.2f})")
+    print(f"Drip-feeding: £{result['drip_feed']:,.2f} "
+          f"(lowest point £{result['drip_feed_lowest']:,.2f})")
+    if result["ahead"] == "same":
+        print("Both options come out the same.")
+    else:
+        print(f"Ahead: {result['ahead']}, by £{result['difference']:,.2f}.")
+    print("A lump sum has longer to grow. Drip-feeding loses less if the "
+          "market falls early.")
