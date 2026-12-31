@@ -15,8 +15,8 @@ class TestDiversificationMenu(unittest.TestCase):
         self.enterContext(patch.object(PORTFOLIO_MENU, "portfolios", {}))
 
     def test_missing_and_empty_portfolios(self):
-        output = session("6", "10", "1", "Demo", "ISA", "GBP", "21",
-                         "10", "unknown", "10", "Demo", "0", "0")
+        output = session("6", "12", "1", "Demo", "ISA", "GBP", "21",
+                         "12", "unknown", "12", "Demo", "0", "0")
         self.assertIn("Create a portfolio first", output)
         self.assertIn("There is no portfolio called 'unknown'", output)
         self.assertIn("This portfolio has no holdings yet", output)
@@ -26,9 +26,9 @@ class TestDiversificationMenu(unittest.TestCase):
         output = session("6", "1", "Demo", "ISA", "GBP", "21",
                          "2", "Demo", "AAA", "stock", "2", "30", "",
                          "2", "Demo", "BBB", "fund", "1", "40", "",
-                         "10", "Demo", "7", "Demo", "AAA", "20", "",
-                         "10", "demo", "0", "0")
-        self.assertIn("10. Diversification score", output)
+                         "12", "Demo", "7", "Demo", "AAA", "20", "",
+                         "12", "demo", "0", "0")
+        self.assertIn("12. Diversification score", output)
         first, second = output.split("Diversification score for Demo  ")[1:]
         self.assertIn("48.00/100", first)
         self.assertIn("Largest holding  AAA  60.00%", first)
@@ -44,7 +44,7 @@ class TestDiversificationMenu(unittest.TestCase):
                          "6", "US", "deposit", "75",
                          "2", "US", "XYZ", "stock", "1", "20", "",
                          "7", "US", "XYZ", "25", "",
-                         "10", "US", "0", "0")
+                         "12", "US", "0", "0")
         self.assertIn("37.50/100", output)
         self.assertIn("Largest holding  CASH  75.00%", output)
         self.assertNotIn("Valued at cost", output)

@@ -1,0 +1,38 @@
+# TSL specification for record_dated_transaction (PIERCY-07)
+
+Parameters:
+
+  Portfolio:
+    missing.                     [error]
+    present.
+
+  Transaction:
+    not a dict.                  [error]
+    a dict.
+
+  Type:
+    another type.                [error]
+    sell.                        [property sell]
+    dividend.                    [property dividend]
+
+  Date:
+    a real date.
+    not a real date.
+
+  Price:
+    above 0.                     [if sell]
+    0 or less.                   [if sell]
+    not a number.                [if sell]
+
+  Symbol:
+    held.
+    not held.
+    the cash holding.            [if dividend]
+
+  Quantity:
+    within the units held.       [if sell]
+    more than the units held.    [if sell]
+
+  Amount:
+    above 0.                     [if dividend]
+    0.                           [if dividend]

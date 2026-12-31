@@ -1,0 +1,21 @@
+# TSL specification for parse_date (PIERCY-07)
+
+Parameters:
+
+  Text:
+    not text.                    [error]
+    wrong shape.                 [error]
+    year month day.
+
+  Spaces:
+    none.
+    around it.
+
+  Year:
+    too early.
+    in range.
+    too late.
+
+  Day:
+    a real day.
+    not in the month.

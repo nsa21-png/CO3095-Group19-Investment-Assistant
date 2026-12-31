@@ -1,0 +1,40 @@
+# TSL specification for compare_debt_and_investing (NED-08)
+
+Parameters:
+
+  Debt:
+    zero or less.                [error]
+    above zero.
+
+  Debt interest:
+    below 0.                     [error]
+    above 100.                   [error]
+    zero.                        [single]
+    lower than the growth.
+    same as the growth.
+    higher than the growth.
+
+  Normal payment:
+    negative.                    [error]
+    zero.                        [single]
+    positive.
+
+  Spare money:
+    zero or less.                [error]
+    above zero.
+
+  Growth:
+    at or below -100.            [error]
+    above 100.                   [error]
+    negative.                    [single]
+    zero or more.
+
+  Years:
+    below 1.                     [error]
+    above 60.                    [error]
+    from 1 to 60.
+
+  Debt cleared:
+    by both options.
+    only when it is paid first.
+    by neither option.

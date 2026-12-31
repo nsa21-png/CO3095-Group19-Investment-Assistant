@@ -1,0 +1,39 @@
+# TSL specification for compare_lump_sum_and_drip_feed (NED-09)
+
+Parameters:
+
+  Amount:
+    zero or less.                [error]
+    above zero.
+
+  Months:
+    below 2.                     [error]
+    above 60.                    [error]
+    from 2 to 60.
+
+  Yearly growth:
+    at or below -100.            [error]
+    above 100.                   [error]
+    negative.                    [single]
+    zero.
+    positive.
+
+  Cash interest:
+    below 0.                     [error]
+    above 100.                   [error]
+    above zero.                  [single]
+    zero.
+
+  Market fall:
+    below 0.                     [error]
+    above 90.                    [error]
+    none.
+    small.                       [property fall]
+    large.                       [property fall]
+
+  Month of the fall:
+    before the first.            [error]
+    after the last.              [error]
+    first.                       [if fall]
+    middle.                      [if fall]
+    last.                        [if fall]

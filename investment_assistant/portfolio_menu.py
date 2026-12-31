@@ -1,12 +1,13 @@
 """Text menu for portfolios: create, add holdings, record transactions,
-set prices, show performance, view, save and load."""
+set prices, show performance, tax-year report, view, save and load."""
 
 from investment_assistant import menu
 from investment_assistant.products import diversification_score
 from investment_assistant.portfolio import (
     ACCOUNT_TYPES, ASSET_TYPES, MAX_NAME_LENGTH, OK, SUPPORTED_CURRENCIES,
     TRANSACTION_TYPES, add_holding, apply_transaction, create_portfolio,
-    load_portfolios, load_prices_csv, portfolio_performance, save_portfolios,
+    load_portfolios, load_prices_csv, portfolio_performance,
+    record_dated_transaction, save_portfolios, tax_year_report,
     update_prices)
 
 DEFAULT_FILE = "portfolios.json"
@@ -88,6 +89,13 @@ MESSAGES = {
     "TOO_MANY_ROWS": "The file has more than 1,000 prices.",
     "CSV_INVALID": "The file is not valid CSV.",
     "EMPTY_PORTFOLIO": "This portfolio has no holdings yet.",
+    "DATE_INVALID": "The date must be a real date written as YYYY-MM-DD, "
+                    "from the year 2000 to 2100.",
+    "TYPE_NOT_DATED": "Only a sale (sell) or a dividend is given a date. "
+                      "Use Record a transaction for the others.",
+    "TAX_YEAR_INVALID": "The tax year must be the year it starts in, such "
+                        "as 2026, or like 2026/27, from 2000 to 2100.",
+    "NO_ACTIVITY": "No sales or dividends are recorded in that tax year.",
 }
 
 
@@ -143,6 +151,37 @@ def performance_lines(name, report):
     return lines
 
 
+def tax_report_lines(name, report):
+    """Return the lines of text that show a tax-year report."""
+    lines = [f"{name} tax year {report['tax_year']} "
+             f"({report['start']} to {report['end']}, {report['currency']})"]
+    if report["sales"]:
+        lines.append(f"  {'Date':<12}{'Symbol':<10}{'Units':>10}"
+                     f"{'Proceeds':>13}{'Cost':>13}{'Gain':>12}")
+        for row in report["sales"]:
+            lines.append(
+                f"  {row['date']:<12}{row['symbol']:<10}"
+                f"{row['quantity']:>10,.10g}{row['proceeds']:>13,.2f}"
+                f"{row['cost']:>13,.2f}{row['gain']:>12,.2f}")
+        lines.append(f"Gains {report['gains']:,.2f}, losses "
+                     f"{report['losses']:,.2f}, net gain "
+                     f"{report['net_gain']:,.2f}")
+    else:
+        lines.append("No sales in this tax year.")
+    if report["dividends"]:
+        lines.append(f"  {'Date':<12}{'Symbol':<10}{'Amount':>13}")
+        for row in report["dividends"]:
+            lines.append(f"  {row['date']:<12}{row['symbol']:<10}"
+                         f"{row['amount']:>13,.2f}")
+        lines.append(f"Dividends in total {report['dividend_total']:,.2f}")
+    else:
+        lines.append("No dividends in this tax year.")
+    if not report["taxable"]:
+        lines.append(f"{report['account_type']} accounts are tax-free in "
+                     "this program, so this is for your records only.")
+    return lines
+
+
 class PortfolioMenu:
     """Menu actions, keeping the portfolios until the program closes."""
 
@@ -161,6 +200,8 @@ class PortfolioMenu:
             ("Set prices by hand", self.set_prices),
             ("Load prices from a CSV file", self.load_prices),
             ("Show performance", self.performance),
+            ("Record a sale or dividend with a date", self.record_dated),
+            ("Show a tax-year report", self.tax_report),
             ("Diversification score", self.diversification),
         ])
 
@@ -306,6 +347,40 @@ class PortfolioMenu:
             print(describe(code))
             return
         print("\n".join(performance_lines(portfolio.name, report)))
+
+    def record_dated(self):
+        """PIERCY-07: Record a sale or a dividend with its date."""
+        portfolio = self.choose()
+        kind = input("Sale or dividend (sell, dividend): ").strip().lower()
+        if kind not in ("sell", "dividend"):
+            print(describe("TYPE_NOT_DATED"))
+            return
+        transaction = {"type": kind, "date": input("Date (YYYY-MM-DD): "),
+                       "symbol": input("Symbol, for example VUSA: ")}
+        if kind == "sell":
+            transaction["quantity"] = menu.read_number("Quantity: ")
+            transaction["price"] = menu.read_number(
+                f"Price per unit it sold for, in {portfolio.base_currency}: ")
+        else:
+            transaction["amount"] = menu.read_number(
+                f"Amount in {portfolio.base_currency}: ")
+        code, holding = record_dated_transaction(portfolio, transaction)
+        if code != OK:
+            print(describe(code))
+            return
+        print(f"Recorded the {kind} of {transaction['date'].strip()} "
+              f"in {portfolio.name}:")
+        print(holding_line(holding))
+
+    def tax_report(self):
+        """PIERCY-07: Show the sales and dividends of a tax year."""
+        portfolio = self.choose()
+        year = input("Tax year, such as 2026/27 (starts on 6 April 2026): ")
+        code, report = tax_year_report(portfolio, year)
+        if code != OK:
+            print(describe(code))
+            return
+        print("\n".join(tax_report_lines(portfolio.name, report)))
 
     def diversification(self):
         """Score the same holdings and prices used on the performance screen."""

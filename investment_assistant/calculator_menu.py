@@ -3,9 +3,10 @@
 from investment_assistant import menu
 from investment_assistant.calculators import (
     MAX_DIVIDENDS, MAX_PLATFORMS, MAX_SALES, MAX_YEARS, MIN_PLATFORMS,
-    calculate_returns, compare_platform_costs, estimate_capital_gains_tax,
-    estimate_dividend_tax, fee_impact, project_growth,
-    project_retirement_income)
+    calculate_returns, compare_debt_and_investing,
+    compare_lump_sum_and_drip_feed, compare_platform_costs,
+    estimate_capital_gains_tax, estimate_dividend_tax, fee_impact,
+    project_growth, project_retirement_income)
 
 
 def open_menu():
@@ -18,6 +19,8 @@ def open_menu():
         ("Estimate Capital Gains Tax", show_capital_gains_tax),
         ("Estimate dividend tax", show_dividend_tax),
         ("Project retirement income", show_retirement_income),
+        ("Pay off debt or invest", show_debt_or_invest),
+        ("Compare a lump sum with drip-feeding", show_lump_sum_or_drip_feed),
     ])
 
 
@@ -177,3 +180,51 @@ def show_retirement_income():
         print(f"Your lowest yearly income would be £{lowest:,.2f}.")
     print("Tax is not included. The State Pension starts at 67 here, but it "
           "starts at 68 if you were born after 5 April 1977.")
+
+
+def show_debt_or_invest():
+    """NED-08: Ask for the details and show the better option."""
+    result = compare_debt_and_investing(
+        menu.read_number("Amount you owe (£): "),
+        menu.read_number("Yearly interest on the debt (%): "),
+        menu.read_number("Normal monthly payment (£): "),
+        menu.read_number("Spare money each month (£): "),
+        menu.read_number("Expected yearly growth of investments (%): "),
+        menu.read_number("Number of years to compare: ", int))
+    print("\nInvestments less debt at the end:")
+    for name, option in [("Pay off debt first", "debt_first"),
+                         ("Invest first", "invest_first")]:
+        month = result[option + "_cleared"]
+        when = f"debt cleared in month {month}" if month else "still in debt"
+        print(f"{name}: £{result[option]:,.2f} ({when})")
+    if result["advice"] == "no difference":
+        print("Both options come out about the same.")
+    else:
+        print(f"Better option: {result['advice']}, "
+              f"by £{result['difference']:,.2f}.")
+    print("Debt interest is certain but investment growth is not.")
+
+
+def show_lump_sum_or_drip_feed():
+    """NED-09: Ask for the details and show the trade-off."""
+    amount = menu.read_number("Amount to invest (£): ")
+    months = menu.read_number("Months to drip-feed over: ", int)
+    rate = menu.read_number("Expected yearly growth (%): ")
+    cash_rate = menu.read_number("Yearly interest on cash waiting (%): ")
+    fall = menu.read_number("Market fall to test (%, 0 for none): ")
+    fall_month = 1
+    if fall > 0:
+        fall_month = menu.read_number("Month of the fall: ", int)
+    result = compare_lump_sum_and_drip_feed(
+        amount, months, rate, cash_rate, fall, fall_month)
+    print(f"\nAfter {months} months:")
+    print(f"Lump sum: £{result['lump_sum']:,.2f} "
+          f"(lowest point £{result['lump_sum_lowest']:,.2f})")
+    print(f"Drip-feeding: £{result['drip_feed']:,.2f} "
+          f"(lowest point £{result['drip_feed_lowest']:,.2f})")
+    if result["ahead"] == "same":
+        print("Both options come out the same.")
+    else:
+        print(f"Ahead: {result['ahead']}, by £{result['difference']:,.2f}.")
+    print("A lump sum has longer to grow. Drip-feeding loses less if the "
+          "market falls early.")

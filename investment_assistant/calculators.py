@@ -33,6 +33,11 @@ PLAN_TO_AGE = 90
 # State Pension age if born from 6 March 1961 to 5 April 1977, from
 # https://www.gov.uk/government/publications/state-pension-age-timetable
 STATE_PENSION_AGE = 67
+# Rounding to pennies each month can move a comparison by a few pence.
+SMALL_DIFFERENCE = 1
+MIN_DRIP_MONTHS = 2
+MAX_DRIP_MONTHS = 60
+MAX_FALL = 90
 
 
 def project_growth(lump_sum, monthly_contribution, annual_rate, years,
@@ -505,9 +510,147 @@ def project_retirement_income(age, retirement_age, savings,
     }
 
 
-def compare_debt_and_investing():
-    """NED-08: Compare paying off debt with investing."""
+def compare_debt_and_investing(debt, debt_rate, payment, spare,
+                               growth_rate, years):
+    """NED-08: Compare paying off debt first with investing first.
+
+    Both options use the same money each month. Paying off debt first adds
+    the spare money to the normal payment until the debt is cleared.
+    Investing first puts the spare money into investments from the start.
+    Once a debt is cleared, all of the money is invested.
+
+    Args:
+        debt: Amount owed today, in pounds.
+        debt_rate: Yearly interest on the debt, as a percentage.
+        payment: Normal payment to the debt each month, in pounds.
+        spare: Extra money left each month, in pounds.
+        growth_rate: Expected yearly growth of investments, as a
+            percentage.
+        years: Whole number of years to compare, from 1 to 60.
+
+    Returns:
+        A dictionary with the investments less debt at the end and the
+        month the debt is cleared (None if it is not) for each option, the
+        difference, and the advice ("pay off debt", "invest" or "no
+        difference" if it is under £1).
+
+    Raises:
+        ValueError: If an input is outside its allowed range.
+    """
+    if debt <= 0 or spare <= 0 or payment < 0:
+        raise ValueError("Enter a debt and spare money above 0, and a "
+                         "payment of 0 or more.")
+    if debt_rate < 0 or debt_rate > MAX_RATE:
+        raise ValueError("Debt interest must be from 0 to 100.")
+    if growth_rate <= MIN_RATE or growth_rate > MAX_RATE:
+        raise ValueError("Growth must be above -100 and up to 100.")
+    if years < 1 or years > MAX_YEARS:
+        raise ValueError("Years must be from 1 to 60.")
+
+    monthly_interest = (1 + debt_rate / 100) ** (1 / MONTHS_PER_YEAR)
+    monthly_growth = (1 + growth_rate / 100) ** (1 / MONTHS_PER_YEAR)
+    worth = []
+    cleared = []
+    for extra in (spare, 0):
+        owed = debt
+        invested = 0
+        cleared_month = None
+        for month in range(1, years * MONTHS_PER_YEAR + 1):
+            owed = round(owed * monthly_interest, 2)
+            paid = min(owed, payment + extra)
+            owed = round(owed - paid, 2)
+            invested = invested * monthly_growth + payment + spare - paid
+            if owed == 0 and cleared_month is None:
+                cleared_month = month
+        worth.append(round(invested - owed, 2))
+        cleared.append(cleared_month)
+
+    difference = round(worth[0] - worth[1], 2)
+    if difference >= SMALL_DIFFERENCE:
+        advice = "pay off debt"
+    elif difference <= -SMALL_DIFFERENCE:
+        advice = "invest"
+    else:
+        advice = "no difference"
+
+    return {
+        "debt_first": worth[0],
+        "invest_first": worth[1],
+        "debt_first_cleared": cleared[0],
+        "invest_first_cleared": cleared[1],
+        "difference": abs(difference),
+        "advice": advice,
+    }
 
 
-def compare_lump_sum_and_drip_feed():
-    """NED-09: Compare a lump sum with monthly drip-feeding."""
+def compare_lump_sum_and_drip_feed(amount, months, annual_rate, cash_rate,
+                                   fall, fall_month):
+    """NED-09: Compare a lump sum with monthly drip-feeding.
+
+    The lump sum is all invested at the start. Drip-feeding invests an
+    equal share of the cash left at the start of each month, and the rest
+    earns interest until it is used. The market grows each month, except
+    in fall_month, when it falls.
+
+    Args:
+        amount: Money to invest, in pounds.
+        months: Whole number of months to drip-feed over, from 2 to 60.
+        annual_rate: Expected yearly growth of the market, as a percentage.
+        cash_rate: Yearly interest on the cash waiting, as a percentage.
+        fall: Size of the market fall to test, from 0 to 90 percent. Use 0
+            for no fall.
+        fall_month: Month when the market falls, from 1 to months.
+
+    Returns:
+        A dictionary with the final value and the lowest value on the way
+        for each option, the difference and which option is ahead ("lump
+        sum", "drip-feeding" or "same").
+
+    Raises:
+        ValueError: If an input is outside its allowed range.
+    """
+    if amount <= 0:
+        raise ValueError("Amount to invest must be above 0.")
+    if months < MIN_DRIP_MONTHS or months > MAX_DRIP_MONTHS:
+        raise ValueError("Months must be from 2 to 60.")
+    if annual_rate <= MIN_RATE or annual_rate > MAX_RATE:
+        raise ValueError("Annual rate must be above -100 and up to 100.")
+    if cash_rate < 0 or cash_rate > MAX_RATE:
+        raise ValueError("Cash interest must be from 0 to 100.")
+    if fall < 0 or fall > MAX_FALL:
+        raise ValueError("Market fall must be from 0 to 90.")
+    if fall_month < 1 or fall_month > months:
+        raise ValueError("The fall must be in one of the months.")
+
+    monthly_growth = (1 + annual_rate / 100) ** (1 / MONTHS_PER_YEAR)
+    monthly_interest = (1 + cash_rate / 100) ** (1 / MONTHS_PER_YEAR)
+    lump_sum = lump_lowest = drip_lowest = cash = amount
+    invested = 0
+    for month in range(1, months + 1):
+        payment = cash / (months - month + 1)
+        invested += payment
+        cash = (cash - payment) * monthly_interest
+        change = monthly_growth
+        if fall > 0 and month == fall_month:
+            change = 1 - fall / 100
+        lump_sum *= change
+        invested *= change
+        lump_lowest = min(lump_lowest, lump_sum)
+        drip_lowest = min(drip_lowest, invested + cash)
+
+    difference = round(lump_sum - invested, 2)
+    if difference > 0:
+        ahead = "lump sum"
+    elif difference < 0:
+        ahead = "drip-feeding"
+    else:
+        ahead = "same"
+
+    return {
+        "lump_sum": round(lump_sum, 2),
+        "drip_feed": round(invested, 2),
+        "lump_sum_lowest": round(lump_lowest, 2),
+        "drip_feed_lowest": round(drip_lowest, 2),
+        "difference": abs(difference),
+        "ahead": ahead,
+    }
