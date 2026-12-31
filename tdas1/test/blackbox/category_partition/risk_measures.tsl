@@ -1,0 +1,199 @@
+
+Test Case 1  		<error>
+   Scenario :  Text input
+
+
+Test Case 2  		<error>
+   Scenario :  Empty series
+
+
+Test Case 3  		<error>
+   Scenario :  Single point
+
+
+Test Case 4  		<error>
+   Scenario :  Invalid start
+
+
+Test Case 5  		<error>
+   Scenario :  Start at zero
+
+
+Test Case 6  		<error>
+   Scenario :  Zero before end
+
+
+Test Case 7  		<error>
+   Scenario :  Invalid total
+
+
+Test Case 8  		<error>
+   Scenario :  Fractional penny
+
+
+Test Case 9  		(Key = 1.1.1.1.)
+   Scale      :  Product
+   First      :  Rise
+   Second     :  Rise
+   Scenario   :  Ordinary
+
+
+Test Case 10 		(Key = 1.1.2.1.)
+   Scale      :  Product
+   First      :  Rise
+   Second     :  Flat
+   Scenario   :  Ordinary
+
+
+Test Case 11 		(Key = 1.1.3.1.)
+   Scale      :  Product
+   First      :  Rise
+   Second     :  Fall
+   Scenario   :  Ordinary
+
+
+Test Case 12 		(Key = 1.1.4.1.)
+   Scale      :  Product
+   First      :  Rise
+   Second     :  Complete loss
+   Scenario   :  Ordinary
+
+
+Test Case 13 		(Key = 1.2.1.1.)
+   Scale      :  Product
+   First      :  Flat
+   Second     :  Rise
+   Scenario   :  Ordinary
+
+
+Test Case 14 		(Key = 1.2.2.1.)
+   Scale      :  Product
+   First      :  Flat
+   Second     :  Flat
+   Scenario   :  Ordinary
+
+
+Test Case 15 		(Key = 1.2.3.1.)
+   Scale      :  Product
+   First      :  Flat
+   Second     :  Fall
+   Scenario   :  Ordinary
+
+
+Test Case 16 		(Key = 1.2.4.1.)
+   Scale      :  Product
+   First      :  Flat
+   Second     :  Complete loss
+   Scenario   :  Ordinary
+
+
+Test Case 17 		(Key = 1.3.1.1.)
+   Scale      :  Product
+   First      :  Fall
+   Second     :  Rise
+   Scenario   :  Ordinary
+
+
+Test Case 18 		(Key = 1.3.2.1.)
+   Scale      :  Product
+   First      :  Fall
+   Second     :  Flat
+   Scenario   :  Ordinary
+
+
+Test Case 19 		(Key = 1.3.3.1.)
+   Scale      :  Product
+   First      :  Fall
+   Second     :  Fall
+   Scenario   :  Ordinary
+
+
+Test Case 20 		(Key = 1.3.4.1.)
+   Scale      :  Product
+   First      :  Fall
+   Second     :  Complete loss
+   Scenario   :  Ordinary
+
+
+Test Case 21 		(Key = 2.1.1.1.)
+   Scale      :  Portfolio
+   First      :  Rise
+   Second     :  Rise
+   Scenario   :  Ordinary
+
+
+Test Case 22 		(Key = 2.1.2.1.)
+   Scale      :  Portfolio
+   First      :  Rise
+   Second     :  Flat
+   Scenario   :  Ordinary
+
+
+Test Case 23 		(Key = 2.1.3.1.)
+   Scale      :  Portfolio
+   First      :  Rise
+   Second     :  Fall
+   Scenario   :  Ordinary
+
+
+Test Case 24 		(Key = 2.1.4.1.)
+   Scale      :  Portfolio
+   First      :  Rise
+   Second     :  Complete loss
+   Scenario   :  Ordinary
+
+
+Test Case 25 		(Key = 2.2.1.1.)
+   Scale      :  Portfolio
+   First      :  Flat
+   Second     :  Rise
+   Scenario   :  Ordinary
+
+
+Test Case 26 		(Key = 2.2.2.1.)
+   Scale      :  Portfolio
+   First      :  Flat
+   Second     :  Flat
+   Scenario   :  Ordinary
+
+
+Test Case 27 		(Key = 2.2.3.1.)
+   Scale      :  Portfolio
+   First      :  Flat
+   Second     :  Fall
+   Scenario   :  Ordinary
+
+
+Test Case 28 		(Key = 2.2.4.1.)
+   Scale      :  Portfolio
+   First      :  Flat
+   Second     :  Complete loss
+   Scenario   :  Ordinary
+
+
+Test Case 29 		(Key = 2.3.1.1.)
+   Scale      :  Portfolio
+   First      :  Fall
+   Second     :  Rise
+   Scenario   :  Ordinary
+
+
+Test Case 30 		(Key = 2.3.2.1.)
+   Scale      :  Portfolio
+   First      :  Fall
+   Second     :  Flat
+   Scenario   :  Ordinary
+
+
+Test Case 31 		(Key = 2.3.3.1.)
+   Scale      :  Portfolio
+   First      :  Fall
+   Second     :  Fall
+   Scenario   :  Ordinary
+
+
+Test Case 32 		(Key = 2.3.4.1.)
+   Scale      :  Portfolio
+   First      :  Fall
+   Second     :  Complete loss
+   Scenario   :  Ordinary

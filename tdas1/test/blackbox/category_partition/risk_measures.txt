@@ -1,0 +1,25 @@
+# DAVID-06
+Parameters:
+
+Scale:
+    Product.
+    Portfolio.
+First:
+    Rise.
+    Flat.
+    Fall.
+Second:
+    Rise.
+    Flat.
+    Fall.
+    Complete loss.
+Scenario:
+    Ordinary.
+    Text input. [error]
+    Empty series. [error]
+    Single point. [error]
+    Invalid start. [error]
+    Start at zero. [error]
+    Zero before end. [error]
+    Invalid total. [error]
+    Fractional penny. [error]

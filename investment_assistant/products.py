@@ -1,6 +1,7 @@
 """Investment product management. All monetary inputs are in pounds."""
 
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
+from statistics import pstdev
 
 
 def _pounds(value):
@@ -161,59 +162,108 @@ def recommended_asset_mix(risk_profile, contributions=()):
 
 
 def product_recommendations(catalogue, asset_mix):
-        """Pick one product per category, keeping the first on a tie."""
-        if not isinstance(catalogue, dict):
-            raise ValueError("Expected a product catalogue.")
-        if not isinstance(asset_mix, dict):
-            raise ValueError("Expected an asset mix.")
+    """Pick one product per category, keeping the first on a tie."""
+    if not isinstance(catalogue, dict):
+        raise ValueError("Expected a product catalogue.")
+    if not isinstance(asset_mix, dict):
+        raise ValueError("Expected an asset mix.")
 
-        budgets = asset_mix.get("pence")
-        kinds = {"bond", "fund", "share"}
-        if not isinstance(budgets, dict) or budgets.keys() != kinds:
-            raise ValueError("Include budgets for bonds, funds and shares.")
-        if not all(type(value) is int for value in budgets.values()):
-            raise ValueError("Use whole pennies for each budget.")
-        if min(budgets.values()) < 0:
-            raise ValueError("Budgets cannot be negative.")
-        if not any(budgets.values()):
-            raise ValueError("Supply an amount when creating the mix.")
+    budgets = asset_mix.get("pence")
+    kinds = {"bond", "fund", "share"}
+    if not isinstance(budgets, dict) or budgets.keys() != kinds:
+        raise ValueError("Include budgets for bonds, funds and shares.")
+    if not all(type(value) is int for value in budgets.values()):
+        raise ValueError("Use whole pennies for each budget.")
+    if min(budgets.values()) < 0:
+        raise ValueError("Budgets cannot be negative.")
+    if not any(budgets.values()):
+        raise ValueError("Supply an amount when creating the mix.")
 
-        picks = {
-            kind: {"code": None, "units": 0, "left_pence": budget}
-            for kind, budget in budgets.items()
-        }
+    picks = {
+        kind: {"code": None, "units": 0, "left_pence": budget}
+        for kind, budget in budgets.items()
+    }
 
-        for code, product in catalogue.items():
-            if not isinstance(code, str) or not code.strip():
-                raise ValueError("Invalid product code.")
-            if not isinstance(product, dict):
-                raise ValueError("Invalid catalogue entry.")
+    for code, product in catalogue.items():
+        if not isinstance(code, str) or not code.strip():
+            raise ValueError("Invalid product code.")
+        if not isinstance(product, dict):
+            raise ValueError("Invalid catalogue entry.")
 
-            kind = product.get("kind")
-            if kind not in ("bond", "fund", "share"):
-                continue
+        kind = product.get("kind")
+        if kind not in ("bond", "fund", "share"):
+            continue
 
-            price = _pounds(product.get("price"))
-            if price is None:
-                raise ValueError("Invalid product price.")
-            if price == 0:
-                continue
+        price = _pounds(product.get("price"))
+        if price is None:
+            raise ValueError("Invalid product price.")
+        if price == 0:
+            continue
 
-            numerator, denominator = price.as_integer_ratio()
-            price_pence = numerator * 100 // denominator
-            units, change = divmod(budgets[kind], price_pence)
+        numerator, denominator = price.as_integer_ratio()
+        price_pence = numerator * 100 // denominator
+        units, change = divmod(budgets[kind], price_pence)
 
-            if units == 0:
-                continue
-            if change < picks[kind]["left_pence"]:
-                picks[kind] = {"code": code, "units": units, "left_pence": change}
+        if units == 0:
+            continue
+        if change < picks[kind]["left_pence"]:
+            picks[kind] = {"code": code, "units": units, "left_pence": change}
 
-        return picks
+    return picks
 
 
 
-def risk_measures():
-    """Reserved for risk measures."""
+def risk_measures(values):
+    """Describe changes between equally spaced product or portfolio values.
+
+    Supply consecutive GBP prices or portfolio totals with no deposits or
+    withdrawals. Volatility is the population standard deviation of the
+    observed percentage returns. Drawdown measures the greatest percentage
+    drop from a previous peak. A final zero represents a complete loss.
+    """
+    if not isinstance(values, (list, tuple)):
+        raise ValueError("Supply a list or tuple of values.")
+    if len(values) < 2:
+        raise ValueError("At least two values are needed.")
+    previous = _pounds(values[0])
+    if previous is None or previous == 0:
+        raise ValueError("Start with a positive amount in whole pennies.")
+
+    def percentage(rate):
+        """Round in decimal before converting to a display value."""
+        try:
+            return float(round(rate * 100, 2))
+        except InvalidOperation as error:
+            raise ValueError("Percentage too large to display.") from error
+
+    peak = previous
+    max_drop = Decimal(0)
+    losses = 0
+    returns = []
+    for value in values[1:]:
+        if previous == 0:
+            raise ValueError("A zero can only be the last value.")
+        current = _pounds(value)
+        if current is None:
+            raise ValueError("Invalid price or portfolio total.")
+        change = (current - previous) / previous
+        returns.append(change)
+        if change < 0:
+            losses += 1
+        if current > peak:
+            peak = current
+        drop = (peak - current) / peak
+        if drop > max_drop:
+            max_drop = drop
+        previous = current
+
+    return {
+        "periods": len(returns),
+        "down_periods": losses,
+        "volatility_pct": percentage(pstdev(returns)),
+        "max_drawdown_pct": percentage(max_drop),
+        "worst_return_pct": percentage(min(returns)),
+    }
 
 
 def diversification_score():

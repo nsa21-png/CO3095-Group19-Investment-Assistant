@@ -7,6 +7,7 @@ from investment_assistant import menu, profile_menu
 from investment_assistant.products import catalogue_search, price_alerts
 from investment_assistant.products import product_recommendations
 from investment_assistant.products import recommended_asset_mix, watchlist
+from investment_assistant.products import risk_measures
 
 
 def read_price(prompt, default=None):
@@ -113,6 +114,7 @@ class ProductMenu:
             ("Check alerts", self.check_rules),
             ("Change a demo price and check", self.update_price),
             ("Remove an alert", self.remove_rule),
+            ("Risk measures for a product or portfolio", self.show_risk),
         ])
 
     def add_rule(self):
@@ -158,3 +160,22 @@ class ProductMenu:
                 raise ValueError("Unknown alert number")
             self.rules.pop(number - 1)
             print("Alert removed.")
+
+    @staticmethod
+    def show_risk():
+        """Read a series of product prices or total portfolio values."""
+        print("Enter values in pounds at equal intervals, oldest first.")
+        print("For portfolios, use a period without deposits or withdrawals.")
+        text = input("Prices or portfolio totals separated by spaces: ")
+        parts = [item.removeprefix("£") for item in text.split()]
+        if not all(re.fullmatch(r"[0-9]+(?:\.[0-9]{1,2})?", s) for s in parts):
+            raise ValueError("Use pounds and pence, for example 100 90 99.")
+        result = risk_measures([Decimal(item) for item in parts])
+        print(f"Falling periods  {result['down_periods']} "
+              f"out of {result['periods']}")
+        if result["periods"] == 1:
+            print("Only one return. Enter more values to compare periods.")
+        print(f"Volatility per period  {result['volatility_pct']:.2f}%")
+        print("Volatility shows how much returns varied around their average.")
+        print(f"Largest drop from a peak  {result['max_drawdown_pct']:.2f}%")
+        print(f"Worst period return  {result['worst_return_pct']:.2f}%")

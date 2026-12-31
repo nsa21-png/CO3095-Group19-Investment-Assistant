@@ -37,6 +37,16 @@ There is no PIN at first. To set one, choose **Investor profile**, then **Set or
 
 If you forget your PIN, delete `pin.json` from the project folder and set a new one.
 
+### Check risk over time
+
+Choose **Price alerts** (4), then **Risk measures for a product or portfolio** (5).
+Enter at least two prices or portfolio totals in pounds, oldest first, at equal
+intervals. For portfolios, choose a period without deposits or withdrawals.
+For example, `100 90 99` gives returns of −10% and +10%. The population
+standard deviation of those returns is 10% per period. The largest drop
+from a previous peak is 10%. With only two values there is one return,
+so its measured spread is always zero.
+
 ## Run the tests
 
 Run these in the PyCharm Terminal, from the folder that contains `main.py`. Each member's tests are in a package named after their student ID.
