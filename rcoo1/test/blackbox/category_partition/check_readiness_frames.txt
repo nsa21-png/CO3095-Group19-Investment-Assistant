@@ -1,0 +1,64 @@
+
+Test Case 1  		<single>
+   Spare income :  Below zero
+
+
+Test Case 2  		<single>
+   Goals :  All 5 years or more away
+
+
+Test Case 3  		<single>
+   Goals :  Some under 5 years away
+
+
+Test Case 4  		<single>
+   Debt :  Some
+
+
+Test Case 5  		<error>
+   Debt :  Negative
+
+
+Test Case 6  		<error>
+   Debt :  Not a number
+
+
+Test Case 7  		<single>
+   Savings kept :  3 up to 6 months
+
+
+Test Case 8  		<single>
+   Savings kept :  Under 3 months
+
+
+Test Case 9  		<error>
+   Amount :  Zero
+
+
+Test Case 10 		<error>
+   Amount :  Over savings
+
+
+Test Case 11 		<error>
+   Amount :  Not a number
+
+
+Test Case 12 		<single>
+   Years :  Under 5
+
+
+Test Case 13 		<error>
+   Years :  Outside 0 to 60
+
+
+Test Case 14 		<error>
+   Years :  Not whole
+
+
+Test Case 15 		(Key = 1.1.1.1.1.1.)
+   Spare income :  Zero or more
+   Goals        :  None
+   Debt         :  None
+   Savings kept :  6 months or more
+   Amount       :  Within savings
+   Years        :  5 to 60
