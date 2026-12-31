@@ -1,7 +1,10 @@
-"""Investment product management. All monetary inputs are in pounds."""
+"""Products use pounds. Holdings use the portfolio's base currency."""
 
 from decimal import Decimal, InvalidOperation
+from fractions import Fraction
 from statistics import pstdev
+
+from investment_assistant.portfolio import SYMBOL_PATTERN
 
 
 def _pounds(value):
@@ -266,8 +269,53 @@ def risk_measures(values):
     }
 
 
-def diversification_score():
-    """Reserved for diversification score."""
+def diversification_score(holdings):
+    """Measure the spread of portfolio value across distinct symbols.
+
+    Use the rows from portfolio_performance, all in one currency. The
+    score is 100 times the probability that two independent draws by
+    value land on different symbols. The first symbol wins a tie.
+    """
+    if not isinstance(holdings, (list, tuple)):
+        raise ValueError("Supply holdings as a list or tuple.")
+    if not holdings:
+        raise ValueError("Add a holding before checking diversification.")
+
+    totals = {}
+    for row in holdings:
+        if not isinstance(row, dict):
+            raise ValueError("Each holding needs a symbol and a value.")
+        symbol = row.get("symbol")
+        if not isinstance(symbol, str):
+            raise ValueError("A holding symbol must be text.")
+        symbol = symbol.strip().upper()
+        if not SYMBOL_PATTERN.fullmatch(symbol):
+            raise ValueError("Invalid holding symbol.")
+        amount = _pounds(row.get("value"))
+        if amount is None:
+            raise ValueError(
+                "Use a non-negative amount with up to two decimals.")
+        if amount == 0:
+            continue
+        numerator, denominator = amount.as_integer_ratio()
+        units = numerator * 100 // denominator
+        totals[symbol] = totals.get(symbol, 0) + units
+
+    if not totals:
+        raise ValueError("At least one holding must have a positive value.")
+    total = sum(totals.values())
+    largest = max(totals, key=totals.get)
+    # Combine repeated symbols before squaring. Round only for display.
+    same = sum(value * value for value in totals.values())
+    spread = 1 - Fraction(same, total * total)
+    share = Fraction(totals[largest], total)
+    return {
+        "score": float(round(100 * spread, 2)),
+        "symbols": len(totals),
+        "largest_symbol": largest,
+        "largest_pct": float(round(100 * share, 2)),
+        "concentrated": 2 * totals[largest] > total,
+    }
 
 
 def portfolio_risk_sustainability():
