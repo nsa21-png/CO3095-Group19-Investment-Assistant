@@ -1,0 +1,190 @@
+
+Test Case 1  		<error>
+   Portfolio :  missing
+
+
+Test Case 2  		<error>
+   Prices :  not a dict
+
+
+Test Case 3  		<error>
+   Prices :  empty
+
+
+Test Case 4  		<error>
+   Symbol :  not text
+
+
+Test Case 5  		<error>
+   Symbol :  not held
+
+
+Test Case 6  		<error>
+   Symbol :  cash
+
+
+Test Case 7  		<error>
+   Price :  not a number
+
+
+Test Case 8  		<error>
+   Price :  zero or less
+
+
+Test Case 9  		<error>
+   Price :  not finite
+
+
+Test Case 10  		<error>
+   Repeats :  same symbol twice
+
+
+Test Case 11 		(Key = 2.3.1.4.4.)
+
+   Portfolio   :  present
+
+   Prices      :  one entry
+
+   Unknown symbols:  are errors
+
+   Symbol      :  held
+
+   Price       :  valid
+
+
+
+Test Case 12 		(Key = 2.3.1.5.4.)
+
+   Portfolio   :  present
+
+   Prices      :  one entry
+
+   Unknown symbols:  are errors
+
+   Symbol      :  held, other case and spaces
+
+   Price       :  valid
+
+
+
+Test Case 13 		(Key = 2.3.2.4.4.)
+
+   Portfolio   :  present
+
+   Prices      :  one entry
+
+   Unknown symbols:  are skipped
+
+   Symbol      :  held
+
+   Price       :  valid
+
+
+
+Test Case 14 		(Key = 2.3.2.5.4.)
+
+   Portfolio   :  present
+
+   Prices      :  one entry
+
+   Unknown symbols:  are skipped
+
+   Symbol      :  held, other case and spaces
+
+   Price       :  valid
+
+
+
+Test Case 15 		(Key = 2.3.2.6.4.)
+
+   Portfolio   :  present
+
+   Prices      :  one entry
+
+   Unknown symbols:  are skipped
+
+   Symbol      :  not held, skipped
+
+   Price       :  valid
+
+
+
+Test Case 16 		(Key = 2.4.1.4.4.2.)
+
+   Portfolio   :  present
+
+   Prices      :  several entries
+
+   Unknown symbols:  are errors
+
+   Symbol      :  held
+
+   Price       :  valid
+
+   Repeats     :  different symbols
+
+
+
+Test Case 17 		(Key = 2.4.1.5.4.2.)
+
+   Portfolio   :  present
+
+   Prices      :  several entries
+
+   Unknown symbols:  are errors
+
+   Symbol      :  held, other case and spaces
+
+   Price       :  valid
+
+   Repeats     :  different symbols
+
+
+
+Test Case 18 		(Key = 2.4.2.4.4.2.)
+
+   Portfolio   :  present
+
+   Prices      :  several entries
+
+   Unknown symbols:  are skipped
+
+   Symbol      :  held
+
+   Price       :  valid
+
+   Repeats     :  different symbols
+
+
+
+Test Case 19 		(Key = 2.4.2.5.4.2.)
+
+   Portfolio   :  present
+
+   Prices      :  several entries
+
+   Unknown symbols:  are skipped
+
+   Symbol      :  held, other case and spaces
+
+   Price       :  valid
+
+   Repeats     :  different symbols
+
+
+
+Test Case 20 		(Key = 2.4.2.6.4.2.)
+
+   Portfolio   :  present
+
+   Prices      :  several entries
+
+   Unknown symbols:  are skipped
+
+   Symbol      :  not held, skipped
+
+   Price       :  valid
+
+   Repeats     :  different symbols
+
+

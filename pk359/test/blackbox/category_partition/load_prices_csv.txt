@@ -1,0 +1,29 @@
+# TSL specification for load_prices_csv (PIERCY-05)
+
+Parameters:
+
+  Portfolio:
+    missing.                     [error]
+    present.
+
+  Path:
+    not text.                    [error]
+    blank.                       [error]
+    not csv.                     [error]
+    missing file.                [error]
+    directory.                   [error]
+    csv file.                    [property file]
+    CSV file.                    [property file]
+
+  File:
+    empty.                       [error]
+    too large.                   [error]
+    not UTF-8.                   [error]
+    cannot be read.              [error]
+    normal.                      [if file]
+
+  Content:
+    has an error.                [error]
+    held symbols only.           [if file]
+    unheld symbols only.         [if file]
+    held and unheld symbols.     [if file]

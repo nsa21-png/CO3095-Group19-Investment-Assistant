@@ -1,0 +1,50 @@
+
+Test Case 1  		<single>
+   Tolerance :  Medium
+
+
+Test Case 2  		<single>
+   Tolerance :  Low
+
+
+Test Case 3  		<error>
+   Tolerance :  Unknown
+
+
+Test Case 4  		<single>
+   Capacity :  Medium
+
+
+Test Case 5  		<single>
+   Capacity :  Low
+
+
+Test Case 6  		<error>
+   Capacity :  Unknown
+
+
+Test Case 7  		<single>
+   Experience :  Intermediate
+
+
+Test Case 8  		<single>
+   Experience :  Beginner
+
+
+Test Case 9  		<error>
+   Experience :  Unknown
+
+
+Test Case 10 		<single>
+   Answers agree :  No
+
+
+Test Case 11 		<error>
+   Answers agree :  Not true or false
+
+
+Test Case 12 		(Key = 1.1.1.1.)
+   Tolerance     :  High
+   Capacity      :  High
+   Experience    :  Advanced
+   Answers agree :  Yes

@@ -1,0 +1,158 @@
+
+Test Case 1  		<error>
+   Scenario :  Missing level
+
+
+Test Case 2  		<error>
+   Scenario :  Inconsistent profile
+
+
+Test Case 3  		<error>
+   Scenario :  Unknown level
+
+
+Test Case 4  		<error>
+   Scenario :  Budget as text
+
+
+Test Case 5  		<error>
+   Scenario :  Negative deposit
+
+
+Test Case 6  		<error>
+   Scenario :  Zero deposit
+
+
+Test Case 7  		<error>
+   Scenario :  Fractional penny
+
+
+Test Case 8  		<error>
+   Scenario :  Boolean deposit
+
+
+Test Case 9  		(Key = 1.1.1.1.)
+   Level      :  Low
+   Source     :  Plain level
+   Budget     :  Percentages only
+   Scenario   :  Ordinary
+
+
+Test Case 10 		(Key = 1.1.2.1.)
+   Level      :  Low
+   Source     :  Plain level
+   Budget     :  One pound
+   Scenario   :  Ordinary
+
+
+Test Case 11 		(Key = 1.1.3.1.)
+   Level      :  Low
+   Source     :  Plain level
+   Budget     :  Two deposits totalling two pence
+   Scenario   :  Ordinary
+
+
+Test Case 12 		(Key = 1.2.1.1.)
+   Level      :  Low
+   Source     :  Profile dictionary
+   Budget     :  Percentages only
+   Scenario   :  Ordinary
+
+
+Test Case 13 		(Key = 1.2.2.1.)
+   Level      :  Low
+   Source     :  Profile dictionary
+   Budget     :  One pound
+   Scenario   :  Ordinary
+
+
+Test Case 14 		(Key = 1.2.3.1.)
+   Level      :  Low
+   Source     :  Profile dictionary
+   Budget     :  Two deposits totalling two pence
+   Scenario   :  Ordinary
+
+
+Test Case 15 		(Key = 2.1.1.1.)
+   Level      :  Medium
+   Source     :  Plain level
+   Budget     :  Percentages only
+   Scenario   :  Ordinary
+
+
+Test Case 16 		(Key = 2.1.2.1.)
+   Level      :  Medium
+   Source     :  Plain level
+   Budget     :  One pound
+   Scenario   :  Ordinary
+
+
+Test Case 17 		(Key = 2.1.3.1.)
+   Level      :  Medium
+   Source     :  Plain level
+   Budget     :  Two deposits totalling two pence
+   Scenario   :  Ordinary
+
+
+Test Case 18 		(Key = 2.2.1.1.)
+   Level      :  Medium
+   Source     :  Profile dictionary
+   Budget     :  Percentages only
+   Scenario   :  Ordinary
+
+
+Test Case 19 		(Key = 2.2.2.1.)
+   Level      :  Medium
+   Source     :  Profile dictionary
+   Budget     :  One pound
+   Scenario   :  Ordinary
+
+
+Test Case 20 		(Key = 2.2.3.1.)
+   Level      :  Medium
+   Source     :  Profile dictionary
+   Budget     :  Two deposits totalling two pence
+   Scenario   :  Ordinary
+
+
+Test Case 21 		(Key = 3.1.1.1.)
+   Level      :  High
+   Source     :  Plain level
+   Budget     :  Percentages only
+   Scenario   :  Ordinary
+
+
+Test Case 22 		(Key = 3.1.2.1.)
+   Level      :  High
+   Source     :  Plain level
+   Budget     :  One pound
+   Scenario   :  Ordinary
+
+
+Test Case 23 		(Key = 3.1.3.1.)
+   Level      :  High
+   Source     :  Plain level
+   Budget     :  Two deposits totalling two pence
+   Scenario   :  Ordinary
+
+
+Test Case 24 		(Key = 3.2.1.1.)
+   Level      :  High
+   Source     :  Profile dictionary
+   Budget     :  Percentages only
+   Scenario   :  Ordinary
+
+
+Test Case 25 		(Key = 3.2.2.1.)
+   Level      :  High
+   Source     :  Profile dictionary
+   Budget     :  One pound
+   Scenario   :  Ordinary
+
+
+Test Case 26 		(Key = 3.2.3.1.)
+   Level      :  High
+   Source     :  Profile dictionary
+   Budget     :  Two deposits totalling two pence
+   Scenario   :  Ordinary
+
