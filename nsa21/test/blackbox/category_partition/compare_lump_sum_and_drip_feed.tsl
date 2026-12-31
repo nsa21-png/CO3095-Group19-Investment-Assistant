@@ -1,0 +1,188 @@
+
+----------------------------------------
+  TSLgenerator
+
+  (C) University of California Irvine,
+      and Oregon State University, 2001
+----------------------------------------
+
+Test Case 1  		<error>
+   Amount :  zero or less
+
+
+Test Case 2  		<error>
+   Months :  below 2
+
+
+Test Case 3  		<error>
+   Months :  above 60
+
+
+Test Case 4  		<error>
+   Yearly growth :  at or below -100
+
+
+Test Case 5  		<error>
+   Yearly growth :  above 100
+
+
+Test Case 6  		<single>
+   Yearly growth :  negative
+
+
+Test Case 7  		<error>
+   Cash interest :  below 0
+
+
+Test Case 8  		<error>
+   Cash interest :  above 100
+
+
+Test Case 9  		<single>
+   Cash interest :  above zero
+
+
+Test Case 10 		<error>
+   Market fall :  below 0
+
+
+Test Case 11 		<error>
+   Market fall :  above 90
+
+
+Test Case 12 		<error>
+   Month of the fall :  before the first
+
+
+Test Case 13 		<error>
+   Month of the fall :  after the last
+
+
+Test Case 14 		(Key = 2.3.4.4.3.0.)
+   Amount            :  above zero
+   Months            :  from 2 to 60
+   Yearly growth     :  zero
+   Cash interest     :  zero
+   Market fall       :  none
+   Month of the fall :  <n/a>
+
+
+Test Case 15 		(Key = 2.3.4.4.4.3.)
+   Amount            :  above zero
+   Months            :  from 2 to 60
+   Yearly growth     :  zero
+   Cash interest     :  zero
+   Market fall       :  small
+   Month of the fall :  first
+
+
+Test Case 16 		(Key = 2.3.4.4.4.4.)
+   Amount            :  above zero
+   Months            :  from 2 to 60
+   Yearly growth     :  zero
+   Cash interest     :  zero
+   Market fall       :  small
+   Month of the fall :  middle
+
+
+Test Case 17 		(Key = 2.3.4.4.4.5.)
+   Amount            :  above zero
+   Months            :  from 2 to 60
+   Yearly growth     :  zero
+   Cash interest     :  zero
+   Market fall       :  small
+   Month of the fall :  last
+
+
+Test Case 18 		(Key = 2.3.4.4.5.3.)
+   Amount            :  above zero
+   Months            :  from 2 to 60
+   Yearly growth     :  zero
+   Cash interest     :  zero
+   Market fall       :  large
+   Month of the fall :  first
+
+
+Test Case 19 		(Key = 2.3.4.4.5.4.)
+   Amount            :  above zero
+   Months            :  from 2 to 60
+   Yearly growth     :  zero
+   Cash interest     :  zero
+   Market fall       :  large
+   Month of the fall :  middle
+
+
+Test Case 20 		(Key = 2.3.4.4.5.5.)
+   Amount            :  above zero
+   Months            :  from 2 to 60
+   Yearly growth     :  zero
+   Cash interest     :  zero
+   Market fall       :  large
+   Month of the fall :  last
+
+
+Test Case 21 		(Key = 2.3.5.4.3.0.)
+   Amount            :  above zero
+   Months            :  from 2 to 60
+   Yearly growth     :  positive
+   Cash interest     :  zero
+   Market fall       :  none
+   Month of the fall :  <n/a>
+
+
+Test Case 22 		(Key = 2.3.5.4.4.3.)
+   Amount            :  above zero
+   Months            :  from 2 to 60
+   Yearly growth     :  positive
+   Cash interest     :  zero
+   Market fall       :  small
+   Month of the fall :  first
+
+
+Test Case 23 		(Key = 2.3.5.4.4.4.)
+   Amount            :  above zero
+   Months            :  from 2 to 60
+   Yearly growth     :  positive
+   Cash interest     :  zero
+   Market fall       :  small
+   Month of the fall :  middle
+
+
+Test Case 24 		(Key = 2.3.5.4.4.5.)
+   Amount            :  above zero
+   Months            :  from 2 to 60
+   Yearly growth     :  positive
+   Cash interest     :  zero
+   Market fall       :  small
+   Month of the fall :  last
+
+
+Test Case 25 		(Key = 2.3.5.4.5.3.)
+   Amount            :  above zero
+   Months            :  from 2 to 60
+   Yearly growth     :  positive
+   Cash interest     :  zero
+   Market fall       :  large
+   Month of the fall :  first
+
+
+Test Case 26 		(Key = 2.3.5.4.5.4.)
+   Amount            :  above zero
+   Months            :  from 2 to 60
+   Yearly growth     :  positive
+   Cash interest     :  zero
+   Market fall       :  large
+   Month of the fall :  middle
+
+
+Test Case 27 		(Key = 2.3.5.4.5.5.)
+   Amount            :  above zero
+   Months            :  from 2 to 60
+   Yearly growth     :  positive
+   Cash interest     :  zero
+   Market fall       :  large
+   Month of the fall :  last
+
+
+	27 test frames generated and written to the standard output
+

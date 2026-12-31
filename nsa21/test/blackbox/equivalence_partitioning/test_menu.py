@@ -106,6 +106,14 @@ class TestMenu(unittest.TestCase):
                       "(debt cleared in month 25)", output)
         self.assertIn("Better option: pay off debt, by £874.05.", output)
 
+    def test_lump_sum_or_drip_feed(self):
+        """EP1 and EP7: expected £2,500.00 better to drip-feed."""
+        _, output = run_with(
+            ["1", "9", "12000", "12", "0", "0", "50", "7", "0", "0"],
+            main.main)
+        self.assertIn("Lump sum: £6,000.00", output)
+        self.assertIn("Ahead: drip-feeding, by £2,500.00.", output)
+
     def test_refused_value(self):
         """EP8: expected a message, then the menu again."""
         _, output = run_with(
