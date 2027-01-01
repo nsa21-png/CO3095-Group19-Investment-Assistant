@@ -1,6 +1,6 @@
 """Text menu for portfolios: create, add holdings, record transactions,
-set prices, show performance, tax-year report, balance check, view, save
-and load."""
+set prices, show performance, tax and text reports, check diversification
+and balance, view, save and load."""
 
 from investment_assistant import menu
 from investment_assistant.products import diversification_score
@@ -244,6 +244,7 @@ class PortfolioMenu:
             ("Record a sale or dividend with a date", self.record_dated),
             ("Show a tax-year report", self.tax_report),
             ("Diversification score", self.diversification),
+            ("Portfolio text report", self.text_report),
             ("Check the balance against targets", self.imbalance),
         ])
 
@@ -425,7 +426,7 @@ class PortfolioMenu:
         print("\n".join(tax_report_lines(portfolio.name, report)))
 
     def diversification(self):
-        """Score the same holdings and prices used on the performance screen."""
+        """Score the holdings and prices from the performance screen."""
         portfolio = self.choose()
         code, report = portfolio_performance(portfolio)
         if code != OK:
@@ -444,6 +445,28 @@ class PortfolioMenu:
         if report["unpriced"]:
             print("Valued at cost: " + ", ".join(report["unpriced"]))
         print("Higher scores mean a wider spread of value across symbols.")
+
+    def text_report(self):
+        """DAVID-09: Display and optionally save a portfolio report."""
+        from investment_assistant.products import portfolio_text_report
+
+        portfolio = self.choose()
+        print(portfolio_text_report(portfolio))
+
+        path = input(
+            "Save as .txt file (Enter to skip): "
+        ).strip()
+
+        if not path:
+            return
+
+        try:
+            portfolio_text_report(portfolio, path)
+        except ValueError as error:
+            print(error)
+            return
+
+        print(f"Report saved to {path}.")
 
     def imbalance(self):
         """PIERCY-08: Compare the split by asset type with target weights."""

@@ -1,6 +1,6 @@
 """Balance menu black-box tests: equivalence partitioning.
 
-Tool: unittest. The input of option 13 of the portfolio menu (Check the
+Tool: unittest. The input of option 14 of the portfolio menu (Check the
 balance against targets, PIERCY-08) is split into classes that the menu
 treats in the same way, and a value of each class is tried through the
 menu, with the typed answers replaced by a list.
@@ -38,7 +38,7 @@ def run_with(answers, function, *arguments):
 
 
 class TestBalanceMenu(unittest.TestCase):
-    """Classes of input for option 13."""
+    """Classes of input for option 14."""
 
     def setUp(self):
         self.menu = PortfolioMenu()
@@ -55,16 +55,16 @@ class TestBalanceMenu(unittest.TestCase):
         self.portfolio.prices["VUSA"] = 10.0
 
     def ask(self, *answers):
-        """Run option 13 with the typed answers."""
+        """Run option 14 with the typed answers."""
         return run_with(list(answers), self.menu.imbalance)
 
     def test_the_option_is_in_the_portfolio_menu(self):
         output = run_with(["0"], self.menu.open)
-        self.assertIn("13. Check the balance against targets", output)
+        self.assertIn("14. Check the balance against targets", output)
 
     def test_the_option_can_be_chosen_from_the_menu(self):
         self.fill()
-        output = run_with(["13", "Growth", "etf=50,bond=30,cash=20", "5",
+        output = run_with(["14", "Growth", "etf=50,bond=30,cash=20", "5",
                            "0"], self.menu.open)
         self.assertIn("balance against targets", output)
 
