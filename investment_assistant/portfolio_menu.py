@@ -1,6 +1,6 @@
 """Text menu for portfolios: create, add holdings, record transactions,
-set prices, show performance, tax-year report, balance check, view, save
-and load."""
+set prices, show performance, tax-year report, balance check, trade
+suggestions, view, save and load."""
 
 from investment_assistant import menu
 from investment_assistant.products import diversification_score
@@ -9,8 +9,8 @@ from investment_assistant.portfolio import (
     MAX_TOLERANCE, OK, SUPPORTED_CURRENCIES, TRANSACTION_TYPES, add_holding,
     apply_transaction, create_portfolio, detect_imbalance, load_portfolios,
     load_prices_csv, parse_targets_text, portfolio_performance,
-    record_dated_transaction, save_portfolios, tax_year_report,
-    update_prices)
+    record_dated_transaction, save_portfolios, suggest_rebalancing,
+    tax_year_report, update_prices)
 
 DEFAULT_FILE = "portfolios.json"
 
@@ -110,6 +110,7 @@ MESSAGES = {
                          f"{MAX_TOLERANCE}.",
     "ZERO_VALUE": "The holdings in this portfolio are worth nothing, so "
                   "there is no split to show.",
+    "MIN_TRADE_INVALID": "The smallest trade must be a number from 0 up.",
 }
 
 
@@ -223,6 +224,39 @@ def imbalance_lines(name, report):
     return lines
 
 
+def rebalancing_lines(name, report):
+    """Return the lines of text that show suggested trades."""
+    currency = report["currency"]
+    lines = [f"{name} suggested trades ({currency}, total value "
+             f"{report['value']:,.2f})"]
+    if report["balanced"]:
+        lines.append("No trades to suggest. Every type is within the "
+                     "allowed gap, or needs a trade smaller than "
+                     "the smallest trade.")
+    else:
+        lines.append(f"  {'Action':<7}{'Type':<9}{'Amount':>13}"
+                     f"{'Now':>13}{'Goal':>13}")
+        for trade in report["trades"]:
+            lines.append(
+                f"  {trade['action'].capitalize():<7}"
+                f"{trade['asset_type']:<9}{trade['amount']:>13,.2f}"
+                f"{trade['current_value']:>13,.2f}"
+                f"{trade['target_value']:>13,.2f}")
+        lines.append(f"Sell in total {report['sell_total']:,.2f}, "
+                     f"buy in total {report['buy_total']:,.2f}")
+        if report["net_cash"] > 0:
+            lines.append(f"You need {report['net_cash']:,.2f} more cash "
+                         "than these sales bring in.")
+        elif report["net_cash"] < 0:
+            lines.append(f"{-report['net_cash']:,.2f} is left over after "
+                         "these trades.")
+    if report["unpriced"]:
+        lines.append("No price set, so valued at cost: "
+                     + ", ".join(report["unpriced"]))
+    lines.append("These are suggestions only. Nothing has been changed.")
+    return lines
+
+
 class PortfolioMenu:
     """Menu actions, keeping the portfolios until the program closes."""
 
@@ -245,6 +279,7 @@ class PortfolioMenu:
             ("Show a tax-year report", self.tax_report),
             ("Diversification score", self.diversification),
             ("Check the balance against targets", self.imbalance),
+            ("Suggest trades to rebalance", self.rebalance),
         ])
 
     def find(self, name):
@@ -462,6 +497,28 @@ class PortfolioMenu:
             print(describe(code))
             return
         print("\n".join(imbalance_lines(portfolio.name, report)))
+
+    def rebalance(self):
+        """PIERCY-09: Suggest the trades that restore the target weights."""
+        portfolio = self.choose()
+        text = input("Targets in percent, such as stock=60, bond=30, "
+                     "cash=10: ")
+        code, targets = parse_targets_text(text)
+        if code != OK:
+            print(describe(code))
+            return
+        tolerance = menu.read_number(
+            "Allowed gap in percentage points (0 trades every type that "
+            "is off target): ")
+        min_trade = menu.read_number(
+            f"Smallest trade to suggest in {portfolio.base_currency} "
+            "(0 for no limit): ")
+        code, report = suggest_rebalancing(
+            portfolio, targets, tolerance, min_trade)
+        if code != OK:
+            print(describe(code))
+            return
+        print("\n".join(rebalancing_lines(portfolio.name, report)))
 
     def view(self):
         """Show every portfolio and its holdings."""
