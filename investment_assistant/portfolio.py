@@ -1015,5 +1015,67 @@ def detect_imbalance(portfolio, targets, tolerance=DEFAULT_TOLERANCE):
     }
 
 
-def suggest_rebalancing(portfolio, targets):
-    """Suggest trades to restore target weights (user story #18)."""
+def suggest_rebalancing(portfolio, targets, tolerance=0, min_trade=0):
+    """Suggest trades to restore target weights (user story #18).
+
+    The split is found as in detect_imbalance, so prices, targets and
+    tolerance work as they do there. Here tolerance defaults to 0, so
+    every type that is not on its target gets a trade. A type that is
+    within tolerance percentage points of its target is left alone.
+    For each other type the trade is the money that moves it to its
+    target value: a "sell" when the type is over, a "buy" when it is
+    under. A trade smaller than min_trade (a number from 0 to MAX_AMOUNT,
+    in the portfolio currency) is left out, and so is a trade that rounds
+    to nothing.
+    Returns (code, report). The code is "OK", MIN_TRADE_INVALID, or any
+    code of detect_imbalance. The report is None unless the code is "OK".
+    The report is a dict:
+      currency, value (the total), tolerance, min_trade, trades (sells
+      first, then buys, the biggest amount first, each with asset_type,
+      action, amount, current_value, target_value, weight and target),
+      balanced (True when there is no trade), sell_total, buy_total,
+      net_cash (buy_total minus sell_total; it is near 0 when every
+      off-target type is traded) and unpriced (symbols valued at cost).
+    Nothing in the portfolio changes: the trades are only suggestions.
+    """
+    code, report = detect_imbalance(portfolio, targets, tolerance)
+    if code != OK:
+        return code, None
+    if (not is_finite_number(min_trade) or min_trade < 0
+            or min_trade > MAX_AMOUNT):
+        return "MIN_TRADE_INVALID", None
+    trades = []
+    for row in report["rows"]:
+        if row["status"] == "ok":
+            continue
+        target_value = report["value"] * row["target"] / 100
+        amount = round(target_value - row["value"], 2)
+        if amount == 0 or abs(amount) < min_trade:
+            continue
+        trades.append({
+            "asset_type": row["asset_type"],
+            "action": "buy" if amount > 0 else "sell",
+            "amount": abs(amount),
+            "current_value": float(row["value"]),
+            "target_value": round(target_value, 2),
+            "weight": row["weight"],
+            "target": row["target"],
+        })
+    trades.sort(key=lambda trade: (
+        trade["action"] != "sell", -trade["amount"], trade["asset_type"]))
+    sells = [t["amount"] for t in trades if t["action"] == "sell"]
+    buys = [t["amount"] for t in trades if t["action"] == "buy"]
+    sell_total = round(sum(sells, 0.0), 2)
+    buy_total = round(sum(buys, 0.0), 2)
+    return OK, {
+        "currency": report["currency"],
+        "value": report["value"],
+        "tolerance": report["tolerance"],
+        "min_trade": float(min_trade),
+        "trades": trades,
+        "balanced": not trades,
+        "sell_total": sell_total,
+        "buy_total": buy_total,
+        "net_cash": round(buy_total - sell_total, 2),
+        "unpriced": report["unpriced"],
+    }
