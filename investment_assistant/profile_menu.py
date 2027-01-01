@@ -6,6 +6,7 @@ from investment_assistant.goals import add_goal
 from investment_assistant.loss_capacity import assess_capacity
 from investment_assistant.profile_updates import update_profile
 from investment_assistant.profiles import create_profile
+from investment_assistant.readiness import check_readiness
 from investment_assistant.risk_profile import final_risk_profile
 from investment_assistant.risk_tolerance import QUESTIONS, score_tolerance
 
@@ -49,6 +50,7 @@ class ProfileMenu:
             ("Add a financial goal", self.add_goal),
             ("View my goals", self.view_goals),
             ("Check if a goal is realistic", self.check_goal),
+            ("Check if I am ready to invest", self.show_readiness),
         ])
 
     def profile(self):
@@ -201,6 +203,22 @@ class ProfileMenu:
             print("Try a lower target, as this would take over 50 years.")
         if result["warning"]:
             print(result["warning"])
+
+    def show_readiness(self):
+        """RHEMA-09: Show whether the investor is ready to invest."""
+        result = check_readiness(
+            self.profile(), self.user["goals"],
+            menu.read_number("High-interest debt, such as cards (£): "),
+            menu.read_number("Amount to invest from your savings (£): "),
+            menu.read_number("Years until you need the money: ", int))
+
+        print(f"\nInvestment readiness: {result['status']}")
+        for problem in result["problems"]:
+            print(f"Fix first: {problem}")
+        for warning in result["warnings"]:
+            print(f"Think about: {warning}")
+        print("Savings above a 6 month safety net: "
+              f"£{result['safe_amount']:,.2f}")
 
 
 PROFILE_MENU = ProfileMenu()

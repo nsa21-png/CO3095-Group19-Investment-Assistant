@@ -1,0 +1,199 @@
+
+Test Case 1  		<error>
+   Input :  Wrong container
+
+
+Test Case 2  		<error>
+   Input :  No holdings
+
+
+Test Case 3  		<error>
+   Input :  Nonrecord
+
+
+Test Case 4  		<error>
+   Input :  Missing symbol
+
+
+Test Case 5  		<error>
+   Input :  Bad symbol
+
+
+Test Case 6  		<error>
+   Input :  Missing value
+
+
+Test Case 7  		<error>
+   Input :  Negative amount
+
+
+Test Case 8  		<error>
+   Input :  Zero total
+
+
+Test Case 9  		(Key = 1.1.1.1.)
+   Symbols    :  Distinct
+   Amounts    :  Equal
+   Container  :  List
+   Input      :  Valid
+
+
+Test Case 10 		(Key = 1.1.2.1.)
+   Symbols    :  Distinct
+   Amounts    :  Equal
+   Container  :  Tuple
+   Input      :  Valid
+
+
+Test Case 11 		(Key = 1.2.1.1.)
+   Symbols    :  Distinct
+   Amounts    :  First larger
+   Container  :  List
+   Input      :  Valid
+
+
+Test Case 12 		(Key = 1.2.2.1.)
+   Symbols    :  Distinct
+   Amounts    :  First larger
+   Container  :  Tuple
+   Input      :  Valid
+
+
+Test Case 13 		(Key = 1.3.1.1.)
+   Symbols    :  Distinct
+   Amounts    :  Second larger
+   Container  :  List
+   Input      :  Valid
+
+
+Test Case 14 		(Key = 1.3.2.1.)
+   Symbols    :  Distinct
+   Amounts    :  Second larger
+   Container  :  Tuple
+   Input      :  Valid
+
+
+Test Case 15 		(Key = 1.4.1.1.)
+   Symbols    :  Distinct
+   Amounts    :  Second zero
+   Container  :  List
+   Input      :  Valid
+
+
+Test Case 16 		(Key = 1.4.2.1.)
+   Symbols    :  Distinct
+   Amounts    :  Second zero
+   Container  :  Tuple
+   Input      :  Valid
+
+
+Test Case 17 		(Key = 2.1.1.1.)
+   Symbols    :  Same
+   Amounts    :  Equal
+   Container  :  List
+   Input      :  Valid
+
+
+Test Case 18 		(Key = 2.1.2.1.)
+   Symbols    :  Same
+   Amounts    :  Equal
+   Container  :  Tuple
+   Input      :  Valid
+
+
+Test Case 19 		(Key = 2.2.1.1.)
+   Symbols    :  Same
+   Amounts    :  First larger
+   Container  :  List
+   Input      :  Valid
+
+
+Test Case 20 		(Key = 2.2.2.1.)
+   Symbols    :  Same
+   Amounts    :  First larger
+   Container  :  Tuple
+   Input      :  Valid
+
+
+Test Case 21 		(Key = 2.3.1.1.)
+   Symbols    :  Same
+   Amounts    :  Second larger
+   Container  :  List
+   Input      :  Valid
+
+
+Test Case 22 		(Key = 2.3.2.1.)
+   Symbols    :  Same
+   Amounts    :  Second larger
+   Container  :  Tuple
+   Input      :  Valid
+
+
+Test Case 23 		(Key = 2.4.1.1.)
+   Symbols    :  Same
+   Amounts    :  Second zero
+   Container  :  List
+   Input      :  Valid
+
+
+Test Case 24 		(Key = 2.4.2.1.)
+   Symbols    :  Same
+   Amounts    :  Second zero
+   Container  :  Tuple
+   Input      :  Valid
+
+
+Test Case 25 		(Key = 3.1.1.1.)
+   Symbols    :  Same after cleanup
+   Amounts    :  Equal
+   Container  :  List
+   Input      :  Valid
+
+
+Test Case 26 		(Key = 3.1.2.1.)
+   Symbols    :  Same after cleanup
+   Amounts    :  Equal
+   Container  :  Tuple
+   Input      :  Valid
+
+
+Test Case 27 		(Key = 3.2.1.1.)
+   Symbols    :  Same after cleanup
+   Amounts    :  First larger
+   Container  :  List
+   Input      :  Valid
+
+
+Test Case 28 		(Key = 3.2.2.1.)
+   Symbols    :  Same after cleanup
+   Amounts    :  First larger
+   Container  :  Tuple
+   Input      :  Valid
+
+
+Test Case 29 		(Key = 3.3.1.1.)
+   Symbols    :  Same after cleanup
+   Amounts    :  Second larger
+   Container  :  List
+   Input      :  Valid
+
+
+Test Case 30 		(Key = 3.3.2.1.)
+   Symbols    :  Same after cleanup
+   Amounts    :  Second larger
+   Container  :  Tuple
+   Input      :  Valid
+
+
+Test Case 31 		(Key = 3.4.1.1.)
+   Symbols    :  Same after cleanup
+   Amounts    :  Second zero
+   Container  :  List
+   Input      :  Valid
+
+
+Test Case 32 		(Key = 3.4.2.1.)
+   Symbols    :  Same after cleanup
+   Amounts    :  Second zero
+   Container  :  Tuple
+   Input      :  Valid

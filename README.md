@@ -47,6 +47,20 @@ standard deviation of those returns is 10% per period. The largest drop
 from a previous peak is 10%. With only two values there is one return,
 so its measured spread is always zero.
 
+### Check portfolio diversification
+
+Create or load a portfolio in **Portfolios** (6). In the same menu,
+choose **Diversification score** (12) and enter its name. The calculation uses
+the same values as the performance screen. It lists symbols valued at cost
+when a current price is missing.
+
+Each weight is a symbol's share of total value, including cash. We combine
+repeated symbols and ignore zero values. The score is
+`100 × (1 − sum of squared weights)`. One symbol scores 0, two equal symbols
+score 50 and four equal symbols score 75. A warning appears when one symbol
+holds more than half the value before rounding. This classroom measure
+cannot detect overlapping funds or assets that move together.
+
 ## Run the tests
 
 Run these in the PyCharm Terminal, from the folder that contains `main.py`. Each member's tests are in a package named after their student ID.
@@ -109,6 +123,7 @@ To measure one technique, use its folder in the second command.
 | `investment_assistant/profile_updates.py` | RHEMA-06: update a profile |
 | `investment_assistant/goals.py` | RHEMA-07: financial goals |
 | `investment_assistant/goal_feasibility.py` | RHEMA-08: financial goal feasibility |
+| `investment_assistant/readiness.py` | RHEMA-09: investment readiness check |
 | `investment_assistant/validation.py` | Number checks shared by these files |
 
 To add a section, write a function that opens it, then add its title and function to `SECTIONS` in `main.py`.

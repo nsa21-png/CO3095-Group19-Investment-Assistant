@@ -1,0 +1,25 @@
+# DAVID-07
+Parameters:
+
+Symbols:
+    Distinct.
+    Same.
+    Same after cleanup.
+Amounts:
+    Equal.
+    First larger.
+    Second larger.
+    Second zero.
+Container:
+    List.
+    Tuple.
+Input:
+    Valid.
+    Wrong container. [error]
+    No holdings. [error]
+    Nonrecord. [error]
+    Missing symbol. [error]
+    Bad symbol. [error]
+    Missing value. [error]
+    Negative amount. [error]
+    Zero total. [error]
