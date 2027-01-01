@@ -39,6 +39,12 @@ TAX_YEAR_PATTERN = re.compile(r"([0-9]{4})(?:[/-]([0-9]{2}))?")
 TAX_EVENT_TYPES = ("sell", "dividend")
 MIN_YEAR = 2000
 MAX_YEAR = 2100
+DEFAULT_TOLERANCE = 5
+MAX_TOLERANCE = 50
+TARGET_TOTAL = 100
+TARGET_SUM_GAP = 0.05
+TARGET_PIECE_PATTERN = re.compile(
+    r"\s*([A-Za-z]+)\s*[=:]\s*([0-9]+(?:\.[0-9]+)?)\s*%?\s*")
 
 
 @dataclass
@@ -877,8 +883,136 @@ def tax_year_report(portfolio, tax_year):
     }
 
 
-def detect_imbalance(portfolio, targets):
-    """Show how the money is split and flag imbalance (user story #17)."""
+def parse_targets_text(text):
+    """Read target weights typed as text (user story #17).
+
+    The text looks like "stock=60, bond=30, cash=10". Each piece is an
+    asset type, then = or :, then a number with an optional % sign. Types
+    are not case sensitive. Returns (code, targets): code is "OK",
+    TARGETS_TEXT_INVALID (not text, blank, or a piece that does not fit)
+    or TARGETS_DUPLICATE (a type written twice), and targets is a dict of
+    lowercase type to float, or None unless the code is "OK". The types
+    and the numbers are checked by check_targets, not here.
+    """
+    if not isinstance(text, str) or not text.strip():
+        return "TARGETS_TEXT_INVALID", None
+    targets = {}
+    for piece in text.split(","):
+        match = TARGET_PIECE_PATTERN.fullmatch(piece)
+        if match is None:
+            return "TARGETS_TEXT_INVALID", None
+        name = match.group(1).lower()
+        if name in targets:
+            return "TARGETS_DUPLICATE", None
+        targets[name] = float(match.group(2))
+    return OK, targets
+
+
+def check_targets(targets):
+    """Check target weights for the asset types (user story #17).
+
+    targets is a dict of asset type to the percentage of the portfolio
+    value that it should have, from 0 to 100. Types are not case
+    sensitive. Returns (code, clean): code is "OK", TARGETS_INVALID (not a
+    dict, or empty), TARGET_TYPE_INVALID (a key that is not text or not
+    one of ASSET_TYPES), TARGETS_DUPLICATE (two keys that differ only in
+    case), TARGET_VALUE_INVALID (a value that is not a finite number from
+    0 to 100, booleans included) or TARGETS_SUM_INVALID (the values do
+    not add up to 100, give or take 0.05). clean is a dict of lowercase
+    type to float, or None unless the code is "OK".
+    """
+    if not isinstance(targets, dict) or not targets:
+        return "TARGETS_INVALID", None
+    clean = {}
+    for name, value in targets.items():
+        key = name.strip().lower() if isinstance(name, str) else None
+        if key not in ASSET_TYPES:
+            return "TARGET_TYPE_INVALID", None
+        if key in clean:
+            return "TARGETS_DUPLICATE", None
+        if not is_finite_number(value) or value < 0 or value > 100:
+            return "TARGET_VALUE_INVALID", None
+        clean[key] = float(value)
+    if round(abs(sum(clean.values()) - TARGET_TOTAL), 2) > TARGET_SUM_GAP:
+        return "TARGETS_SUM_INVALID", None
+    return OK, clean
+
+
+def detect_imbalance(portfolio, targets, tolerance=DEFAULT_TOLERANCE):
+    """Show how the money is split and flag imbalance (user story #17).
+
+    The value of each holding comes from portfolio_performance, so prices
+    work as they do there. The value is added up for each asset type and
+    compared with its target weight (see check_targets). A type is "over"
+    when its weight is more than tolerance percentage points above its
+    target, "under" when it is more than that below, and "ok" otherwise
+    (a gap equal to tolerance is ok). A type that is held but has no
+    target has a target of 0. tolerance is a number from 0 to 50 and
+    defaults to 5.
+    Returns (code, report). The code is "OK", NO_PORTFOLIO, one of the
+    codes of check_targets, TOLERANCE_INVALID, EMPTY_PORTFOLIO, or
+    ZERO_VALUE (the holdings are worth nothing). The report is None unless
+    the code is "OK". The report is a dict:
+      currency, value (the total), tolerance, rows (one for each type that
+      is held or has a target, the biggest gap first, each with
+      asset_type, value, weight, target, difference (weight minus
+      target), status and targeted), imbalanced (True when any type is
+      not ok), off_target (the types that are not ok, in alphabetical
+      order), largest_gap_type, largest_gap (its difference without the
+      sign) and unpriced (symbols valued at cost).
+    """
+    if portfolio is None:
+        return "NO_PORTFOLIO", None
+    code, wanted = check_targets(targets)
+    if code != OK:
+        return code, None
+    if (not is_finite_number(tolerance) or tolerance < 0
+            or tolerance > MAX_TOLERANCE):
+        return "TOLERANCE_INVALID", None
+    code, report = portfolio_performance(portfolio)
+    if code != OK:
+        return code, None
+    if report["value"] <= 0:
+        return "ZERO_VALUE", None
+    held = {}
+    for row in report["rows"]:
+        held[row["asset_type"]] = (
+            held.get(row["asset_type"], 0) + row["value"])
+    rows = []
+    off_target = []
+    for asset_type in sorted(set(held) | set(wanted)):
+        weight = round(held.get(asset_type, 0) / report["value"] * 100, 2)
+        target = wanted.get(asset_type, 0.0)
+        difference = round(weight - target, 2) + 0.0
+        if difference > tolerance:
+            status = "over"
+        elif difference < -tolerance:
+            status = "under"
+        else:
+            status = "ok"
+        if status != "ok":
+            off_target.append(asset_type)
+        rows.append({
+            "asset_type": asset_type,
+            "value": round(held.get(asset_type, 0), 2),
+            "weight": weight,
+            "target": target,
+            "difference": difference,
+            "status": status,
+            "targeted": asset_type in wanted,
+        })
+    rows.sort(key=lambda row: (-abs(row["difference"]), row["asset_type"]))
+    return OK, {
+        "currency": report["currency"],
+        "value": report["value"],
+        "tolerance": float(tolerance),
+        "rows": rows,
+        "imbalanced": bool(off_target),
+        "off_target": off_target,
+        "largest_gap_type": rows[0]["asset_type"],
+        "largest_gap": abs(rows[0]["difference"]),
+        "unpriced": report["unpriced"],
+    }
 
 
 def suggest_rebalancing(portfolio, targets):

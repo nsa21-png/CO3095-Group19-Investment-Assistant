@@ -1,0 +1,26 @@
+# TSL specification for check_targets (PIERCY-08)
+
+Parameters:
+
+  Targets:
+    not a dict.                  [error]
+    empty dict.                  [error]
+    a dict.
+
+  Keys:
+    asset types.
+    asset types with capitals and spaces.
+    not an asset type.
+    not text.
+    a type in two cases.
+
+  Values:
+    from 0 to 100.               [property good]
+    below 0.
+    above 100.
+    not a number.
+    true.
+
+  Total:
+    100.                         [if good]
+    not 100.                     [if good]
