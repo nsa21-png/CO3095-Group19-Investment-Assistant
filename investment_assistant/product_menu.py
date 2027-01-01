@@ -3,13 +3,13 @@
 import re
 from decimal import Decimal
 
-from investment_assistant import menu, profile_menu
+from investment_assistant import menu, portfolio_menu, profile_menu
+from investment_assistant.portfolio import portfolio_performance
 from investment_assistant.products import catalogue_search, price_alerts
 from investment_assistant.products import product_recommendations
 from investment_assistant.products import recommended_asset_mix, watchlist
-from investment_assistant.products import risk_measures, portfolio_risk_sustainability
-from investment_assistant import portfolio_menu
-from investment_assistant.portfolio import portfolio_performance
+from investment_assistant.products import portfolio_risk_sustainability
+from investment_assistant.products import risk_measures
 
 
 def read_price(prompt, default=None):
@@ -193,9 +193,15 @@ class ProductMenu:
             raise ValueError("Choose a portfolio with holdings.")
         if report["unpriced"]:
             raise ValueError("Set current prices for all holdings first.")
-        holdings = [(row["asset_type"], row["value"]) for row in report["rows"]]
+        holdings = [
+            (row["asset_type"], row["value"]) for row in report["rows"]
+        ]
         result = portfolio_risk_sustainability(holdings, level)
         print("Illustrative allocation risk score (not investment advice).")
         print(f"Risk profile: {result['level']}")
-        print(f"Portfolio score: {result['score']:.2f}; limit: {result['limit']}")
-        print("Within profile" if result["suitable"] else "Above profile risk limit")
+        print(f"Portfolio score: {result['score']:.2f}; "
+              f"limit: {result['limit']}")
+        message = "Within profile" if result["suitable"] else (
+            "Above profile risk limit"
+        )
+        print(message)

@@ -1,12 +1,14 @@
 """Text menu for portfolios: create, add holdings, record transactions,
-set prices, show performance, tax-year report, view, save and load."""
+set prices, show performance, tax and text reports, check diversification
+and balance, view, save and load."""
 
 from investment_assistant import menu
 from investment_assistant.products import diversification_score
 from investment_assistant.portfolio import (
-    ACCOUNT_TYPES, ASSET_TYPES, MAX_NAME_LENGTH, OK, SUPPORTED_CURRENCIES,
-    TRANSACTION_TYPES, add_holding, apply_transaction, create_portfolio,
-    load_portfolios, load_prices_csv, portfolio_performance,
+    ACCOUNT_TYPES, ASSET_TYPES, DEFAULT_TOLERANCE, MAX_NAME_LENGTH,
+    MAX_TOLERANCE, OK, SUPPORTED_CURRENCIES, TRANSACTION_TYPES, add_holding,
+    apply_transaction, create_portfolio, detect_imbalance, load_portfolios,
+    load_prices_csv, parse_targets_text, portfolio_performance,
     record_dated_transaction, save_portfolios, tax_year_report,
     update_prices)
 
@@ -96,6 +98,18 @@ MESSAGES = {
     "TAX_YEAR_INVALID": "The tax year must be the year it starts in, such "
                         "as 2026, or like 2026/27, from 2000 to 2100.",
     "NO_ACTIVITY": "No sales or dividends are recorded in that tax year.",
+    "TARGETS_TEXT_INVALID": "Write the targets like this: "
+                            "stock=60, bond=30, cash=10",
+    "TARGETS_INVALID": "Give at least one target.",
+    "TARGETS_DUPLICATE": "Each asset type can have only one target.",
+    "TARGET_TYPE_INVALID": "A target must be for one of these types: "
+                           + ", ".join(ASSET_TYPES) + ".",
+    "TARGET_VALUE_INVALID": "Each target must be a number from 0 to 100.",
+    "TARGETS_SUM_INVALID": "The targets must add up to 100.",
+    "TOLERANCE_INVALID": "The allowed gap must be a number from 0 to "
+                         f"{MAX_TOLERANCE}.",
+    "ZERO_VALUE": "The holdings in this portfolio are worth nothing, so "
+                  "there is no split to show.",
 }
 
 
@@ -182,6 +196,33 @@ def tax_report_lines(name, report):
     return lines
 
 
+def imbalance_lines(name, report):
+    """Return the lines of text that show a balance check."""
+    lines = [f"{name} balance against targets ({report['currency']}, "
+             f"allowed gap {report['tolerance']:g} points)",
+             f"  {'Type':<9}{'Value':>13}{'Weight':>9}{'Target':>9}"
+             f"{'Gap':>9}  Status"]
+    for row in report["rows"]:
+        note = "" if row["targeted"] else " (no target)"
+        lines.append(
+            f"  {row['asset_type']:<9}{row['value']:>13,.2f}"
+            f"{row['weight']:>8.2f}%{row['target']:>8.2f}%"
+            f"{row['difference']:>+9.2f}  {row['status']}{note}")
+    lines.append(f"Total value {report['value']:,.2f}")
+    if report["imbalanced"]:
+        lines.append("Out of balance: " + ", ".join(
+            f"{row['asset_type']} ({row['status']})"
+            for row in report["rows"] if row["status"] != "ok"))
+    else:
+        lines.append("In balance: every type is within the allowed gap.")
+    lines.append(f"Largest gap: {report['largest_gap_type']} "
+                 f"({report['largest_gap']:.2f} points)")
+    if report["unpriced"]:
+        lines.append("No price set, so valued at cost: "
+                     + ", ".join(report["unpriced"]))
+    return lines
+
+
 class PortfolioMenu:
     """Menu actions, keeping the portfolios until the program closes."""
 
@@ -203,8 +244,8 @@ class PortfolioMenu:
             ("Record a sale or dividend with a date", self.record_dated),
             ("Show a tax-year report", self.tax_report),
             ("Diversification score", self.diversification),
-
             ("Portfolio text report", self.text_report),
+            ("Check the balance against targets", self.imbalance),
         ])
 
     def find(self, name):
@@ -385,7 +426,7 @@ class PortfolioMenu:
         print("\n".join(tax_report_lines(portfolio.name, report)))
 
     def diversification(self):
-        """Score the same holdings and prices used on the performance screen."""
+        """Score the holdings and prices from the performance screen."""
         portfolio = self.choose()
         code, report = portfolio_performance(portfolio)
         if code != OK:
@@ -426,6 +467,24 @@ class PortfolioMenu:
             return
 
         print(f"Report saved to {path}.")
+
+    def imbalance(self):
+        """PIERCY-08: Compare the split by asset type with target weights."""
+        portfolio = self.choose()
+        text = input("Targets in percent, such as stock=60, bond=30, "
+                     "cash=10: ")
+        code, targets = parse_targets_text(text)
+        if code != OK:
+            print(describe(code))
+            return
+        tolerance = menu.read_number(
+            "Allowed gap in percentage points "
+            f"(for example {DEFAULT_TOLERANCE}): ")
+        code, report = detect_imbalance(portfolio, targets, tolerance)
+        if code != OK:
+            print(describe(code))
+            return
+        print("\n".join(imbalance_lines(portfolio.name, report)))
 
     def view(self):
         """Show every portfolio and its holdings."""

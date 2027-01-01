@@ -1,4 +1,4 @@
-# Testing technique: Symbolic execution
+# Testing technique: Symbolic execution. Tool: unittest.
 
 import unittest
 

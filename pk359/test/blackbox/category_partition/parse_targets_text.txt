@@ -1,0 +1,29 @@
+# TSL specification for parse_targets_text (PIERCY-08)
+
+Parameters:
+
+  Text:
+    not text.                    [error]
+    blank.                       [error]
+    pieces.
+
+  Pieces:
+    one.
+    three.                       [property several]
+
+  Separator:
+    equals.
+    colon.
+
+  Percent sign:
+    none.
+    after each number.
+
+  Case:
+    lower case.
+    mixed case.
+
+  Problem:
+    none.
+    a piece with no number.
+    a type twice.                [if several]

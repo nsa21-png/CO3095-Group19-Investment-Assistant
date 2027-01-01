@@ -1,0 +1,28 @@
+# TSL specification for detect_imbalance (PIERCY-08)
+
+Parameters:
+
+  Portfolio:
+    missing.                     [error]
+    no holdings.                 [error]
+    worth nothing.               [error]
+    one type held.
+    three types held.
+
+  Targets:
+    not valid.                   [error]
+    valid.
+
+  Allowed gap:
+    not a number.                [error]
+    below 0.                     [error]
+    above 50.                    [error]
+    0.
+    5.
+    50.
+
+  Weights against targets:
+    equal.
+    one over and one under.
+    a held type has no target.
+    a target for a type not held.

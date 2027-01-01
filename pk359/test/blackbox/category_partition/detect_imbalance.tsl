@@ -1,0 +1,316 @@
+
+Test Case 1  		<error>
+   Portfolio :  missing
+
+
+Test Case 2  		<error>
+   Portfolio :  no holdings
+
+
+Test Case 3  		<error>
+   Portfolio :  worth nothing
+
+
+Test Case 4  		<error>
+   Targets :  not valid
+
+
+Test Case 5  		<error>
+   Allowed gap :  not a number
+
+
+Test Case 6  		<error>
+   Allowed gap :  below 0
+
+
+Test Case 7  		<error>
+   Allowed gap :  above 50
+
+
+Test Case 8 		(Key = 4.2.4.1.)
+
+   Portfolio   :  one type held
+
+   Targets     :  valid
+
+   Allowed gap :  0
+
+   Weights against targets:  equal
+
+
+
+Test Case 9 		(Key = 4.2.4.2.)
+
+   Portfolio   :  one type held
+
+   Targets     :  valid
+
+   Allowed gap :  0
+
+   Weights against targets:  one over and one under
+
+
+
+Test Case 10 		(Key = 4.2.4.3.)
+
+   Portfolio   :  one type held
+
+   Targets     :  valid
+
+   Allowed gap :  0
+
+   Weights against targets:  a held type has no target
+
+
+
+Test Case 11 		(Key = 4.2.4.4.)
+
+   Portfolio   :  one type held
+
+   Targets     :  valid
+
+   Allowed gap :  0
+
+   Weights against targets:  a target for a type not held
+
+
+
+Test Case 12 		(Key = 4.2.5.1.)
+
+   Portfolio   :  one type held
+
+   Targets     :  valid
+
+   Allowed gap :  5
+
+   Weights against targets:  equal
+
+
+
+Test Case 13 		(Key = 4.2.5.2.)
+
+   Portfolio   :  one type held
+
+   Targets     :  valid
+
+   Allowed gap :  5
+
+   Weights against targets:  one over and one under
+
+
+
+Test Case 14 		(Key = 4.2.5.3.)
+
+   Portfolio   :  one type held
+
+   Targets     :  valid
+
+   Allowed gap :  5
+
+   Weights against targets:  a held type has no target
+
+
+
+Test Case 15 		(Key = 4.2.5.4.)
+
+   Portfolio   :  one type held
+
+   Targets     :  valid
+
+   Allowed gap :  5
+
+   Weights against targets:  a target for a type not held
+
+
+
+Test Case 16 		(Key = 4.2.6.1.)
+
+   Portfolio   :  one type held
+
+   Targets     :  valid
+
+   Allowed gap :  50
+
+   Weights against targets:  equal
+
+
+
+Test Case 17 		(Key = 4.2.6.2.)
+
+   Portfolio   :  one type held
+
+   Targets     :  valid
+
+   Allowed gap :  50
+
+   Weights against targets:  one over and one under
+
+
+
+Test Case 18 		(Key = 4.2.6.3.)
+
+   Portfolio   :  one type held
+
+   Targets     :  valid
+
+   Allowed gap :  50
+
+   Weights against targets:  a held type has no target
+
+
+
+Test Case 19 		(Key = 4.2.6.4.)
+
+   Portfolio   :  one type held
+
+   Targets     :  valid
+
+   Allowed gap :  50
+
+   Weights against targets:  a target for a type not held
+
+
+
+Test Case 20 		(Key = 5.2.4.1.)
+
+   Portfolio   :  three types held
+
+   Targets     :  valid
+
+   Allowed gap :  0
+
+   Weights against targets:  equal
+
+
+
+Test Case 21 		(Key = 5.2.4.2.)
+
+   Portfolio   :  three types held
+
+   Targets     :  valid
+
+   Allowed gap :  0
+
+   Weights against targets:  one over and one under
+
+
+
+Test Case 22 		(Key = 5.2.4.3.)
+
+   Portfolio   :  three types held
+
+   Targets     :  valid
+
+   Allowed gap :  0
+
+   Weights against targets:  a held type has no target
+
+
+
+Test Case 23 		(Key = 5.2.4.4.)
+
+   Portfolio   :  three types held
+
+   Targets     :  valid
+
+   Allowed gap :  0
+
+   Weights against targets:  a target for a type not held
+
+
+
+Test Case 24 		(Key = 5.2.5.1.)
+
+   Portfolio   :  three types held
+
+   Targets     :  valid
+
+   Allowed gap :  5
+
+   Weights against targets:  equal
+
+
+
+Test Case 25 		(Key = 5.2.5.2.)
+
+   Portfolio   :  three types held
+
+   Targets     :  valid
+
+   Allowed gap :  5
+
+   Weights against targets:  one over and one under
+
+
+
+Test Case 26 		(Key = 5.2.5.3.)
+
+   Portfolio   :  three types held
+
+   Targets     :  valid
+
+   Allowed gap :  5
+
+   Weights against targets:  a held type has no target
+
+
+
+Test Case 27 		(Key = 5.2.5.4.)
+
+   Portfolio   :  three types held
+
+   Targets     :  valid
+
+   Allowed gap :  5
+
+   Weights against targets:  a target for a type not held
+
+
+
+Test Case 28 		(Key = 5.2.6.1.)
+
+   Portfolio   :  three types held
+
+   Targets     :  valid
+
+   Allowed gap :  50
+
+   Weights against targets:  equal
+
+
+
+Test Case 29 		(Key = 5.2.6.2.)
+
+   Portfolio   :  three types held
+
+   Targets     :  valid
+
+   Allowed gap :  50
+
+   Weights against targets:  one over and one under
+
+
+
+Test Case 30 		(Key = 5.2.6.3.)
+
+   Portfolio   :  three types held
+
+   Targets     :  valid
+
+   Allowed gap :  50
+
+   Weights against targets:  a held type has no target
+
+
+
+Test Case 31 		(Key = 5.2.6.4.)
+
+   Portfolio   :  three types held
+
+   Targets     :  valid
+
+   Allowed gap :  50
+
+   Weights against targets:  a target for a type not held
+
+

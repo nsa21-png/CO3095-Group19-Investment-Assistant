@@ -1,0 +1,328 @@
+
+Test Case 1  		<error>
+   Targets :  not a dict
+
+
+Test Case 2  		<error>
+   Targets :  empty dict
+
+
+Test Case 3 		(Key = 3.1.1.1.)
+
+   Targets     :  a dict
+
+   Keys        :  asset types
+
+   Values      :  from 0 to 100
+
+   Total       :  100
+
+
+
+Test Case 4 		(Key = 3.1.1.2.)
+
+   Targets     :  a dict
+
+   Keys        :  asset types
+
+   Values      :  from 0 to 100
+
+   Total       :  not 100
+
+
+
+Test Case 5 		(Key = 3.1.2.)
+
+   Targets     :  a dict
+
+   Keys        :  asset types
+
+   Values      :  below 0
+
+
+
+Test Case 6 		(Key = 3.1.3.)
+
+   Targets     :  a dict
+
+   Keys        :  asset types
+
+   Values      :  above 100
+
+
+
+Test Case 7 		(Key = 3.1.4.)
+
+   Targets     :  a dict
+
+   Keys        :  asset types
+
+   Values      :  not a number
+
+
+
+Test Case 8 		(Key = 3.1.5.)
+
+   Targets     :  a dict
+
+   Keys        :  asset types
+
+   Values      :  true
+
+
+
+Test Case 9 		(Key = 3.2.1.1.)
+
+   Targets     :  a dict
+
+   Keys        :  asset types with capitals and spaces
+
+   Values      :  from 0 to 100
+
+   Total       :  100
+
+
+
+Test Case 10 		(Key = 3.2.1.2.)
+
+   Targets     :  a dict
+
+   Keys        :  asset types with capitals and spaces
+
+   Values      :  from 0 to 100
+
+   Total       :  not 100
+
+
+
+Test Case 11 		(Key = 3.2.2.)
+
+   Targets     :  a dict
+
+   Keys        :  asset types with capitals and spaces
+
+   Values      :  below 0
+
+
+
+Test Case 12 		(Key = 3.2.3.)
+
+   Targets     :  a dict
+
+   Keys        :  asset types with capitals and spaces
+
+   Values      :  above 100
+
+
+
+Test Case 13 		(Key = 3.2.4.)
+
+   Targets     :  a dict
+
+   Keys        :  asset types with capitals and spaces
+
+   Values      :  not a number
+
+
+
+Test Case 14 		(Key = 3.2.5.)
+
+   Targets     :  a dict
+
+   Keys        :  asset types with capitals and spaces
+
+   Values      :  true
+
+
+
+Test Case 15 		(Key = 3.3.1.1.)
+
+   Targets     :  a dict
+
+   Keys        :  not an asset type
+
+   Values      :  from 0 to 100
+
+   Total       :  100
+
+
+
+Test Case 16 		(Key = 3.3.1.2.)
+
+   Targets     :  a dict
+
+   Keys        :  not an asset type
+
+   Values      :  from 0 to 100
+
+   Total       :  not 100
+
+
+
+Test Case 17 		(Key = 3.3.2.)
+
+   Targets     :  a dict
+
+   Keys        :  not an asset type
+
+   Values      :  below 0
+
+
+
+Test Case 18 		(Key = 3.3.3.)
+
+   Targets     :  a dict
+
+   Keys        :  not an asset type
+
+   Values      :  above 100
+
+
+
+Test Case 19 		(Key = 3.3.4.)
+
+   Targets     :  a dict
+
+   Keys        :  not an asset type
+
+   Values      :  not a number
+
+
+
+Test Case 20 		(Key = 3.3.5.)
+
+   Targets     :  a dict
+
+   Keys        :  not an asset type
+
+   Values      :  true
+
+
+
+Test Case 21 		(Key = 3.4.1.1.)
+
+   Targets     :  a dict
+
+   Keys        :  not text
+
+   Values      :  from 0 to 100
+
+   Total       :  100
+
+
+
+Test Case 22 		(Key = 3.4.1.2.)
+
+   Targets     :  a dict
+
+   Keys        :  not text
+
+   Values      :  from 0 to 100
+
+   Total       :  not 100
+
+
+
+Test Case 23 		(Key = 3.4.2.)
+
+   Targets     :  a dict
+
+   Keys        :  not text
+
+   Values      :  below 0
+
+
+
+Test Case 24 		(Key = 3.4.3.)
+
+   Targets     :  a dict
+
+   Keys        :  not text
+
+   Values      :  above 100
+
+
+
+Test Case 25 		(Key = 3.4.4.)
+
+   Targets     :  a dict
+
+   Keys        :  not text
+
+   Values      :  not a number
+
+
+
+Test Case 26 		(Key = 3.4.5.)
+
+   Targets     :  a dict
+
+   Keys        :  not text
+
+   Values      :  true
+
+
+
+Test Case 27 		(Key = 3.5.1.1.)
+
+   Targets     :  a dict
+
+   Keys        :  a type in two cases
+
+   Values      :  from 0 to 100
+
+   Total       :  100
+
+
+
+Test Case 28 		(Key = 3.5.1.2.)
+
+   Targets     :  a dict
+
+   Keys        :  a type in two cases
+
+   Values      :  from 0 to 100
+
+   Total       :  not 100
+
+
+
+Test Case 29 		(Key = 3.5.2.)
+
+   Targets     :  a dict
+
+   Keys        :  a type in two cases
+
+   Values      :  below 0
+
+
+
+Test Case 30 		(Key = 3.5.3.)
+
+   Targets     :  a dict
+
+   Keys        :  a type in two cases
+
+   Values      :  above 100
+
+
+
+Test Case 31 		(Key = 3.5.4.)
+
+   Targets     :  a dict
+
+   Keys        :  a type in two cases
+
+   Values      :  not a number
+
+
+
+Test Case 32 		(Key = 3.5.5.)
+
+   Targets     :  a dict
+
+   Keys        :  a type in two cases
+
+   Values      :  true
+
+

@@ -1,4 +1,4 @@
-# Testing technique: Menu integration testing
+# Testing technique: Menu integration testing. Tool: unittest.
 
 import io
 import tempfile
@@ -7,7 +7,8 @@ from pathlib import Path
 from unittest.mock import patch
 
 from investment_assistant.portfolio import Portfolio
-from investment_assistant.portfolio_menu import PortfolioMenu
+from investment_assistant.portfolio_menu import PORTFOLIO_MENU, PortfolioMenu
+from tdas1.test.test_product_menu import session
 
 
 class TestPortfolioReportMenu(unittest.TestCase):
@@ -22,9 +23,24 @@ class TestPortfolioReportMenu(unittest.TestCase):
 
         options = run.call_args.args[1]
 
-        self.assertIn(
-            ("Portfolio text report", self.menu.text_report), options
-        )
+        self.assertEqual(options[11], (
+            "Diversification score", self.menu.diversification
+        ))
+        self.assertEqual(options[12], (
+            "Portfolio text report", self.menu.text_report
+        ))
+
+    def test_score_then_report_for_the_same_portfolio(self):
+        with patch.object(PORTFOLIO_MENU, "portfolios", {}):
+            output = session("6", "1", "Demo", "GIA", "GBP", "21",
+                             "6", "Demo", "deposit", "125",
+                             "12", "Demo", "13", "Demo", "", "0", "0")
+        self.assertIn("12. Diversification score", output)
+        self.assertIn("13. Portfolio text report", output)
+        score, report = output.split("PORTFOLIO REPORT")
+        self.assertIn("Diversification score for Demo", score)
+        self.assertIn("Portfolio: Demo", report)
+        self.assertIn("Total value: 125.00", report)
 
     def test_display_without_export(self):
         with patch.object(

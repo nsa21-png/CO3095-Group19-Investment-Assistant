@@ -112,7 +112,7 @@ To measure one technique, use its folder in the second command.
 | `investment_assistant/calculators.py` | Investment calculators |
 | `investment_assistant/calculator_menu.py` | Text menu for the calculators |
 | `investment_assistant/profile_menu.py` | Text menu for the investor profile and risk |
-| `investment_assistant/portfolio.py` | PIERCY-01 to PIERCY-07: portfolios, holdings and saved files |
+| `investment_assistant/portfolio.py` | PIERCY-01 to PIERCY-08: portfolios, holdings and saved files |
 | `investment_assistant/portfolio_menu.py` | Text menu for portfolios |
 | `investment_assistant/profiles.py` | RHEMA-01: create a profile |
 | `investment_assistant/risk_tolerance.py` | RHEMA-02: risk questionnaire |
@@ -137,7 +137,7 @@ export a readable record of their portfolio.
 ### Usage
 
 1. Open the Portfolios menu.
-2. Select Portfolio text report.
+2. Select **Portfolio text report** (13).
 3. Choose an existing portfolio.
 4. Enter a .txt file path to save the report, or press
    Enter to skip exporting.

@@ -1,4 +1,4 @@
-# Testing technique: Concolic testing
+# Testing technique: Concolic testing. Tool: unittest.
 
 import unittest
 
@@ -17,6 +17,8 @@ class TestReportConcolicExecution(unittest.TestCase):
 
             with self.subTest(run=number):
                 events, outcome = execute(*args)
+                _, original = execute(*args, instrument=False)
+                self.assertEqual(original, expected)
                 self.assertEqual(events, route)
                 self.assertEqual(outcome, expected)
 
