@@ -360,5 +360,91 @@ def portfolio_risk_sustainability(holdings, risk_profile):
             "limit": target, "suitable": suitable, "status": status}
 
 
-def portfolio_text_report():
-    """Reserved for portfolio text report."""
+def portfolio_text_report(portfolio, path=None):
+    """Generate a portfolio report and optionally save it as text."""
+    from pathlib import Path
+    from investment_assistant.portfolio import (
+        Portfolio, portfolio_performance,
+    )
+
+    if not isinstance(portfolio, Portfolio):
+        raise ValueError("A valid portfolio is required.")
+
+    code, report = portfolio_performance(portfolio)
+
+    lines = [
+        "PORTFOLIO REPORT",
+        "=" * 40,
+        f"Portfolio: {portfolio.name}",
+        f"Account: {portfolio.account_type}",
+        f"Currency: {portfolio.base_currency}",
+        "",
+    ]
+
+    if code == "EMPTY_PORTFOLIO":
+        lines.extend([
+            "No holdings yet.",
+            "Total value: 0.00",
+        ])
+    elif code != "OK":
+        raise ValueError(code)
+    else:
+        lines.append("HOLDINGS")
+        allocation = {}
+
+        for row in report["rows"]:
+            symbol = row["symbol"]
+            asset = row["asset_type"]
+            value = row["value"]
+            lines.append(
+                f"{symbol} ({asset}): {value:,.2f}"
+            )
+            if not row["priced"]:
+                lines.append("  No price set; valued at cost.")
+
+            allocation[asset] = allocation.get(asset, 0) + value
+
+        lines.extend([
+            "",
+            f"Number of holdings: {len(report['rows'])}",
+            f"Total cost: {report['cost']:,.2f}",
+            f"Total value: {report['value']:,.2f}",
+            f"Unrealised gain/loss: {report['gain']:,.2f}",
+        ])
+
+        if report["gain_percent"] is not None:
+            gain = report["gain_percent"]
+            lines.append(f"Return: {gain:.2f}%")
+
+        lines.extend(["", "ASSET ALLOCATION"])
+
+        for asset, value in sorted(allocation.items()):
+            if report["value"] > 0:
+                weight = value / report["value"] * 100
+            else:
+                weight = 0.0
+            lines.append(f"{asset}: {weight:.2f}%")
+
+    lines.append("=" * 40)
+    result = "\n".join(lines) + "\n"
+
+    if path is not None:
+        if not isinstance(path, str):
+            raise ValueError("File path must be text.")
+        if not path.strip():
+            raise ValueError("File path cannot be empty.")
+
+        destination = Path(path.strip())
+
+        if destination.suffix.lower() != ".txt":
+            raise ValueError("Report file must end in .txt.")
+
+        try:
+            with destination.open("x", encoding="utf-8") as handle:
+                handle.write(result)
+        except FileExistsError as error:
+            raise ValueError("Report file already exists.") from error
+        except OSError as error:
+            raise ValueError("Report could not be saved.") from error
+
+    return result

@@ -1,6 +1,6 @@
 """Rebalancing menu black-box tests: equivalence partitioning.
 
-Tool: unittest. The input of option 14 of the portfolio menu (Suggest
+Tool: unittest. The input of option 15 of the portfolio menu (Suggest
 trades to rebalance, PIERCY-09) is split into classes that the menu
 treats in the same way, and a value of each class is tried through the
 menu, with the typed answers replaced by a list.
@@ -37,7 +37,7 @@ def run_with(answers, function, *arguments):
 
 
 class TestRebalancingMenu(unittest.TestCase):
-    """Classes of input for option 14."""
+    """Classes of input for option 15."""
 
     def setUp(self):
         self.menu = PortfolioMenu()
@@ -54,16 +54,16 @@ class TestRebalancingMenu(unittest.TestCase):
         self.portfolio.prices["VUSA"] = 10.0
 
     def ask(self, *answers):
-        """Run option 14 with the typed answers."""
+        """Run option 15 with the typed answers."""
         return run_with(list(answers), self.menu.rebalance)
 
     def test_the_option_is_in_the_portfolio_menu(self):
         output = run_with(["0"], self.menu.open)
-        self.assertIn("14. Suggest trades to rebalance", output)
+        self.assertIn("15. Suggest trades to rebalance", output)
 
     def test_the_option_can_be_chosen_from_the_menu(self):
         self.fill()
-        output = run_with(["14", "Growth", "etf=40,bond=30,cash=30", "0",
+        output = run_with(["15", "Growth", "etf=40,bond=30,cash=30", "0",
                            "0", "0"], self.menu.open)
         self.assertIn("Growth suggested trades", output)
 
